@@ -1,6 +1,7 @@
 import { DEFAULT_SETTINGS, store, type Settings } from '../lib/store';
 import { useStore } from './useStore';
 import { Sheet } from './Sheet';
+import { THEMES, THEME_LABEL } from '../lib/theme';
 
 export const FONT_SIZES = [16, 18, 20, 22, 24, 28, 32, 36];
 const LINE_HEIGHTS: { v: number; label: string }[] = [
@@ -24,7 +25,17 @@ export function SettingsSheet({ onClose, opener }: { onClose: () => void; opener
             小
           </button>
           <output aria-live="polite">{s.fontSize}px</output>
-          <button type="button" className="btn icon" aria-label="文字を大きく" disabled={i >= FONT_SIZES.length - 1} onClick={() => set({ fontSize: FONT_SIZES[Math.min(FONT_SIZES.length - 1, i + 1)] })}>
+          <button
+            type="button"
+            className="btn icon"
+            aria-label="文字を大きく"
+            disabled={i >= FONT_SIZES.length - 1}
+            onClick={() =>
+              set({
+                fontSize: FONT_SIZES[Math.min(FONT_SIZES.length - 1, i + 1)],
+              })
+            }
+          >
             大
           </button>
         </div>
@@ -52,6 +63,19 @@ export function SettingsSheet({ onClose, opener }: { onClose: () => void; opener
           <button type="button" role="radio" aria-checked={s.family === 'sans'} className="btn" onClick={() => set({ family: 'sans' })}>
             ゴシック
           </button>
+        </div>
+      </div>
+      <div className="field">
+        <span className="field-label" id="th-label">
+          紙の色
+        </span>
+        <div className="seg" role="radiogroup" aria-labelledby="th-label">
+          {THEMES.map((t) => (
+            <button key={t} type="button" role="radio" aria-checked={(s.theme ?? 'white') === t} className="btn" data-theme-option={t} onClick={() => set({ theme: t })}>
+              <span className={`swatch swatch-${t}`} aria-hidden="true" />
+              {THEME_LABEL[t]}
+            </button>
+          ))}
         </div>
       </div>
       <div className="sheet-foot">

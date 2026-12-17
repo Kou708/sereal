@@ -50,6 +50,68 @@ const SECURITY_HEADERS: Record<string, string> = {
 };
 
 let metaCache: { at: number; map: Map<string, Meta> } | null = null;
+let authorsCache: { at: number; list: AuthorMeta[] | null } | null = null;
+
+interface AuthorMeta {
+  id: string;
+  name: string;
+  kana?: string;
+  born?: string;
+  died?: string;
+}
+
+/** 作家データ（public/data/v1/authors.json）。無い・壊れている場合は null（ページは汎用メタで返す） */
+async function authorsMeta(env: Env, origin: string): Promise<AuthorMeta[] | null> {
+  if (authorsCache && Date.now() - authorsCache.at < 60_000) return authorsCache.list;
+  let list: AuthorMeta[] | null = null;
+  try {
+    const res = await env.ASSETS.fetch(new Request(`${origin}/data/v1/authors.json`));
+    if (res.ok) {
+      const j = (await res.json()) as { authors?: AuthorMeta[] };
+      if (Array.isArray(j.authors)) list = j.authors.filter((a) => a && typeof a.id === 'string' && typeof a.name === 'string');
+    }
+  } catch {
+    list = null;
+  }
+  authorsCache = { at: Date.now(), list };
+  return list;
+}
+
+/** 作家ページの説明文（出典のある生没年のみ） */
+export function authorDesc(a: AuthorMeta): string {
+  const years = a.born || a.died ? `（${a.born ?? ''}–${a.died ?? ''}）` : '';
+  return `${a.name}${years}の収録作品。短編小説を最初の一行から。`;
+}
+
+/** sitemap.xml を組み立てる（純粋関数） */
+export function buildSitemap(site: string, workIds: string[], authorIds: string[]): string {
+  const urls = [`${site}/`, `${site}/works`, `${site}/about`, ...authorIds.map((id) => `${site}/authors/${encodeURIComponent(id)}`), ...workIds.map((id) => `${site}/read/${encodeURIComponent(id)}`)];
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${esc(u)}</loc></url>`).join('\n')}\n</urlset>\n`;
+}
+
+/** robots.txt。本棚と API は対象外 */
+export function buildRobots(site: string): string {
+  return `User-agent: *\nAllow: /\nDisallow: /shelf\nDisallow: /api/\n\nSitemap: ${site}/sitemap.xml\n`;
+}
+
+async function sha12(text: string): Promise<string> {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(d)].slice(0, 6).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/**
+ * Service Worker。キャッシュ版は「コミット + index.html の内容ハッシュ」で決める
+ * （index.html はハッシュ付きアセットを参照するので、ビルドが変われば必ず版が変わる）。
+ */
+async function serviceWorker(env: Env, origin: string): Promise<Response> {
+  const [sw, idx] = await Promise.all([env.ASSETS.fetch(new Request(`${origin}/sw.js`)), env.ASSETS.fetch(new Request(`${origin}/index.html`))]);
+  if (!sw.ok) return new Response('Not Found', { status: 404, headers: SECURITY_HEADERS });
+  const version = `${(env.COMMIT ?? 'dev').slice(0, 12)}-${await sha12(await idx.text())}`;
+  const body = (await sw.text()).replace(/__SW_VERSION__/g, version);
+  return new Response(body, {
+    headers: { 'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'no-cache', ...SECURITY_HEADERS },
+  });
+}
 
 async function worksMeta(env: Env, origin: string): Promise<Map<string, Meta>> {
   if (metaCache && Date.now() - metaCache.at < 60_000) return metaCache.map;
@@ -136,6 +198,56 @@ export default {
         title: `本棚｜${BRAND}`,
         meta: `<meta name="robots" content="noindex" />\n    ` + metaTags({ title: `本棚｜${BRAND}`, desc: '保存した作品と履歴', url: `${site}/shelf`, image: `${site}/og/default.png`, type: 'website', imageAlt: BRAND }),
         skeleton: SHELF_SKELETON,
+      });
+    }
+    if (path === '/sw.js') return serviceWorker(env, reqOrigin);
+    if (path === '/robots.txt') {
+      return new Response(buildRobots(site), { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=3600', ...SECURITY_HEADERS } });
+    }
+    if (path === '/sitemap.xml') {
+      const [works, authors] = await Promise.all([worksMeta(env, reqOrigin), authorsMeta(env, reqOrigin)]);
+      return new Response(buildSitemap(site, [...works.keys()], (authors ?? []).map((a) => a.id)), {
+        headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600', ...SECURITY_HEADERS },
+      });
+    }
+    if (path === '/works' || path === '/works/') {
+      const t = `さがす｜${BRAND}`;
+      return html(env, reqOrigin, {
+        title: t,
+        meta: metaTags({ title: t, desc: '題名・著者・冒頭の一行から、短編小説をさがす。', url: `${site}/works`, image: `${site}/og/default.png`, type: 'website', imageAlt: BRAND }),
+      });
+    }
+    if (path === '/about' || path === '/about/') {
+      const t = `SEREALについて｜${BRAND}`;
+      return html(env, reqOrigin, {
+        title: t,
+        meta: metaTags({ title: t, desc: 'SEREALの出典・ライセンス・プライバシーについて。', url: `${site}/about`, image: `${site}/og/default.png`, type: 'website', imageAlt: BRAND }),
+      });
+    }
+    const am = /^\/authors\/([^/]+)\/?$/.exec(path);
+    if (am) {
+      let id: string;
+      try {
+        id = decodeURIComponent(am[1]);
+      } catch {
+        id = '';
+      }
+      const authors = await authorsMeta(env, reqOrigin);
+      const a = authors?.find((x) => x.id === id);
+      if (authors && !a) {
+        return html(env, reqOrigin, { title: `見つかりません｜${BRAND}`, meta: '<meta name="robots" content="noindex" />', status: 404 });
+      }
+      const t = a ? `${a.name}｜${BRAND}` : BRAND;
+      return html(env, reqOrigin, {
+        title: t,
+        meta: metaTags({
+          title: a ? a.name : BRAND,
+          desc: a ? authorDesc(a) : '日本語の短編小説を、最初の一行から。',
+          url: `${site}/authors/${encodeURIComponent(id)}`,
+          image: `${site}/og/default.png`,
+          type: 'profile',
+          imageAlt: BRAND,
+        }),
       });
     }
     const m = /^\/read\/([^/]+)\/?$/.exec(path);

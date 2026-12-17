@@ -1,4 +1,5 @@
-import { memo, type CSSProperties } from 'react';
+import { memo, useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { loadAuthors } from '../lib/data';
 import type { Block, Inline } from '../shared/types';
 
 /**
@@ -49,7 +50,12 @@ export const Body = memo(function Body({ blocks, hiddenAfter, revealAfter }: Bod
             </h2>
           );
         const style: CSSProperties | undefined =
-          b.indent || b.end !== undefined ? { paddingInlineStart: b.indent ? `${b.indent}em` : undefined, paddingInlineEnd: b.end ? `${b.end}em` : undefined } : undefined;
+          b.indent || b.end !== undefined
+            ? {
+                paddingInlineStart: b.indent ? `${b.indent}em` : undefined,
+                paddingInlineEnd: b.end ? `${b.end}em` : undefined,
+              }
+            : undefined;
         return (
           <p key={b.id} data-pid={b.id} {...common} className={[common.className, b.end !== undefined ? 'end' : ''].filter(Boolean).join(' ') || undefined} style={style}>
             {b.c.map((i, k) => (
@@ -62,19 +68,132 @@ export const Body = memo(function Body({ blocks, hiddenAfter, revealAfter }: Bod
   );
 });
 
-export function WorkHead({ title, author, minutes, headingId }: { title: string; author: string; minutes: number; headingId?: string }) {
+/** 作品の契約拡張（A が追加する authorId / published）。型が入るまでは構造的に扱う */
+export type WorkLike = {
+  title: string;
+  author: string;
+  minutes: number;
+  authorId?: string;
+  published?: string;
+};
+
+/** 作家データの必要部分（契約の Author と同じ構造） */
+export interface AuthorLite {
+  id: string;
+  name: string;
+  portrait: { src: string } | null;
+}
+
+const normName = (s: string) => s.normalize('NFKC').replace(/[\s\u3000]/g, '');
+
+let authorsCache: Map<string, AuthorLite> | null = null;
+let authorsReq: Promise<Map<string, AuthorLite>> | null = null;
+/** 作家データ（id と名前の両方で引ける）。取得できなければ空（モノグラムで表示） */
+function loadAuthorMap(): Promise<Map<string, AuthorLite>> {
+  if (!authorsReq) {
+    authorsReq = loadAuthors()
+      .then((ix) => {
+        const m = new Map<string, AuthorLite>();
+        for (const a of (ix?.authors ?? []) as AuthorLite[]) {
+          m.set(a.id, a);
+          m.set('name:' + normName(a.name), a);
+        }
+        if (ix) authorsCache = m;
+        else authorsReq = null;
+        return m;
+      })
+      .catch(() => {
+        authorsReq = null;
+        return new Map<string, AuthorLite>();
+      });
+  }
+  return authorsReq;
+}
+
+export function useAuthors(): Map<string, AuthorLite> | null {
+  const [m, setM] = useState(authorsCache);
+  useEffect(() => {
+    if (authorsCache) return;
+    let alive = true;
+    // 初回表示を妨げないよう、本文の描画後に取りにいく
+    const t = window.setTimeout(() => loadAuthorMap().then((x) => alive && setM(x)), 0);
+    return () => {
+      alive = false;
+      window.clearTimeout(t);
+    };
+  }, []);
+  return m;
+}
+
+export function authorFor(w: WorkLike, m: Map<string, AuthorLite> | null): AuthorLite | null {
+  if (!m) return null;
+  return (w.authorId ? m.get(w.authorId) : undefined) ?? m.get('name:' + normName(w.author)) ?? null;
+}
+
+/** 著者の小さな円形肖像。写真が無い・読めないときは墨色の細線円に明朝1字 */
+export function AuthorMark({ name, portrait, size = 30 }: { name: string; portrait: { src: string } | null; size?: number }) {
+  const [failed, setFailed] = useState<string | null>(null);
+  if (portrait && failed !== portrait.src) {
+    const at2x = portrait.src.replace(/\.webp$/, '@2x.webp');
+    return (
+      <span className="mark" style={{ width: size, height: size }} aria-hidden="true">
+        <img src={portrait.src} srcSet={`${portrait.src} 1x, ${at2x} 2x`} width={size} height={size} alt="" decoding="async" onError={() => setFailed(portrait.src)} />
+      </span>
+    );
+  }
+  return (
+    <span className="mark mono" style={{ width: size, height: size, fontSize: Math.round(size * 0.47) }} aria-hidden="true">
+      {[...name.trim()][0] ?? ''}
+    </span>
+  );
+}
+
+/**
+ * 題名と著者行（ファーストビュー案A）。著者行は [肖像] 著者名 · 初出年 · 約○分。
+ * 肖像と著者名は作家ページへのリンク（作家IDが分かるときだけ）。
+ */
+export const WorkHead = memo(function WorkHead({ work, headingId, authors, focusable = true }: { work: WorkLike; headingId?: string; authors: Map<string, AuthorLite> | null; focusable?: boolean }) {
+  const a = authorFor(work, authors);
+  const id = work.authorId ?? a?.id;
+  const link = (children: ReactNode, cls: string) =>
+    id ? (
+      <a className={cls} href={`/authors/${encodeURIComponent(id)}`} tabIndex={focusable ? undefined : -1}>
+        {children}
+      </a>
+    ) : (
+      <span className={cls}>{children}</span>
+    );
+  const rest = (
+    <>
+      {work.published && (
+        <>
+          <span className="dot" aria-hidden="true">
+            ·
+          </span>
+          <span>{work.published}年</span>
+        </>
+      )}
+      <span className="dot" aria-hidden="true">
+        ·
+      </span>
+      <span>約{work.minutes}分</span>
+    </>
+  );
   return (
     <header className="work-head">
       <h1 className="work-title" id={headingId}>
-        {title}
+        {work.title}
       </h1>
       <p className="work-meta">
-        {author}
-        <span className="dot" aria-hidden="true">
-          ·
-        </span>
-        <span>約{minutes}分</span>
+        {link(
+          <>
+            <AuthorMark name={work.author} portrait={a?.portrait ?? null} size={28} />
+            <span className="by-name">{work.author}</span>
+          </>,
+          'by',
+        )}
+        {rest}
       </p>
     </header>
   );
-}
+});

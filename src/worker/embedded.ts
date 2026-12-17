@@ -26,6 +26,7 @@ export function cacheControlFor(path: string): string {
   if (path.startsWith('/assets/')) return 'public, max-age=31536000, immutable';
   if (path.startsWith('/data/')) return 'public, max-age=0, must-revalidate';
   if (path.startsWith('/og/')) return 'public, max-age=3600';
+  if (path.startsWith('/portraits/')) return 'public, max-age=86400';
   return 'public, max-age=0, must-revalidate';
 }
 

@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
-import { currentId, expectCurrent, sessionOrder, shot, waitFeed, watchErrors } from './helpers';
+import { currentId, expectCurrent, pressEnd, sessionOrder, shot, waitFeed, watchErrors } from './helpers';
 
 test.describe('09 出典・一巡・障害時', () => {
   test('読了後の出典に図書カードとXHTMLへの実リンクと CC BY 4.0 がある', async ({ page }) => {
     await page.goto('/read/aozora-43017');
     await expect(page.locator('footer.end')).toBeAttached();
-    await page.keyboard.press('End');
+    await pressEnd(page);
     const src = page.locator('details.source');
     await src.locator('summary').click();
     await expect(src).toHaveAttribute('open', '');

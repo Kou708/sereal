@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { shot, waitFeed, watchErrors, scrollPage } from './helpers';
+import { pressEnd, shot, waitFeed, watchErrors, scrollPage } from './helpers';
 
 const openReader = async (page: import('@playwright/test').Page, id: string) => {
   await page.goto(`/read/${id}`);
@@ -108,7 +108,7 @@ test.describe('05 集中読書', () => {
     const order = await page.evaluate(() => JSON.parse(sessionStorage.getItem('sereal:v1:session')!).order as string[]);
     await page.getByRole('button', { name: '続きを読む' }).click();
     await expect(page.locator('footer.end')).toBeAttached();
-    await page.keyboard.press('End');
+    await pressEnd(page);
     await page.getByRole('button', { name: '次の作品' }).click();
     await expect(page).toHaveURL(/\/$/);
     await expect.poll(() => page.evaluate(() => (document.querySelector('.slide[data-work]:not([aria-hidden])') as HTMLElement)?.dataset.work)).toBe(order[1]);

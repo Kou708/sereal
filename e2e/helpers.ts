@@ -69,19 +69,38 @@ export const sessionOrder = (page: Page) =>
     return raw ? (JSON.parse(raw).order as string[]) : [];
   });
 
-/** Chromium のタッチ入力（CDP）で縦にスワイプする。dy<0 で上へ払う */
+/**
+ * Chromium のタッチ入力（CDP）で縦にスワイプする。dy<0 で上へ払う。
+ * 実機の指と同じく、各点は決めた時刻（dt 間隔）に発生させ、その時刻を timestamp として渡す。
+ * 1点ずつ応答を待ってから次を送ると、ページが忙しいときに点の間隔が 40ms を超え、ブラウザの速度推定が
+ * 「指が止まった」とみなして払いの勢いが 0 になる（＝意図した入力と違うものを送ってしまう）。
+ * そのため送信は応答を待たずに予定時刻で流し、最後にまとめて応答を待つ。指は最後の点の直後に離す。
+ */
 export async function touchSwipe(page: Page, dy: number, opts: { steps?: number; dt?: number; dx?: number; hold?: number } = {}) {
   const cdp = await page.context().newCDPSession(page);
   const x = 195;
   const y = dy < 0 ? 600 : 300;
   const steps = opts.steps ?? 8;
-  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
-  if (opts.hold) await page.waitForTimeout(opts.hold);
+  const dt = opts.dt ?? 16;
+  const sent: Promise<unknown>[] = [];
+  const at = async (t: number) => {
+    const wait = t - Date.now();
+    if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+  };
+  const send = (type: 'touchStart' | 'touchMove' | 'touchEnd', touchPoints: { x: number; y: number }[], t: number) =>
+    sent.push(cdp.send('Input.dispatchTouchEvent', { type, touchPoints, timestamp: t / 1000 }));
+  let t = Date.now();
+  send('touchStart', [{ x, y }], t);
+  t += opts.hold ?? 0;
   for (let i = 1; i <= steps; i++) {
-    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + ((opts.dx ?? 0) * i) / steps, y: y + (dy * i) / steps }] });
-    await page.waitForTimeout(opts.dt ?? 16);
+    t += dt;
+    await at(t);
+    send('touchMove', [{ x: x + ((opts.dx ?? 0) * i) / steps, y: y + (dy * i) / steps }], t);
   }
-  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  t += 8;
+  await at(t);
+  send('touchEnd', [], t);
+  await Promise.all(sent);
   await cdp.detach();
 }
 
@@ -134,4 +153,39 @@ export async function scrollPage(page: Page, dy: number) {
   } else {
     await page.mouse.wheel(0, dy);
   }
+}
+
+/**
+ * ページのスクロールが止まるまで待つ。Firefox の End キーやホイールは滑らかスクロールで数百ms動き続け、
+ * 負荷が高いと途中で同じ位置のフレームが続くことがある。Playwright の「位置が安定した」判定がその瞬間に通ると、
+ * クリック位置を計算したあとでもページが動き、隣のボタンや余白を押してしまう。quietMs のあいだ位置が変わらなければ止まったとみなす。
+ */
+export async function waitScrollIdle(page: Page, quietMs = 250) {
+  await page.evaluate(
+    (quiet) =>
+      new Promise<void>((resolve) => {
+        let last = scrollY;
+        let since = performance.now();
+        const tick = (now: number) => {
+          if (scrollY !== last) {
+            last = scrollY;
+            since = now;
+          }
+          if (now - since >= quiet) resolve();
+          else requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }),
+    quietMs,
+  );
+}
+
+/** End キーで末尾へ移り、スクロールが動き出してから止まるまで待つ */
+export async function pressEnd(page: Page) {
+  const y0 = await page.evaluate(() => scrollY);
+  await page.keyboard.press('End');
+  await expect
+    .poll(() => page.evaluate((y0) => scrollY !== y0 || scrollY + innerHeight >= document.documentElement.scrollHeight - 2, y0))
+    .toBe(true);
+  await waitScrollIdle(page);
 }

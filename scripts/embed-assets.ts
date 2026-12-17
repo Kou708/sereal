@@ -12,8 +12,8 @@ import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const DIST = join(ROOT, 'dist');
-const OUT = join(ROOT, '.embed');
+const DIST = join(ROOT, process.env.EMBED_DIST ?? 'dist');
+const OUT = join(ROOT, process.env.EMBED_OUT ?? '.embed');
 
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
@@ -26,6 +26,7 @@ const TYPES: Record<string, string> = {
   '.ico': 'image/x-icon',
   '.txt': 'text/plain; charset=utf-8',
   '.woff2': 'font/woff2',
+  '.webp': 'image/webp',
 };
 // Static Assets 専用の設定ファイルは配信しない
 const SKIP = new Set(['_headers', '_redirects']);

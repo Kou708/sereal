@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { Block } from '../shared/types';
+import { CommentsSheet } from './Comments';
 import type { WorkSummary } from '../shared/types';
-import { Body, WorkHead } from './Body';
+import { Body, WorkHead, useAuthors } from './Body';
 import { computeCut, type Cut } from '../lib/cut';
-import { IconBookmark, IconDown, IconShelf, IconType, IconUp } from './Icons';
+import { IconBookmark, IconComment, IconDown, IconSearch, IconShelf, IconType, IconUp } from './Icons';
 import type { Anchor } from '../lib/geometry';
 import { store } from '../lib/store';
 import { loadWork } from '../lib/data';
+import { cacheWorksOffline } from '../lib/offline';
 import { useStore } from './useStore';
 
 const DWELL_MS = 2000;
@@ -24,10 +27,28 @@ export interface FeedProps {
   settingsKey: string;
 }
 
+/** 冒頭の切り出し位置までが全文の何%か（未読でも開くコメントの範囲） */
+function cutPercent(opening: Block[], chars: number, cut: Cut | null | undefined): number {
+  if (!cut || !chars) return 0;
+  let n = 0;
+  for (const b of opening) {
+    if (b.k === 'gap') continue;
+    const len = b.k === 'h' ? b.text.length : b.c.reduce((a, i) => a + (i.k === 'r' ? i.b.length : i.s.length), 0);
+    if (b.id === cut.pid) {
+      n += cut.off + 1;
+      break;
+    }
+    n += len;
+  }
+  return Math.min(100, (n / chars) * 100);
+}
+
 const reduced = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function Feed(props: FeedProps) {
-  const { active, order, works, idx, onIdx, modalOpen } = props;
+  const { active, order, works, idx, onIdx } = props;
+  const [comments, setComments] = useState<HTMLElement | null>(null);
+  const modalOpen = props.modalOpen || comments !== null;
   const ref = useRef<HTMLDivElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
   const target = useRef(idx);
@@ -37,6 +58,7 @@ export function Feed(props: FeedProps) {
   const [free, setFree] = useState(false);
   const count = order.length + 1; // 末尾の「一巡」画面
   const saved = useStore((d) => d.saved);
+  const authors = useAuthors();
   const currentId = order[idx];
   const isSaved = !!currentId && saved.some((s) => s.id === currentId);
 
@@ -63,7 +85,10 @@ export function Feed(props: FeedProps) {
       const next = Math.max(0, Math.min(count - 1, target.current + delta));
       if (next === target.current) return;
       target.current = next;
-      ref.current?.scrollTo({ top: slideTop(next), behavior: reduced() ? 'auto' : 'smooth' });
+      ref.current?.scrollTo({
+        top: slideTop(next),
+        behavior: reduced() ? 'auto' : 'smooth',
+      });
     },
     [count, slideTop],
   );
@@ -144,7 +169,10 @@ export function Feed(props: FeedProps) {
         // 通常スクロール時は少しずつ読み進める（作品送りはボタンで明示的に）
         if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
           e.preventDefault();
-          ref.current?.scrollBy({ top: (e.key === 'ArrowDown' ? 1 : -1) * height() * 0.4, behavior: reduced() ? 'auto' : 'smooth' });
+          ref.current?.scrollBy({
+            top: (e.key === 'ArrowDown' ? 1 : -1) * height() * 0.4,
+            behavior: reduced() ? 'auto' : 'smooth',
+          });
         }
         return;
       }
@@ -308,6 +336,17 @@ export function Feed(props: FeedProps) {
     window.setTimeout(() => props.onContinue(currentId, anchor), 170);
   };
 
+  // 保存した作品の全文をオフライン用に先取りする（起動時は全件、以後は新たに保存したものだけ）
+  const offlined = useRef<Set<string> | null>(null);
+  useEffect(() => {
+    const ids = saved.map((x) => x.id);
+    const fresh = offlined.current ? ids.filter((id) => !offlined.current!.has(id)) : ids;
+    offlined.current = new Set(ids);
+    if (fresh.length) cacheWorksOffline(fresh).catch(() => undefined);
+  }, [saved]);
+  const closeComments = useCallback(() => setComments(null), []);
+  const currentWork = currentId ? works.get(currentId) : undefined;
+
   const toggleSave = () => {
     if (!currentId) return;
     if (store.isSaved(currentId)) store.unsave(currentId);
@@ -315,64 +354,75 @@ export function Feed(props: FeedProps) {
   };
 
   return (
-    <div hidden={!active} inert={!active || modalOpen ? true : undefined}>
-      <div className="feed-top">
-        <div className="pill glass">
-          <button type="button" className="btn icon" aria-label="本棚" title="本棚" onClick={props.onShelf}>
-            <IconShelf />
-          </button>
-          <button type="button" className="btn icon" aria-label="文字設定" title="文字設定" onClick={(e) => props.onSettings(e.currentTarget)}>
-            <IconType />
-          </button>
-        </div>
-      </div>
-      <div ref={ref} className={`feed${free ? ' free' : ''}`} aria-label="作品の冒頭" role="region" tabIndex={0}>
-        {order.map((id, i) => {
-          const w = works.get(id);
-          if (!w) return <section key={id} className="slide" aria-hidden="true" />;
-          const cut = cuts[id];
-          return (
-            <section key={id} className="slide" aria-roledescription="作品" aria-label={`${w.title}　${w.author}`} aria-hidden={i !== idx ? true : undefined} data-work={id}>
-              <div className="page">
-                <WorkHead title={w.title} author={w.author} minutes={w.minutes} />
-                <div className="clip" style={!free && cut ? { maxHeight: cut.clip } : free ? undefined : { maxHeight: 0 }} data-lines={cut?.lines} data-cut-pid={cut?.pid} data-cut-off={cut?.off}>
-                  <Body blocks={w.opening} hiddenAfter={free ? null : cut?.pid} />
-                  {!free && cut?.mask && <div className="clip-mask" aria-hidden="true" style={cut.mask} />}
-                </div>
-              </div>
-            </section>
-          );
-        })}
-        <section className="slide" aria-label="一巡しました" aria-hidden={idx !== order.length ? true : undefined} inert={idx !== order.length ? true : undefined}>
-          <div className="end-slide">
-            <p>ここまでの作品をすべて開きました。</p>
-            <div className="row">
-              <button type="button" className="btn plain" onClick={props.onAgain}>
-                もう一度読む
-              </button>
-              <button type="button" className="btn plain" onClick={props.onShelf}>
-                本棚
-              </button>
-            </div>
+    <>
+      <div hidden={!active} inert={!active || modalOpen ? true : undefined}>
+        <div className="feed-top">
+          <div className="pill glass">
+            <a className="btn icon" href="/works" aria-label="さがす" title="さがす">
+              <IconSearch />
+            </a>
+            <button type="button" className="btn icon" aria-label="本棚" title="本棚" onClick={props.onShelf}>
+              <IconShelf />
+            </button>
+            <button type="button" className="btn icon" aria-label="文字設定" title="文字設定" onClick={(e) => props.onSettings(e.currentTarget)}>
+              <IconType />
+            </button>
           </div>
-        </section>
-      </div>
-      <div ref={bottomRef} className={`feed-bottom${leaving ? ' leaving' : ''}`}>
-        <button type="button" className={`btn solo glass${isSaved ? ' saved-mark' : ''}`} aria-label={isSaved ? '保存を解除' : '保存'} aria-pressed={isSaved} disabled={atEnd} onClick={toggleSave}>
-          <IconBookmark filled={isSaved} />
-        </button>
-        <button type="button" className="btn main glass" disabled={atEnd} onClick={continueReading}>
-          続きを読む
-        </button>
-        <div className="stack glass">
-          <button type="button" className="btn" aria-label="前へ" aria-disabled={idx === 0} onClick={() => idx > 0 && go(-1)}>
-            <IconUp />
+        </div>
+        <div ref={ref} className={`feed${free ? ' free' : ''}`} aria-label="作品の冒頭" role="region" tabIndex={0}>
+          {order.map((id, i) => {
+            const w = works.get(id);
+            if (!w) return <section key={id} className="slide" aria-hidden="true" />;
+            const cut = cuts[id];
+            return (
+              <section key={id} className="slide" aria-roledescription="作品" aria-label={`${w.title}　${w.author}`} aria-hidden={i !== idx ? true : undefined} data-work={id}>
+                <div className="page">
+                  <WorkHead work={w} authors={authors} focusable={i === idx} />
+                  <div className="clip" style={!free && cut ? { maxHeight: cut.clip } : free ? undefined : { maxHeight: 0 }} data-lines={cut?.lines} data-cut-pid={cut?.pid} data-cut-off={cut?.off}>
+                    <Body blocks={w.opening} hiddenAfter={free ? null : cut?.pid} />
+                    {!free && cut?.mask && <div className="clip-mask" aria-hidden="true" style={cut.mask} />}
+                  </div>
+                </div>
+              </section>
+            );
+          })}
+          <section className="slide" aria-label="一巡しました" aria-hidden={idx !== order.length ? true : undefined} inert={idx !== order.length ? true : undefined}>
+            <div className="end-slide">
+              <p>ここまでの作品をすべて開きました。</p>
+              <div className="row">
+                <button type="button" className="btn plain" onClick={props.onAgain}>
+                  もう一度読む
+                </button>
+                <button type="button" className="btn plain" onClick={props.onShelf}>
+                  本棚
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div ref={bottomRef} className={`feed-bottom${leaving ? ' leaving' : ''}`}>
+          <button type="button" className={`btn solo glass${isSaved ? ' saved-mark' : ''}`} aria-label={isSaved ? '保存を解除' : '保存'} aria-pressed={isSaved} disabled={atEnd} onClick={toggleSave}>
+            <IconBookmark filled={isSaved} />
           </button>
-          <button type="button" className="btn" aria-label="次へ" aria-disabled={atEnd} onClick={() => !atEnd && go(1)}>
-            <IconDown />
+          <button type="button" className="btn main glass" disabled={atEnd} onClick={continueReading}>
+            続きを読む
           </button>
+          <button type="button" className="btn comments-btn glass" aria-label="読了した人のコメント" disabled={atEnd} onClick={(e) => setComments(e.currentTarget)}>
+            <IconComment />
+          </button>
+          <div className="stack glass">
+            <button type="button" className="btn" aria-label="前へ" aria-disabled={idx === 0} onClick={() => idx > 0 && go(-1)}>
+              <IconUp />
+            </button>
+            <button type="button" className="btn" aria-label="次へ" aria-disabled={atEnd} onClick={() => !atEnd && go(1)}>
+              <IconDown />
+            </button>
+          </div>
         </div>
       </div>
-    </div>
+      {comments && active && currentWork && (
+        <CommentsSheet workId={currentWork.id} title={currentWork.title} floor={cutPercent(currentWork.opening, currentWork.chars, cuts[currentWork.id])} onClose={closeComments} opener={comments} />
+      )}
+    </>
   );
 }

@@ -11,3 +11,6 @@
 
 /og/*
   Cache-Control: public, max-age=3600
+
+/portraits/*
+  Cache-Control: public, max-age=86400

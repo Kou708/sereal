@@ -1,0 +1,14 @@
+{
+  "_comment": "肖像の採用候補。キーは青空文庫の人物ID(6桁)。source:'ndl' は国立国会図書館「近代日本人の肖像」(page=人物ページ番号 /portrait/datas/<page>、image=画像ファイル名(拡張子なし)、crop=元画像上の顔中心の正方形 px)。source:'commons' は Commons の file。人物ページの名前・生没年と利用条件(about)は build-authors が実行時に確認し、満たさなければ採用しない。新美南吉・中島敦・小川未明は NDL に人物ページがない（1101人の人名索引で確認）ため未登録。",
+  "portraits": {
+    "000879": { "source": "ndl", "page": 224, "image": "0224_1", "crop": { "left": 73, "top": 110, "size": 520 } },
+    "000025": { "source": "ndl", "page": 228, "image": "0228_1", "crop": { "left": 192, "top": 51, "size": 400 }, "year": "1922" },
+    "000050": { "source": "ndl", "page": 230, "image": "0230_1", "crop": { "left": 283, "top": 30, "size": 400 } },
+    "000038": { "source": "ndl", "page": 262, "image": "0262_1", "crop": { "left": 170, "top": 60, "size": 680 } },
+    "000148": { "source": "ndl", "page": 307, "image": "0307_1", "crop": { "left": 95, "top": 50, "size": 600 } },
+    "000129": { "source": "ndl", "page": 342, "image": "0342_2", "crop": { "left": 90, "top": 30, "size": 620 }, "year": "1916" },
+    "000081": { "source": "ndl", "page": 4318, "image": "4318_6", "crop": { "left": 560, "top": 40, "size": 440 } },
+    "000074": { "source": "ndl", "page": 6239, "image": "6239_1", "crop": { "left": 215, "top": 10, "size": 500 } },
+    "000096": { "source": "ndl", "page": 6451, "image": "6451_1", "crop": { "left": 120, "top": 90, "size": 560 } }
+  }
+}

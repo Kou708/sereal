@@ -1,5 +1,5 @@
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
-import { shot } from './helpers';
+import { pressEnd, shot } from './helpers';
 
 type Mode = 'share-ok' | 'share-cancel' | 'copy-ok' | 'copy-fail';
 
@@ -32,7 +32,7 @@ async function stub(page: Page, mode: Mode) {
 async function openEnd(page: Page, id: string) {
   await page.goto(`/read/${id}`);
   await expect(page.locator('footer.end')).toBeAttached();
-  await page.keyboard.press('End');
+  await pressEnd(page);
 }
 
 const firstLine = (request: APIRequestContext, id: string) =>

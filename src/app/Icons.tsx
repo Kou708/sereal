@@ -63,3 +63,14 @@ export const IconSearch = () => (
     <path d="M15.5 15.5L20 20" />
   </Svg>
 );
+export const IconComment = () => (
+  <Svg>
+    <path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5h-7.5L7 20.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z" />
+  </Svg>
+);
+export const IconQuote = () => (
+  <Svg>
+    <path d="M5 19.5h14" />
+    <path d="M7 15.5l8.5-8.5 2 2L9 17.5H7z" />
+  </Svg>
+);

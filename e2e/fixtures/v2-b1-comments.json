@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "demo": true,
+  "note": "E2E 用のフィクスチャ（実データではない）",
+  "comments": [
+    { "id": "t1", "workId": "aozora-427", "label": "読者A", "at": 1, "spoiler": false, "text": "テスト用コメント：書き出しの印象。" },
+    { "id": "t2", "workId": "aozora-427", "label": "読者B", "at": 45, "spoiler": false, "text": "テスト用コメント：中盤に触れる。" },
+    { "id": "t3", "workId": "aozora-427", "label": "読者C", "at": 100, "spoiler": true, "text": "テスト用コメント：結末に触れる。" },
+    { "id": "t4", "workId": "aozora-427", "label": "読者D", "at": 100, "spoiler": false, "text": "テスト用コメント：読後の感想。" }
+  ]
+}

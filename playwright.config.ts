@@ -17,6 +17,8 @@ export default defineConfig({
     trace: 'off',
     screenshot: 'off',
     locale: 'ja-JP',
+    // Service Worker は既定で無効（page.route による通信操作を妨げないため）。SW の試験は e2e/v2-c-*.spec.ts で allow にする
+    serviceWorkers: 'block',
     // 公開URLを検証するとき、プロキシ経由の環境ではテストランナー側の HTTP リクエストもプロキシを通す
     ...(process.env.E2E_BASE_URL && process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {}),
   },

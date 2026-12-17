@@ -19,3 +19,4 @@ SPEC.md
 *.webp
 .DS_Store
 .embed/
+!public/portraits/*.webp

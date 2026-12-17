@@ -37,6 +37,10 @@ export interface Work {
   id: string;
   title: string;
   author: string;
+  /** 著者ID（authors.json の Author.id） */
+  authorId: string;
+  /** 初出年 'YYYY'（図書カードの初出情報から確実に取れる場合のみ） */
+  published?: string;
   /** 親文字数（ルビの読みを含まない） */
   chars: number;
   minutes: number;
@@ -49,6 +53,10 @@ export interface WorkSummary {
   id: string;
   title: string;
   author: string;
+  /** 著者ID（authors.json の Author.id） */
+  authorId: string;
+  /** 初出年 'YYYY'（図書カードの初出情報から確実に取れる場合のみ） */
+  published?: string;
   chars: number;
   minutes: number;
   hasChapters: boolean;
@@ -71,4 +79,30 @@ export interface Recs {
   generatedAt: string;
   inputHash: string;
   neighbors: Record<string, { id: string; score: number }[]>;
+}
+
+export interface AuthorPortrait {
+  /** /portraits/<authorId>.webp（96x96）。2倍版は /portraits/<authorId>@2x.webp（192x192） */
+  src: string;
+  credit: string;
+  license: string;
+  sourceUrl: string;
+}
+
+export interface Author {
+  /** 'aozora-person-<青空文庫の人物ID>' */
+  id: string;
+  name: string;
+  kana: string;
+  born?: string;
+  died?: string;
+  /** 青空文庫の作家別作品リストURL */
+  aozoraUrl: string;
+  portrait: AuthorPortrait | null;
+}
+
+export interface AuthorIndex {
+  version: number;
+  generatedAt: string;
+  authors: Author[];
 }

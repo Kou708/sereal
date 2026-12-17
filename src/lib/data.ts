@@ -1,4 +1,5 @@
 import type { Recs, Work, WorkIndex } from '../shared/types';
+import type { AuthorIndex } from '../shared/types';
 
 export type LoadErrorKind = 'timeout' | 'offline' | 'server' | 'broken' | 'empty' | 'notfound';
 
@@ -12,6 +13,7 @@ export class LoadError extends Error {
 
 export const INDEX_URL = '/data/v1/index.json';
 export const RECS_URL = '/data/v1/recs.json';
+export const AUTHORS_URL = '/data/v1/authors.json';
 const TIMEOUT_MS = 15000;
 
 async function getJson<T>(url: string, timeout = TIMEOUT_MS): Promise<T> {
@@ -77,6 +79,21 @@ export async function loadRecs(): Promise<Recs | null> {
   } catch {
     return null;
   }
+}
+
+/** 作家データ。無い・壊れている場合は null（肖像はモノグラム、作家ページは作品側の情報だけで表示） */
+let authorsPromise: Promise<AuthorIndex | null> | null = null;
+export function loadAuthors(): Promise<AuthorIndex | null> {
+  if (!authorsPromise) {
+    authorsPromise = getJson<AuthorIndex>(AUTHORS_URL, 8000)
+      .then((a) => (a && Array.isArray(a.authors) ? { ...a, authors: a.authors.filter((x) => x && typeof x.id === 'string' && typeof x.name === 'string') } : null))
+      .catch(() => null)
+      .then((r) => {
+        if (!r) authorsPromise = null; // 取得できなければ次回やり直す
+        return r;
+      });
+  }
+  return authorsPromise;
 }
 
 export const ERROR_TEXT: Record<LoadErrorKind, string> = {

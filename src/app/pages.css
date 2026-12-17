@@ -1,0 +1,405 @@
+/* 付属ページ（さがす・作家・SEREALについて・404）と本棚の拡張。色は共通の CSS 変数だけを使う */
+.pg {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: calc(var(--safe-t) + 10px) var(--pad) calc(var(--safe-b) + 56px);
+  color: var(--ink);
+}
+.pg-wide {
+  max-width: 720px;
+}
+.pg-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  margin-left: -12px;
+}
+.pg-mark,
+.pg-nf .pg-mark {
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Times New Roman', serif;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+.pg-h1 {
+  margin: 12px 0 14px;
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  outline: none;
+}
+.pg-h2 {
+  margin: 32px 0 6px;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.pg-h3 {
+  margin: 18px 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sub);
+}
+.pg p,
+.pg li {
+  font-size: 15px;
+  line-height: 1.85;
+}
+.pg a {
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line, var(--hair));
+}
+.pg a:hover {
+  text-decoration-color: currentColor;
+}
+.pg-link {
+  border: 0;
+  background: none;
+  padding: 0 4px;
+  min-height: 44px;
+  color: var(--sub);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.pg a:focus-visible,
+.pg-link:focus-visible,
+.pg-chip:focus-visible,
+.pg-select select:focus-visible,
+.pg-btn:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* 肖像（円形）。写真は外周に細線、無い場合は墨色の細線円に明朝1字 */
+.avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--line, var(--hair));
+  background: var(--paper);
+  vertical-align: middle;
+  line-height: 1;
+}
+.avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.15);
+}
+.avatar.mono {
+  font-family: var(--serif);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+/* さがす */
+.pg-find {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pg-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 0 14px;
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+}
+.pg-search svg {
+  width: 18px;
+  height: 18px;
+  color: var(--sub);
+  flex: none;
+}
+.pg-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  min-height: 48px;
+  font-size: 16px;
+  background: transparent;
+  outline: none;
+}
+.pg-search:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.pg-filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.pg-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--line, var(--hair));
+  font-size: 13px;
+  color: var(--sub);
+}
+.pg-select select {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  text-overflow: ellipsis;
+}
+.pg-select select option {
+  color: #232425;
+  background: #fff;
+}
+.pg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pg-chip {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--sub);
+  box-shadow: 0 0 0 1px var(--line, var(--hair));
+  font-size: 14px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.pg-chip[aria-pressed='true'] {
+  color: var(--paper);
+  background: var(--ink);
+  box-shadow: none;
+}
+.pg-count {
+  gap: 12px;
+  margin: 10px 0 0;
+  font-size: 13px !important;
+  color: var(--sub);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.pg-empty {
+  color: var(--sub);
+}
+.pg-rows {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+}
+.pg-row {
+  border-bottom: 1px solid var(--line, var(--hair));
+}
+.pg-row a {
+  display: block;
+  padding: 16px 0;
+  min-height: 44px;
+  text-decoration: none;
+}
+.pg-row a:focus-visible {
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+.pg-row-title {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.pg-row-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--sub);
+}
+.pg-row-meta .dot {
+  margin: 0 -2px;
+}
+.pg-row-status {
+  margin-left: 6px;
+  color: var(--accent);
+}
+.pg-row-head {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  margin-top: 6px;
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--ink);
+}
+.pg-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+.pg-btn {
+  box-shadow: 0 0 0 1px var(--line, var(--hair));
+  padding: 0 18px;
+  font-size: 14px;
+}
+
+/* 著者 */
+.pg-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 8px 0 4px;
+}
+.pg-head .pg-h1 {
+  margin: 0 0 6px;
+}
+.pg-head .avatar.mono {
+  font-size: 44px !important;
+}
+.pg-author-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.pg-kana {
+  font-size: 14px;
+  color: var(--sub);
+  letter-spacing: 0.04em;
+}
+.pg-span {
+  font-family: var(--serif);
+  font-size: 16px;
+}
+.pg-foot {
+  margin-top: 28px;
+}
+.pg-foot p {
+  margin: 0;
+}
+.pg-credit {
+  font-size: 13px !important;
+  color: var(--sub);
+}
+.pg-ext {
+  display: inline-block;
+  padding: 11px 0;
+  line-height: 1.5;
+}
+.pg-stat {
+  margin: 0 0 4px;
+  color: var(--sub);
+  font-size: 14px !important;
+}
+
+/* SEREALについて */
+.pg-sec p,
+.pg-list {
+  margin: 6px 0;
+}
+.pg-list {
+  padding-left: 1.2em;
+}
+.pg-list li {
+  margin: 6px 0;
+}
+.pg-credits li {
+  font-size: 13px;
+  line-height: 1.7;
+}
+.pg-sec a {
+  display: inline-block;
+  min-height: 24px;
+}
+
+/* 404 */
+.pg-nf {
+  align-items: flex-start;
+}
+.pg-nf .row {
+  flex-wrap: wrap;
+}
+
+/* 本棚の拡張 */
+.shelf-stats {
+  margin: -6px 0 12px;
+  font-size: 13px;
+  color: var(--sub);
+}
+.items.quotes .iq {
+  margin: 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--accent);
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.9;
+}
+.shelf-data {
+  margin-top: 32px;
+}
+.shelf-data h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 600;
+}
+.shelf-data-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.shelf-import {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--sub);
+}
+.shelf-about {
+  margin: 28px 0 0;
+}
+.shelf-about a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--sub);
+}
+
+@media (min-width: 900px) {
+  .pg-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pg-row a:hover .pg-row-title {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--line, var(--hair));
+  }
+}
+
+.pg-credit .pg-ext,
+.pg-credits .pg-ext {
+  margin-left: 8px;
+  padding: 0;
+}

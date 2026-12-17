@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Work, WorkSummary } from '../shared/types';
-import { Body, WorkHead } from './Body';
+import { Body, WorkHead, useAuthors, type WorkLike } from './Body';
 import { anchorDelta, captureAnchor, type Anchor } from '../lib/geometry';
-import { loadWork, peekWork, ERROR_TEXT, LoadError } from '../lib/data';
+import { loadIndex, loadRecs, loadWork, peekWork, ERROR_TEXT, LoadError } from '../lib/data';
 import { store } from '../lib/store';
 import { useStore } from './useStore';
-import { IconBack, IconBookmark, IconShare, IconToc, IconType } from './Icons';
+import { IconBack, IconBookmark, IconComment, IconQuote, IconShare, IconToc, IconType } from './Icons';
+import { addHighlight, rangeOf, removeHighlight, spanFromSelection, type SelectionSpan } from '../lib/highlights';
+import { CommentsSheet } from './Comments';
 import { READ_CHARS_PER_MINUTE } from '../shared/text';
 
 export interface ReaderProps {
@@ -40,6 +42,15 @@ export function Reader(props: ReaderProps) {
   const restoring = useRef<Anchor | null>(props.restoreAnchor);
   const saved = useStore((d) => d.saved.some((s) => s.id === summary.id));
   const finishedRef = useRef(false);
+  const authors = useAuthors();
+  const [comments, setComments] = useState<HTMLElement | null>(null);
+  const closeComments = useCallback(() => setComments(null), []);
+  const modalOpen = props.modalOpen || comments !== null;
+  const highlights = useStore((d) => d.highlights);
+  const mine = useMemo(() => highlights.filter((h) => h.workId === summary.id), [highlights, summary.id]);
+  const [sel, setSel] = useState<SelectionSpan | null>(null);
+  const [kept, setKept] = useState<null | 'add' | 'remove'>(null);
+  const keptRef = useRef(false);
 
   // 固定配置のバー内にフォーカスがあると、エンジンによっては Home/End/PageUp/PageDown が本文に届かない。本文のスクロールに回す
   useEffect(() => {
@@ -168,7 +179,13 @@ export function Reader(props: ReaderProps) {
         if (!a) return;
         lastAnchor.current = a;
         props.onAnchor(a);
-        if (work) store.setPosition(summary.id, { pid: a.pid, off: a.off, progress: p, at: Date.now() });
+        if (work)
+          store.setPosition(summary.id, {
+            pid: a.pid,
+            off: a.off,
+            progress: p,
+            at: Date.now(),
+          });
       }, 250);
     };
     const onScroll = () => {
@@ -214,6 +231,65 @@ export function Reader(props: ReaderProps) {
     if (d !== null && Math.abs(d) > 1) window.scrollBy(0, d);
   }, [props.settingsKey]);
 
+  // 保存した一文に薄い朱の下線（CSS Custom Highlight。DOM を変えないので位置の計測に影響しない）
+  useEffect(() => {
+    const reg = typeof CSS !== 'undefined' ? (CSS as unknown as { highlights?: HighlightRegistry }).highlights : undefined;
+    const body = bodyRef.current;
+    if (!reg || typeof Highlight === 'undefined' || !body) return;
+    const ranges: Range[] = [];
+    for (const h of mine) {
+      const el = body.querySelector(`[data-pid="${CSS.escape(h.blockId)}"]`);
+      const r = el && rangeOf(el, h.start, h.end);
+      if (r) ranges.push(r);
+    }
+    reg.set('sereal-quote', new Highlight(...ranges));
+    return () => {
+      reg.delete('sereal-quote');
+    };
+  }, [mine, blocks]);
+
+  // 文字を選ぶと「一文を残す」。OS の選択メニュー（選択範囲の上）を避けて画面下側に出す
+  useEffect(() => {
+    let hideTimer = 0;
+    const onSel = () => {
+      const body = bodyRef.current;
+      const span = body ? spanFromSelection(body, window.getSelection()) : null;
+      window.clearTimeout(hideTimer);
+      if (keptRef.current) return; // 「残しました」を見せている間は選択の解除で消さない
+      if (span) {
+        setSel(span);
+        setKept(null);
+      } else hideTimer = window.setTimeout(() => setSel(null), 300);
+    };
+    document.addEventListener('selectionchange', onSel);
+    return () => {
+      document.removeEventListener('selectionchange', onSel);
+      window.clearTimeout(hideTimer);
+    };
+  }, []);
+
+  const existing = sel ? mine.find((h) => h.blockId === sel.blockId && h.start <= sel.start && h.end >= sel.end) : undefined;
+  const keep = async () => {
+    if (!sel) return;
+    if (existing) await removeHighlight(existing.id);
+    else
+      await addHighlight({
+        workId: summary.id,
+        blockId: sel.blockId,
+        start: sel.start,
+        end: sel.end,
+        text: sel.text,
+      });
+    setKept(existing ? 'remove' : 'add');
+    keptRef.current = true;
+    window.getSelection()?.removeAllRanges();
+    window.setTimeout(() => {
+      keptRef.current = false;
+      setSel(null);
+      setKept(null);
+    }, 1400);
+  };
+
   const onTap = (e: React.MouseEvent) => {
     const t = e.target as HTMLElement;
     if (t.closest('a,button,summary,input,details,label')) return;
@@ -231,129 +307,223 @@ export function Reader(props: ReaderProps) {
   const title = summary.title;
 
   const toggleSave = () => (saved ? store.unsave(summary.id) : store.save(summary.id));
+  const related = useRelated(summary.id, summary.author, (summary as WorkLike).authorId, !!work);
 
   const src = work?.source;
   const revealAfter = props.startAnchor?.pid ?? null;
   const bodyEl = useMemo(() => <Body blocks={blocks} revealAfter={revealAfter} />, [blocks, revealAfter]);
 
   return (
-    <div className="reader" inert={props.modalOpen ? true : undefined} onFocusCapture={() => setBars(true)}>
-      <div className="topline" style={{ '--p': progress } as React.CSSProperties} aria-hidden="true" />
-      <div className={`bar top glass${bars ? '' : ' hidden'}`}>
-        <button type="button" className="btn icon" aria-label="戻る" onClick={props.onBack}>
-          <IconBack />
-        </button>
-        <div className="center">
-          <span className="t1">{title}</span>
-          {chapter && <span className="t2">{chapter}</span>}
-        </div>
-        <div className="right">
-          {chapters.length > 0 && (
-            <button type="button" className="btn icon" aria-label="目次" onClick={(e) => props.onToc(e.currentTarget, chapters, (id) => jumpTo(id, 0))}>
-              <IconToc />
-            </button>
-          )}
-          <button type="button" className="btn icon" aria-label="文字設定" onClick={(e) => props.onSettings(e.currentTarget)}>
-            <IconType />
+    <>
+      <div className="reader" inert={modalOpen ? true : undefined} onFocusCapture={() => setBars(true)}>
+        <div className="topline" style={{ '--p': progress } as React.CSSProperties} aria-hidden="true" />
+        <div className={`bar top glass${bars ? '' : ' hidden'}`}>
+          <button type="button" className="btn icon" aria-label="戻る" onClick={props.onBack}>
+            <IconBack />
           </button>
-        </div>
-      </div>
-      <article ref={articleRef} className="page" aria-labelledby="work-title" onClick={onTap} data-work={summary.id}>
-        <WorkHead title={summary.title} author={summary.author} minutes={summary.minutes} headingId="work-title" />
-        <div ref={bodyRef} className="body">
-          {bodyEl}
-        </div>
-        {!work && error && (
-          <div className="retry-box" role="alert">
-            <span>続きを読み込めませんでした。{error}</span>
-            <button type="button" className="btn plain" onClick={load}>
-              再試行
+          <div className="center">
+            <span className="t1">{title}</span>
+            {chapter && <span className="t2">{chapter}</span>}
+          </div>
+          <div className="right">
+            {chapters.length > 0 && (
+              <button type="button" className="btn icon" aria-label="目次" onClick={(e) => props.onToc(e.currentTarget, chapters, (id) => jumpTo(id, 0))}>
+                <IconToc />
+              </button>
+            )}
+            <button type="button" className="btn icon" aria-label="文字設定" onClick={(e) => props.onSettings(e.currentTarget)}>
+              <IconType />
             </button>
           </div>
-        )}
-        {!work && !error && (
-          <p className="retry-box" role="status">
-            続きを読み込んでいます
-          </p>
-        )}
-        {work && (
-          <footer className="end">
-            <div className="row">
-              <button type="button" className={`btn plain${saved ? ' saved-mark' : ''}`} aria-pressed={saved} onClick={toggleSave}>
-                <IconBookmark filled={saved} />
-                {saved ? '保存済み' : '保存'}
-              </button>
-              <button type="button" className="btn plain" onClick={() => props.onShare(summary.id)}>
-                <IconShare />
-                共有
+        </div>
+        <article ref={articleRef} className="page" aria-labelledby="work-title" onClick={onTap} data-work={summary.id}>
+          <WorkHead work={summary} headingId="work-title" authors={authors} />
+          <div ref={bodyRef} className="body">
+            {bodyEl}
+          </div>
+          {!work && error && (
+            <div className="retry-box" role="alert">
+              <span>続きを読み込めませんでした。{error}</span>
+              <button type="button" className="btn plain" onClick={load}>
+                再試行
               </button>
             </div>
-            <button type="button" className="btn next" onClick={props.onNext}>
-              次の作品
+          )}
+          {!work && !error && (
+            <p className="retry-box" role="status">
+              続きを読み込んでいます
+            </p>
+          )}
+          {work && (
+            <footer className="end">
+              <div className="row">
+                <button type="button" className={`btn plain${saved ? ' saved-mark' : ''}`} aria-pressed={saved} onClick={toggleSave}>
+                  <IconBookmark filled={saved} />
+                  {saved ? '保存済み' : '保存'}
+                </button>
+                <button type="button" className="btn plain" onClick={() => props.onShare(summary.id)}>
+                  <IconShare />
+                  共有
+                </button>
+                <button type="button" className="btn plain" aria-label="読了した人のコメント" onClick={(e) => setComments(e.currentTarget)}>
+                  <IconComment />
+                  コメント
+                </button>
+              </div>
+              <button type="button" className="btn next" onClick={props.onNext}>
+                次の作品
+              </button>
+              {related.near.length > 0 && <RelatedList title="この書き出しに近い作品" items={related.near} testId="near" />}
+              {related.same.length > 0 && <RelatedList title="同じ作家の作品" items={related.same} testId="same-author" />}
+              {src && (
+                <details className="source">
+                  <summary>出典</summary>
+                  <p>
+                    {work.title}　{work.author}
+                    <br />
+                    初出：{src.firstPublication || '記載なし'}
+                  </p>
+                  <div className="bib">{src.bibliography.join('\n')}</div>
+                  <p>
+                    本文は
+                    <a href={src.cardUrl} target="_blank" rel="noopener noreferrer">
+                      青空文庫の図書カード
+                    </a>
+                    からリンクされた
+                    <a href={src.fileUrl} target="_blank" rel="noopener noreferrer">
+                      XHTMLファイル
+                    </a>
+                    を元にしています（取得 {src.fetchedAt.slice(0, 10)}
+                    ）。書誌データは青空文庫により
+                    <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener noreferrer">
+                      クリエイティブ・コモンズ 表示 4.0
+                    </a>
+                    で提供されています。
+                  </p>
+                  <p>このサイトでの加工：</p>
+                  <ul>
+                    {src.processing.map((p) => (
+                      <li key={p}>{p}</li>
+                    ))}
+                  </ul>
+                  {src.notationNotes.length > 0 && <div className="bib">{src.notationNotes.join('\n')}</div>}
+                </details>
+              )}
+            </footer>
+          )}
+        </article>
+        <div className={`bar bottom glass${bars ? '' : ' hidden'}`} role="group" aria-label="読書の進み具合">
+          <div className="progress-row">
+            <div className="track" role="progressbar" aria-label="進捗" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
+              <i style={{ '--p': progress } as React.CSSProperties} />
+            </div>
+            <span className="pct" data-testid="pct">
+              {pct}%
+            </span>
+          </div>
+          <div className="sub-row">
+            <span>{chapter ?? ''}</span>
+            <span data-testid="remain">{done ? '' : `残り約${Math.max(1, remain)}分`}</span>
+          </div>
+        </div>
+        {sel && !modalOpen && (
+          <div className="quote-pop glass" role="status">
+            <button type="button" className="btn" onPointerDown={(e) => e.preventDefault()} onMouseDown={(e) => e.preventDefault()} onClick={keep} disabled={kept !== null}>
+              <IconQuote />
+              {kept ? (kept === 'remove' ? '外しました' : '残しました') : existing ? '残した一文を外す' : '一文を残す'}
             </button>
-            {src && (
-              <details className="source">
-                <summary>出典</summary>
-                <p>
-                  {work.title}　{work.author}
-                  <br />
-                  初出：{src.firstPublication || '記載なし'}
-                </p>
-                <div className="bib">{src.bibliography.join('\n')}</div>
-                <p>
-                  本文は
-                  <a href={src.cardUrl} target="_blank" rel="noopener noreferrer">
-                    青空文庫の図書カード
-                  </a>
-                  からリンクされた
-                  <a href={src.fileUrl} target="_blank" rel="noopener noreferrer">
-                    XHTMLファイル
-                  </a>
-                  を元にしています（取得 {src.fetchedAt.slice(0, 10)}）。書誌データは青空文庫により
-                  <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener noreferrer">
-                    クリエイティブ・コモンズ 表示 4.0
-                  </a>
-                  で提供されています。
-                </p>
-                <p>このサイトでの加工：</p>
-                <ul>
-                  {src.processing.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
-                {src.notationNotes.length > 0 && <div className="bib">{src.notationNotes.join('\n')}</div>}
-              </details>
-            )}
-          </footer>
+          </div>
         )}
-      </article>
-      <div className={`bar bottom glass${bars ? '' : ' hidden'}`} role="group" aria-label="読書の進み具合">
-        <div className="progress-row">
-          <div className="track" role="progressbar" aria-label="進捗" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
-            <i style={{ '--p': progress } as React.CSSProperties} />
+        {prompt && (
+          <div className="prompt glass" role="dialog" aria-label="読書位置">
+            <span>前回の続きがあります</span>
+            <div className="row">
+              <button type="button" className="btn" onClick={resume}>
+                続きから
+              </button>
+              <button type="button" className="btn" onClick={() => setPrompt(null)}>
+                最初から
+              </button>
+            </div>
           </div>
-          <span className="pct" data-testid="pct">
-            {pct}%
-          </span>
-        </div>
-        <div className="sub-row">
-          <span>{chapter ?? ''}</span>
-          <span data-testid="remain">{done ? '' : `残り約${Math.max(1, remain)}分`}</span>
-        </div>
+        )}
       </div>
-      {prompt && (
-        <div className="prompt glass" role="dialog" aria-label="読書位置">
-          <span>前回の続きがあります</span>
-          <div className="row">
-            <button type="button" className="btn" onClick={resume}>
-              続きから
-            </button>
-            <button type="button" className="btn" onClick={() => setPrompt(null)}>
-              最初から
-            </button>
-          </div>
-        </div>
-      )}
-    </div>
+      {comments && <CommentsSheet workId={summary.id} title={summary.title} floor={0} live={done ? 100 : progress * 100} onClose={closeComments} opener={comments} />}
+    </>
+  );
+}
+
+type RelItem = { id: string; title: string; author: string; line: string };
+
+let recsReq: ReturnType<typeof loadRecs> | null = null;
+
+/** 読了後の末尾: AI 近傍上位3件と、同じ作家の作品 */
+function useRelated(id: string, author: string, authorId: string | undefined, enabled: boolean) {
+  const [r, setR] = useState<{ near: RelItem[]; same: RelItem[] }>({
+    near: [],
+    same: [],
+  });
+  useEffect(() => {
+    if (!enabled) return;
+    let alive = true;
+    recsReq ??= loadRecs();
+    Promise.all([loadIndex(), recsReq]).then(
+      ([ix, recs]) => {
+        if (!alive) return;
+        const byId = new Map(ix.works.map((w) => [w.id, w as WorkSummary & WorkLike]));
+        const item = (w: WorkSummary): RelItem => ({
+          id: w.id,
+          title: w.title,
+          author: w.author,
+          line: firstLine(w.head),
+        });
+        const near = (recs?.neighbors[id] ?? [])
+          .map((n) => byId.get(n.id))
+          .filter((w): w is WorkSummary & WorkLike => !!w && w.id !== id)
+          .slice(0, 3)
+          .map(item);
+        const same = ix.works.filter((w) => w.id !== id && ((authorId && (w as WorkLike).authorId === authorId) || w.author === author)).map(item);
+        setR({ near, same });
+      },
+      () => undefined,
+    );
+    return () => {
+      alive = false;
+    };
+  }, [id, author, authorId, enabled]);
+  return r;
+}
+
+function firstLine(head: string): string {
+  const t = head.replace(/^[\s\u3000]+/, '');
+  const m = /^[^。！？」]*[。！？」]?/.exec(t);
+  return (m?.[0] || t).slice(0, 60);
+}
+
+/** アプリ内で別の作品を開く（戻るで今の作品に戻れるよう履歴に積む） */
+function openWork(e: React.MouseEvent, id: string) {
+  if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  const state = { v: 'read', id, from: 'shelf' };
+  history.pushState(state, '', `/read/${encodeURIComponent(id)}`);
+  window.dispatchEvent(new PopStateEvent('popstate', { state }));
+}
+
+function RelatedList({ title, items, testId }: { title: string; items: RelItem[]; testId: string }) {
+  return (
+    <section className="related" data-testid={testId} aria-label={title}>
+      <h2>{title}</h2>
+      <ul>
+        {items.map((w) => (
+          <li key={w.id}>
+            <a href={`/read/${encodeURIComponent(w.id)}`} onClick={(e) => openWork(e, w.id)}>
+              <span className="rt">{w.title}</span>
+              <span className="ra">{w.author}</span>
+              <span className="rl">{w.line}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

@@ -12,6 +12,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseAozoraXhtml, independentParentText } from './aozora/parse.ts';
+import { authorIdOf, publishedYear, readPerson } from './authors/card.ts';
 import { countChars, minutesFor, parentText } from '../src/shared/text.ts';
 import type { Block, Work, WorkIndex, WorkSummary } from '../src/shared/types.ts';
 
@@ -145,6 +146,10 @@ async function main() {
       if (!cardHtml.includes(`./files/${fileName}`)) throw new Error(`図書カードに ${fileName} へのリンクがない`);
       history.push(`図書カード取得 ${card.meta.fetchedAt}${card.fromCache ? '（キャッシュ）' : ''} sha256=${card.meta.sha256.slice(0, 16)}`);
       const info = readCard(cardHtml);
+      const person = readPerson(cardHtml);
+      if (!person) throw new Error('図書カードに作家データ（人物ID）がない');
+      const authorId = authorIdOf(person.personId);
+      const published = publishedYear(info.firstPublication);
       const rights = judgeRights(info);
       if (!rights.ok) {
         held.push({ id, title: item.title, author: item.author, reason: rights.reasons.join(' / '), cardUrl: item.cardUrl });
@@ -180,6 +185,8 @@ async function main() {
         id,
         title: parsed.title,
         author: parsed.author,
+        authorId,
+        ...(published ? { published } : {}),
         chars,
         minutes: minutesFor(chars),
         chapters: parsed.chapters,
@@ -210,6 +217,8 @@ async function main() {
         id,
         title: work.title,
         author: work.author,
+        authorId,
+        ...(published ? { published } : {}),
         chars,
         minutes: work.minutes,
         hasChapters: work.chapters.length > 0,

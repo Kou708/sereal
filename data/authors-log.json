@@ -1,0 +1,210 @@
+{
+  "generatedAt": "2026-12-17T10:07:16.736Z",
+  "source": "https://www.aozora.gr.jp/ (作家データ) / https://www.ndl.go.jp/portrait/ (肖像)",
+  "policy": "NDL「近代日本人の肖像」の利用条件(about)を実行時に確認でき、人物ページの名前・生没年が一致したもののみ採用。Commons は 429 のため未使用。不明は portrait: null",
+  "authors": [
+    {
+      "id": "aozora-person-000074",
+      "name": "梶井基次郎",
+      "aozoraUrl": "https://www.aozora.gr.jp/index_pages/person74.html",
+      "decision": "採用",
+      "source": "NDL 近代日本人の肖像",
+      "sourceUrl": "https://www.ndl.go.jp/portrait/datas/6239",
+      "imageUrl": "https://www.ndl.go.jp/portrait/img/portrait/6239_1.jpg",
+      "imageSha256": "bc6bf8500051b2452d5e6c11af2ce7bbc83c32b8152059e6d9852d28c7a001bb",
+      "imageSize": "921x1195",
+      "originalMaterial": "https://dl.ndl.go.jp/pid/1228193/1/5",
+      "licenseBasis": {
+        "url": "https://www.ndl.go.jp/portrait/about",
+        "quote": "電子展示会「近代日本人の肖像」に掲載している肖像画像は、全て著作権保護期間が満了した画像を利用しています。この電子展示会に掲載されたデジタル画像及び解説の転載・ご利用にあたっては、国立国会図書館へのお申込みは必要ありません。商用でご利用いただく場合も同様です。",
+        "termsUrl": "https://www.ndl.go.jp/sitepolicy/terms (公共データ利用規約 第1.0版に準拠)"
+      },
+      "nameCheck": "人物ページの名前・生没年(1901-1932)が作家データと一致",
+      "processing": "元画像(921x1195)から顔中心の正方形(left=215,top=10,size=500px)を切り出し、96px/192pxのwebpへ縮小。彩度を0.75倍にわずかに落とした（明るさ・コントラストは未変更）",
+      "fetchedAt": "2026-12-17T10:07:16.185Z"
+    },
+    {
+      "id": "aozora-person-000879",
+      "name": "芥川竜之介",
+      "aozoraUrl": "https://www.aozora.gr.jp/index_pages/person879.html",
+      "decision": "採用",
+      "source": "NDL 近代日本人の肖像",
+      "sourceUrl": "https://www.ndl.go.jp/portrait/datas/224",
+      "imageUrl": "https://www.ndl.go.jp/portrait/img/portrait/0224_1.jpg",
+      "imageSha256": "07936b57852a983acd321c6a5fd7c4b28a2c37f28848e70c4d21d989ebe9cd19",
+      "imageSize": "793x1145",
+      "originalMaterial": "https://dl.ndl.go.jp/pid/1173830/1/5",
+      "licenseBasis": {
+        "url": "https://www.ndl.go.jp/portrait/about",
+        "quote": "電子展示会「近代日本人の肖像」に掲載している肖像画像は、全て著作権保護期間が満了した画像を利用しています。この電子展示会に掲載されたデジタル画像及び解説の転載・ご利用にあたっては、国立国会図書館へのお申込みは必要ありません。商用でご利用いただく場合も同様です。",
+        "termsUrl": "https://www.ndl.go.jp/sitepolicy/terms (公共データ利用規約 第1.0版に準拠)"
+      },
+      "nameCheck": "人物ページの名前・生没年(1892-1927)が作家データと一致",
+      "processing": "元画像(793x1145)から顔中心の正方形(left=73,top=110,size=520px)を切り出し、96px/192pxのwebpへ縮小。彩度を0.75倍にわずかに落とした（明るさ・コントラストは未変更）",
+      "fetchedAt": "2026-12-17T10:07:16.250Z"
+    },
+    {
+      "id": "aozora-person-000121",
+      "name": "新美南吉",
+      "aozoraUrl": "https://www.aozora.gr.jp/index_pages/person121.html",
+      "decision": "なし",
+      "reason": "採用候補が未登録（crops.json）"
+    },
+    {
+      "id": "aozora-person-000148",
+      "name": "夏目漱石",
+      "aozoraUrl": "https://www.aozora.gr.jp/index_pages/person148.html",
+      "decision": "採用",
+      "source": "NDL 近代日本人の肖像",
+      "sourceUrl": "https://www.ndl.go.jp/portrait/datas/307",
+      "imageUrl": "https://www.ndl.go.jp/portrait/img/portrait/0307_1.jpg",
+      "imageSha256": "d4f3fee131cc30cb32f722e881b3c31fd424301d4b5b5b62ab144244c5d52af8",
+      "imageSize": "823x1201",
+      "originalMaterial": "https://dl.ndl.go.jp/pid/1226187/1/4",
+      "licenseBasis": {
+        "url": "https://www.ndl.go.jp/portrait/about",
+        "quote": "電子展示会「近代日本人の肖像」に掲載している肖像画像は、全て著作権保護期間が満了した画像を利用しています。この電子展示会に掲載されたデジタル画像及び解説の転載・ご利用にあたっては、国立国会図書館へのお申込みは必要ありません。商用でご利用いただく場合も同様です。",
+        "termsUrl": "https://www.ndl.go.jp/sitepolicy/terms (公共データ利用規約 第1.0版に準拠)"
+      },
+      "nameCheck": "人物ページの名前・生没年(1867-1916)が作家データと一致",
+      "processing": "元画像(823x1201)から顔中心の正方形(left=95,top=50,size=600px)を切り出し、96px/192pxのwebpへ縮小。彩度を0.75倍にわずかに落とした（明るさ・コントラストは未変更）",
+      "fetchedAt": "2026-12-17T10:07:16.301Z"
+    },
+    {
+      "id": "aozora-person-000081",
+      "name": "宮沢賢治",
+      "aozoraUrl": "https://www.aozora.gr.jp/index_pages/person81.html",
+      "decision": "採用",
+      "source": "NDL 近代日本人の肖像",
+      "sourceUrl": "https://www.ndl.go.jp/portrait/datas/4318",
+      "imageUrl": "https://www.ndl.go.jp/portrait/img/portrait/4318_6.jpg",
+      "imageSha256": "25a3ea29261ae5e482b576b4436f5766d32da5ca2c95b6604aa9709bbc4c89dd",
+      "imageSize": "1413x1839",
+      "originalMaterial": "https://dl.ndl.go.jp/pid/1236401/1/4",
+      "licenseBasis": {
+        "url": "https://www.ndl.go.jp/portrait/about",
+        "quote": "電子展示会「近代日本人の肖像」に掲載している肖像画像は、全て著作権保護期間が満了した画像を利用しています。この電子展示会に掲載されたデジタル画像及び解説の転載・ご利用にあたっては、国立国会図書館へのお申込みは必要ありません。商用でご利用いただく場合も同様です。",
+        "termsUrl": "https://www.ndl.go.jp/sitepolicy/terms (公共データ利用規約 第1.0版に準拠)"
+      },
+      "nameCheck": "人物ページの名前・生没年(1896-1933)が作家データと一致",
+      "processing": "元画像(1413x1839)から顔中心の正方形(left=560,top=40,size=440px)を切り出し、96px/192pxのwebpへ縮小。彩度を0.75倍にわずかに落とした（明るさ・コントラストは未変更）",
+      "fetchedAt": "2026-12-17T10:07:16.337Z"
+    },
+    {
+      "id": "aozora-person-000119",
+      "name": "中島敦",
+      "aozoraUrl": "https://www.aozora.gr.jp/index_pages/person119.html",
+      "decision": "なし",
+      "reason": "採用候補が未登録（crops.json）"
+    },
+    {
+      "id": "aozora-person-000096",
+      "name": "夢野久作",
+      "aozoraUrl": "https://www.aozora.gr.jp/index_pages/person96.html",
+      "decision": "採用",
+      "source": "NDL 近代日本人の肖像",
+      "sourceUrl": "https://www.ndl.go.jp/portrait/datas/6451",
+      "imageUrl": "https://www.ndl.go.jp/portrait/img/portrait/6451_1.jpg",
+      "imageSha256": "0fceae05a65f839339bba9056d1d17c0eb5e1866c716b432ab959d9b63b7caee",
+      "imageSize": "810x1210",
+      "originalMaterial": "https://dl.ndl.go.jp/pid/1194281/1/4",
+      "licenseBasis": {
+        "url": "https://www.ndl.go.jp/portrait/about",
+        "quote": "電子展示会「近代日本人の肖像」に掲載している肖像画像は、全て著作権保護期間が満了した画像を利用しています。この電子展示会に掲載されたデジタル画像及び解説の転載・ご利用にあたっては、国立国会図書館へのお申込みは必要ありません。商用でご利用いただく場合も同様です。",
+        "termsUrl": "https://www.ndl.go.jp/sitepolicy/terms (公共データ利用規約 第1.0版に準拠)"
+      },
+      "nameCheck": "人物ページの名前・生没年(1889-1936)が作家データと一致",
+      "processing": "元画像(810x1210)から顔中心の正方形(left=120,top=90,size=560px)を切り出し、96px/192pxのwebpへ縮小。彩度を0.75倍にわずかに落とした（明るさ・コントラストは未変更）",
+      "fetchedAt": "2026-12-17T10:07:16.397Z"
+    },
+    {
+      "id": "aozora-person-000129",
+      "name": "森鴎外",
+      "aozoraUrl": "https://www.aozora.gr.jp/index_pages/person129.html",
+      "decision": "採用",
+      "source": "NDL 近代日本人の肖像",
+      "sourceUrl": "https://www.ndl.go.jp/portrait/datas/342",
+      "imageUrl": "https://www.ndl.go.jp/portrait/img/portrait/0342_2.jpg",
+      "imageSha256": "c3de700ca43a63a31162de8a07688b0615cc429640c99c0dfa0634b0ab410528",
+      "imageSize": "780x1203",
+      "originalMaterial": "https://dl.ndl.go.jp/pid/1069406/1/6",
+      "photoYear": "1916",
+      "licenseBasis": {
+        "url": "https://www.ndl.go.jp/portrait/about",
+        "quote": "電子展示会「近代日本人の肖像」に掲載している肖像画像は、全て著作権保護期間が満了した画像を利用しています。この電子展示会に掲載されたデジタル画像及び解説の転載・ご利用にあたっては、国立国会図書館へのお申込みは必要ありません。商用でご利用いただく場合も同様です。",
+        "termsUrl": "https://www.ndl.go.jp/sitepolicy/terms (公共データ利用規約 第1.0版に準拠)"
+      },
+      "nameCheck": "人物ページの名前・生没年(1862-1922)が作家データと一致",
+      "processing": "元画像(780x1203)から顔中心の正方形(left=90,top=30,size=620px)を切り出し、96px/192pxのwebpへ縮小。彩度を0.75倍にわずかに落とした（明るさ・コントラストは未変更）",
+      "fetchedAt": "2026-12-17T10:07:16.480Z"
+    },
+    {
+      "id": "aozora-person-001475",
+      "name": "小川未明",
+      "aozoraUrl": "https://www.aozora.gr.jp/index_pages/person1475.html",
+      "decision": "なし",
+      "reason": "採用候補が未登録（crops.json）"
+    },
+    {
+      "id": "aozora-person-000038",
+      "name": "国木田独歩",
+      "aozoraUrl": "https://www.aozora.gr.jp/index_pages/person38.html",
+      "decision": "採用",
+      "source": "NDL 近代日本人の肖像",
+      "sourceUrl": "https://www.ndl.go.jp/portrait/datas/262",
+      "imageUrl": "https://www.ndl.go.jp/portrait/img/portrait/0262_1.jpg",
+      "imageSha256": "d980b7d3cd5dd1d64a070da528f0c4c0d531b244e369140ec60ac145a52cd896",
+      "imageSize": "1024x1540",
+      "originalMaterial": "https://dl.ndl.go.jp/pid/1243705/1/5",
+      "licenseBasis": {
+        "url": "https://www.ndl.go.jp/portrait/about",
+        "quote": "電子展示会「近代日本人の肖像」に掲載している肖像画像は、全て著作権保護期間が満了した画像を利用しています。この電子展示会に掲載されたデジタル画像及び解説の転載・ご利用にあたっては、国立国会図書館へのお申込みは必要ありません。商用でご利用いただく場合も同様です。",
+        "termsUrl": "https://www.ndl.go.jp/sitepolicy/terms (公共データ利用規約 第1.0版に準拠)"
+      },
+      "nameCheck": "人物ページの名前・生没年(1871-1908)が作家データと一致",
+      "processing": "元画像(1024x1540)から顔中心の正方形(left=170,top=60,size=680px)を切り出し、96px/192pxのwebpへ縮小。彩度を0.75倍にわずかに落とした（明るさ・コントラストは未変更）",
+      "fetchedAt": "2026-12-17T10:07:16.569Z"
+    },
+    {
+      "id": "aozora-person-000025",
+      "name": "有島武郎",
+      "aozoraUrl": "https://www.aozora.gr.jp/index_pages/person25.html",
+      "decision": "採用",
+      "source": "NDL 近代日本人の肖像",
+      "sourceUrl": "https://www.ndl.go.jp/portrait/datas/228",
+      "imageUrl": "https://www.ndl.go.jp/portrait/img/portrait/0228_1.jpg",
+      "imageSha256": "6567ebb614f444b063c6e3dc37b724fdcac5068a641cc16cb0c5cc92877c6b59",
+      "imageSize": "862x1279",
+      "originalMaterial": "https://dl.ndl.go.jp/pid/1684056/1/6",
+      "photoYear": "1922",
+      "licenseBasis": {
+        "url": "https://www.ndl.go.jp/portrait/about",
+        "quote": "電子展示会「近代日本人の肖像」に掲載している肖像画像は、全て著作権保護期間が満了した画像を利用しています。この電子展示会に掲載されたデジタル画像及び解説の転載・ご利用にあたっては、国立国会図書館へのお申込みは必要ありません。商用でご利用いただく場合も同様です。",
+        "termsUrl": "https://www.ndl.go.jp/sitepolicy/terms (公共データ利用規約 第1.0版に準拠)"
+      },
+      "nameCheck": "人物ページの名前・生没年(1878-1923)が作家データと一致",
+      "processing": "元画像(862x1279)から顔中心の正方形(left=192,top=51,size=400px)を切り出し、96px/192pxのwebpへ縮小。彩度を0.75倍にわずかに落とした（明るさ・コントラストは未変更）",
+      "fetchedAt": "2026-12-17T10:07:16.655Z"
+    },
+    {
+      "id": "aozora-person-000050",
+      "name": "泉鏡花",
+      "aozoraUrl": "https://www.aozora.gr.jp/index_pages/person50.html",
+      "decision": "採用",
+      "source": "NDL 近代日本人の肖像",
+      "sourceUrl": "https://www.ndl.go.jp/portrait/datas/230",
+      "imageUrl": "https://www.ndl.go.jp/portrait/img/portrait/0230_1.jpg",
+      "imageSha256": "4569afbcea33e4549e9940dbfe57b9b33c34d998ffd554f1b246886ec89f1d88",
+      "imageSize": "822x1207",
+      "originalMaterial": "https://dl.ndl.go.jp/pid/1171625/1/6",
+      "licenseBasis": {
+        "url": "https://www.ndl.go.jp/portrait/about",
+        "quote": "電子展示会「近代日本人の肖像」に掲載している肖像画像は、全て著作権保護期間が満了した画像を利用しています。この電子展示会に掲載されたデジタル画像及び解説の転載・ご利用にあたっては、国立国会図書館へのお申込みは必要ありません。商用でご利用いただく場合も同様です。",
+        "termsUrl": "https://www.ndl.go.jp/sitepolicy/terms (公共データ利用規約 第1.0版に準拠)"
+      },
+      "nameCheck": "人物ページの名前・生没年(1873-1939)が作家データと一致",
+      "processing": "元画像(822x1207)から顔中心の正方形(left=283,top=30,size=400px)を切り出し、96px/192pxのwebpへ縮小。彩度を0.75倍にわずかに落とした（明るさ・コントラストは未変更）",
+      "fetchedAt": "2026-12-17T10:07:16.736Z"
+    }
+  ]
+}

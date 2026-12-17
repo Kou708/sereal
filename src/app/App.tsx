@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Recs, WorkIndex, WorkSummary } from '../shared/types';
-import { loadIndex, loadRecs, LoadError, ERROR_TEXT, type LoadErrorKind } from '../lib/data';
+import { loadAuthors, loadIndex, loadRecs, LoadError, ERROR_TEXT, type LoadErrorKind } from '../lib/data';
 import { store, KEY_PREFIX } from '../lib/store';
 import { initialOrder, rerankTail, reshuffle } from '../lib/order';
 import type { Anchor } from '../lib/geometry';
@@ -12,11 +12,21 @@ import { SettingsSheet } from './SettingsSheet';
 import { Sheet } from './Sheet';
 import { Skeleton } from './Skeleton';
 import { useStore } from './useStore';
+import { WorksPage } from './pages/WorksPage';
+import { AuthorPage } from './pages/AuthorPage';
+import { AboutPage } from './pages/AboutPage';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { lookupOf, resolveAuthor, type PageWork } from './pages/lib';
+import type { Author } from './pages/types';
+import './pages.css';
 
 type Route =
   | { v: 'feed' }
   | { v: 'read'; id: string; from: 'feed' | 'shelf' | 'direct'; start: Anchor | null; restore: Anchor | null }
   | { v: 'shelf'; fromApp: boolean }
+  | { v: 'works'; fromApp: boolean }
+  | { v: 'author'; id: string; fromApp: boolean }
+  | { v: 'about'; fromApp: boolean }
   | { v: 'notfound' };
 
 interface HState {
@@ -32,6 +42,22 @@ interface HState {
 const SESSION_KEY = KEY_PREFIX + 'session';
 const BRAND = 'SEREAL';
 
+/** アプリ内ページ（付属ページ）の経路。該当しなければ null */
+function pageRoute(path: string, fromApp: boolean): Route | null {
+  if (path === '/shelf' || path === '/shelf/') return { v: 'shelf', fromApp };
+  if (path === '/works' || path === '/works/') return { v: 'works', fromApp };
+  if (path === '/about' || path === '/about/') return { v: 'about', fromApp };
+  const m = /^\/authors\/([^/]+)\/?$/.exec(path);
+  if (m) {
+    try {
+      return { v: 'author', id: decodeURIComponent(m[1]), fromApp };
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
 function parseRoute(): Route {
   const path = location.pathname;
   const st = (history.state ?? {}) as HState;
@@ -40,7 +66,8 @@ function parseRoute(): Route {
     const id = decodeURIComponent(m[1]);
     return { v: 'read', id, from: st.from ?? 'direct', start: null, restore: st.anchor ?? null };
   }
-  if (path === '/shelf' || path === '/shelf/') return { v: 'shelf', fromApp: !!st.fromApp };
+  const pr = pageRoute(path, !!st.fromApp);
+  if (pr) return pr;
   if (path === '/' || path === '/index.html') return { v: 'feed' };
   return { v: 'notfound' };
 }
@@ -79,6 +106,8 @@ export function App() {
   const settings = useStore((d) => d.settings);
   const liked = useStore((d) => [...d.saved.map((s) => s.id), ...d.finished].join(','));
   const [attempt, setAttempt] = useState(0);
+  const [authorList, setAuthorList] = useState<Author[]>([]);
+  const [authorsLoaded, setAuthorsLoaded] = useState(false);
 
   // 起動: 端末データと冒頭一覧を並行して読む
   useEffect(() => {
@@ -104,7 +133,24 @@ export function App() {
     loadRecs().then(setRecs);
   }, [ready]);
 
+  // 作家データ（無くても読書は続く。肖像はモノグラム、作家ページは作品側の情報だけになる）
+  useEffect(() => {
+    if (!ready) return;
+    let alive = true;
+    loadAuthors().then((a) => {
+      if (!alive) return;
+      setAuthorList(a?.authors ?? []);
+      setAuthorsLoaded(true);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [ready]);
+
   const works = useMemo(() => new Map<string, WorkSummary>((index?.works ?? []).map((w) => [w.id, w])), [index]);
+  const workList = useMemo(() => (index?.works ?? []) as PageWork[], [index]);
+  const lookup = useMemo(() => lookupOf(authorList), [authorList]);
+  const authorPage = useMemo(() => (route.v === 'author' ? resolveAuthor(route.id, workList, lookup) : null), [route, workList, lookup]);
   const items = useMemo(() => (index?.works ?? []).map((w) => ({ id: w.id, author: w.author })), [index]);
 
   // セッション内で固定の並びを作る（再読み込みでも同じ）
@@ -171,9 +217,12 @@ export function App() {
       const w = works.get(route.id);
       document.title = w ? `${w.title} — ${w.author}｜${BRAND}` : index ? `見つかりません｜${BRAND}` : BRAND;
     } else if (route.v === 'shelf') document.title = `本棚｜${BRAND}`;
+    else if (route.v === 'works') document.title = `さがす｜${BRAND}`;
+    else if (route.v === 'about') document.title = `SEREALについて｜${BRAND}`;
+    else if (route.v === 'author') document.title = authorPage ? `${authorPage.name}｜${BRAND}` : authorsLoaded ? `見つかりません｜${BRAND}` : BRAND;
     else if (route.v === 'notfound') document.title = `見つかりません｜${BRAND}`;
     else document.title = BRAND;
-  }, [route, works, index]);
+  }, [route, works, index, authorPage, authorsLoaded]);
 
   // ブラウザの戻る・進む
   useEffect(() => {
@@ -243,14 +292,42 @@ export function App() {
     }
   };
 
-  const openShelf = () => {
-    history.pushState({ v: 'shelf', fromApp: true } satisfies HState, '', '/shelf');
-    setRoute({ v: 'shelf', fromApp: true });
-  };
-  const shelfBack = () => {
-    if (route.v === 'shelf' && route.fromApp) history.back();
+  /** 付属ページ（本棚・さがす・作家・SEREALについて）へ。戻るで元の画面へ戻れるよう履歴に積む */
+  const navigate = useCallback((path: string) => {
+    const r = pageRoute(path, true);
+    if (!r || location.pathname === path) return;
+    history.pushState({ v: r.v, fromApp: true } satisfies HState, '', path);
+    setSheet(null);
+    setRoute(r);
+    window.scrollTo(0, 0);
+  }, []);
+  const openShelf = () => navigate('/shelf');
+  const pageBack = () => {
+    if ((route.v === 'shelf' || route.v === 'works' || route.v === 'author' || route.v === 'about') && route.fromApp) history.back();
     else goFeedAt(idx);
   };
+
+  // 他の画面（発見・読書）にある /works /authors/:id /about へのリンクや、sereal:navigate イベントをアプリ内移動にする
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+      if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download') || a.origin !== location.origin) return;
+      if (!pageRoute(a.pathname, true)) return;
+      e.preventDefault();
+      navigate(a.pathname);
+    };
+    const onNav = (e: Event) => {
+      const p = (e as CustomEvent<{ path?: string }>).detail?.path;
+      if (typeof p === 'string') navigate(p);
+    };
+    document.addEventListener('click', onClick);
+    window.addEventListener('sereal:navigate', onNav);
+    return () => {
+      document.removeEventListener('click', onClick);
+      window.removeEventListener('sereal:navigate', onNav);
+    };
+  }, [navigate]);
   const openFromShelf = (id: string) => {
     history.pushState({ v: 'read', id, from: 'shelf' } satisfies HState, '', `/read/${encodeURIComponent(id)}`);
     setRoute({ v: 'read', id, from: 'shelf', start: null, restore: null });
@@ -295,7 +372,8 @@ export function App() {
       </div>
     );
   }
-  if (!ready || !index || !order.length) return <Skeleton kind={route.v === 'read' ? 'read' : route.v === 'shelf' ? 'shelf' : 'feed'} />;
+  if (!ready || !index || !order.length) return <Skeleton kind={route.v === 'read' ? 'read' : route.v === 'feed' || route.v === 'notfound' ? 'feed' : 'shelf'} />;
+  if (route.v === 'author' && !authorsLoaded && !authorPage) return <Skeleton kind="shelf" />;
 
   const readWork = route.v === 'read' ? works.get(route.id) : undefined;
   const modalOpen = sheet !== null;
@@ -340,18 +418,13 @@ export function App() {
           settingsKey={settingsKey}
         />
       )}
-      {(route.v === 'notfound' || (route.v === 'read' && !readWork)) && (
-        <div className="state" role="alert">
-          <h1>作品が見つかりませんでした</h1>
-          <p>URLが正しいか確認してください。</p>
-          <div className="row">
-            <a className="btn plain" href="/" onClick={(e) => (e.preventDefault(), goFeedAt(idx))}>
-              冒頭を読む
-            </a>
-          </div>
-        </div>
+      {(route.v === 'notfound' || (route.v === 'read' && !readWork) || (route.v === 'author' && !authorPage)) && (
+        <NotFoundPage what={route.v === 'author' ? '作家' : route.v === 'notfound' ? 'ページ' : '作品'} onFeed={() => goFeedAt(idx)} onWorks={() => navigate('/works')} />
       )}
-      {route.v === 'shelf' && <Shelf works={works} onBack={shelfBack} onOpen={openFromShelf} persistent={store.persistent} onToast={showToast} />}
+      {route.v === 'shelf' && <Shelf works={works} onBack={pageBack} onOpen={openFromShelf} persistent={store.persistent} onToast={showToast} onNavigate={navigate} />}
+      {route.v === 'works' && <WorksPage works={workList} lookup={lookup} onBack={pageBack} onOpen={openFromShelf} />}
+      {route.v === 'author' && authorPage && <AuthorPage r={authorPage} onBack={pageBack} onOpen={openFromShelf} />}
+      {route.v === 'about' && <AboutPage works={workList} authors={authorList} onBack={pageBack} />}
       {sheet?.kind === 'settings' && <SettingsSheet onClose={closeSheet} opener={opener.current} />}
       {sheet?.kind === 'toc' && (
         <Sheet title="目次" onClose={closeSheet} opener={opener.current}>
