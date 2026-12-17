@@ -136,6 +136,7 @@ test.describe('08 組版・アクセシビリティ', () => {
     // 外字を置き換えた字と長い段落（山月記）
     await page.goto('/read/aozora-624');
     await expect(page.locator('article .text')).toContainText('虢略');
+    await expect(page.locator('footer.end')).toBeAttached(); // 全文の到着を待つ
     const longest = await page.evaluate(() => Math.max(...[...document.querySelectorAll('article .text p')].map((p) => p.textContent!.length)));
     expect(longest).toBeGreaterThan(1000);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);

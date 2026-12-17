@@ -12,7 +12,14 @@ export default defineConfig({
   workers: process.env.CI ? 2 : 4,
   retries: 0,
   reporter: [['list'], ['html', { open: 'never' }]],
-  use: { baseURL: BASE, trace: 'off', screenshot: 'off', locale: 'ja-JP' },
+  use: {
+    baseURL: BASE,
+    trace: 'off',
+    screenshot: 'off',
+    locale: 'ja-JP',
+    // 公開URLを検証するとき、プロキシ経由の環境ではテストランナー側の HTTP リクエストもプロキシを通す
+    ...(process.env.E2E_BASE_URL && process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {}),
+  },
   webServer: process.env.E2E_BASE_URL
     ? undefined
     : {
