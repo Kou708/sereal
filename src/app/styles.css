@@ -16,7 +16,7 @@
   --hl: rgba(164, 59, 52, 0.42);
   --glass-solid: #ffffff;
   --accent: #a43b34;
-  --fs: 20px;
+  --fs: 16px;
   --lh: 2;
   --ls: 0.025em;
   --serif: 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'Hiragino Mincho Pro', 'Noto Serif JP', 'Noto Serif CJK JP', 'Source Han Serif JP', 'BIZ UDPMincho', 'IPAMincho', 'MS PMincho', serif;
@@ -121,15 +121,15 @@ a {
 }
 .work-head {
   padding-top: var(--head-top);
-  /* 著者行は肖像（28px）の分だけ高いので、その分を詰めて本文1行目の位置を保つ */
-  padding-bottom: 37px;
+  /* 著者行は肖像（28px）の分、題名は 26px にした分だけ高いので、その分を詰めて本文1行目の位置を保つ */
+  padding-bottom: 31px;
 }
 .work-title {
   margin: 0;
   font-family: var(--serif);
   font-weight: 600;
-  font-size: 21px;
-  line-height: 1.5;
+  font-size: 26px;
+  line-height: 1.45;
   letter-spacing: 0.04em;
   color: var(--ink);
   overflow-wrap: anywhere;
@@ -1037,6 +1037,11 @@ a {
   .work-head {
     padding-bottom: 14px;
     padding-right: 150px;
+  }
+  /* 高さが足りないので、題名は本文の行数を優先して小さめに保つ */
+  .work-title {
+    font-size: 21px;
+    line-height: 1.5;
   }
   .btn.solo,
   .btn.main,

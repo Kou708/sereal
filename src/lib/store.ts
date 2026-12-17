@@ -34,7 +34,7 @@ export interface Settings {
   theme?: Theme;
 }
 export const DEFAULT_SETTINGS: Settings = {
-  fontSize: 20,
+  fontSize: 16,
   lineHeight: 2,
   family: 'serif',
   theme: 'white',

@@ -70,10 +70,10 @@ test.describe('08 組版・アクセシビリティ', () => {
     await page.goto('/');
     await waitFeed(page);
     const fs = () => page.evaluate(() => getComputedStyle(document.querySelector('.slide[data-work]:not([aria-hidden]) .text')!).fontSize);
-    expect(await fs()).toBe('20px');
+    expect(await fs()).toBe('16px');
     await page.getByRole('button', { name: '文字設定' }).click();
     await page.getByRole('button', { name: '文字を大きく' }).click();
-    expect(await fs()).toBe('22px');
+    expect(await fs()).toBe('18px');
     await page.getByRole('radio', { name: 'ゴシック' }).click();
     expect(await page.evaluate(() => getComputedStyle(document.querySelector('.slide[data-work]:not([aria-hidden]) .text')!).fontFamily)).toContain('sans');
     await page.getByRole('radio', { name: '広い' }).click();
@@ -81,7 +81,7 @@ test.describe('08 組版・アクセシビリティ', () => {
     await expect(page.getByRole('dialog')).toHaveCount(0);
     await page.getByRole('button', { name: '文字設定' }).click();
     await page.getByRole('button', { name: '初期値に戻す' }).click();
-    expect(await fs()).toBe('20px');
+    expect(await fs()).toBe('16px');
     await page.getByRole('button', { name: '閉じる', exact: true }).first().click();
     await expect(page.getByRole('dialog')).toHaveCount(0);
   });

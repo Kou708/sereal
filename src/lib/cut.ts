@@ -32,7 +32,7 @@ interface Line {
 
 export function computeCut(body: HTMLElement, maxBottom: number, opts: { minLines?: number } = {}): Cut | null {
   const cs = getComputedStyle(body.querySelector('.text') ?? body);
-  const fs = parseFloat(cs.fontSize) || 20;
+  const fs = parseFloat(cs.fontSize) || 16;
   const lh = parseFloat(cs.lineHeight) || fs * 2;
   const half = (lh - fs) / 2;
   const box = body.getBoundingClientRect();

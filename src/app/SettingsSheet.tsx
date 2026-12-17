@@ -3,7 +3,7 @@ import { useStore } from './useStore';
 import { Sheet } from './Sheet';
 import { THEMES, THEME_LABEL } from '../lib/theme';
 
-export const FONT_SIZES = [16, 18, 20, 22, 24, 28, 32, 36];
+export const FONT_SIZES = [14, 16, 18, 20, 22, 24, 28, 32, 36];
 const LINE_HEIGHTS: { v: number; label: string }[] = [
   { v: 1.8, label: '狭い' },
   { v: 2, label: '標準' },
