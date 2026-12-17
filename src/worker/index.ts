@@ -16,6 +16,8 @@ export interface Env {
   /** 公開先の絶対URL（例: https://sereal.example.workers.dev）。未設定ならリクエストのオリジン */
   SITE_ORIGIN?: string;
   ENVIRONMENT?: string;
+  /** デプロイしたコミット（wrangler deploy --var COMMIT:<sha>）。本番とコミットの対応確認用 */
+  COMMIT?: string;
 }
 
 interface Meta {
@@ -120,7 +122,7 @@ export default {
       return new Response('Method Not Allowed', { status: 405, headers: { allow: 'GET, HEAD', ...SECURITY_HEADERS } });
     }
 
-    if (path === '/api/health') return json({ ok: true, service: 'sereal', env: env.ENVIRONMENT ?? 'unknown' });
+    if (path === '/api/health') return json({ ok: true, service: 'sereal', env: env.ENVIRONMENT ?? 'unknown', commit: env.COMMIT ?? 'unknown' });
     if (path.startsWith('/api/')) return json({ error: 'not_found' }, 404);
 
     if (path === '/' || path === '/index.html') {

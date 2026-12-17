@@ -14,8 +14,9 @@
     "import:works": "tsx scripts/import-aozora.ts",
     "ai:embed": "tsx scripts/embed.ts",
     "og": "tsx scripts/og-images.ts",
-    "deploy": "npm run build && wrangler deploy",
-    "deploy:preview": "npm run build && wrangler deploy --env preview"
+    "deploy": "npm run build && wrangler deploy --var COMMIT:$(git rev-parse HEAD)",
+    "deploy:preview": "npm run build && wrangler deploy --env preview --var COMMIT:$(git rev-parse HEAD)",
+    "check": "tsc -b && eslint . && vitest run"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -43,5 +44,8 @@
     "vite": "^8.4.4",
     "vitest": "^5.1.2",
     "wrangler": "^4.175.0"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
