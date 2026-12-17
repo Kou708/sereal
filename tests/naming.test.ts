@@ -3,7 +3,7 @@ import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const ROOT = join(__dirname, '..');
-const SKIP = new Set(['node_modules', 'dist', '.git', '.wrangler', '.cache', 'public', 'test-results', 'playwright-report', 'package-lock.json']);
+const SKIP = new Set(['node_modules', 'dist', '.embed', '.git', '.wrangler', '.cache', 'public', 'test-results', 'playwright-report', 'package-lock.json']);
 function files(dir: string): string[] {
   return readdirSync(dir).flatMap((n) => {
     if (SKIP.has(n)) return [];

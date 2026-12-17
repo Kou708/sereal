@@ -113,4 +113,22 @@ test.describe('05 集中読書', () => {
     await expect(page).toHaveURL(/\/$/);
     await expect.poll(() => page.evaluate(() => (document.querySelector('.slide[data-work]:not([aria-hidden])') as HTMLElement)?.dataset.work)).toBe(order[1]);
   });
+  test('長い作品で100%と表示されるのは最後の段落まで見えたときだけ', async ({ page }) => {
+    await page.goto('/read/aozora-799');
+    await expect(page.locator('footer.end')).toBeAttached();
+    const pct = page.getByTestId('pct');
+    for (let i = 0; i < 600 && (await pct.textContent()) !== '100%'; i++) {
+      await scrollPage(page, 700);
+      await page.waitForTimeout(60);
+      if ((await pct.textContent()) === '100%') break;
+    }
+    await expect(pct).toHaveText('100%');
+    const r = await page.evaluate(() => {
+      const ps = document.querySelectorAll('article .text p');
+      const last = ps[ps.length - 1].getBoundingClientRect();
+      const bar = document.querySelector('.bar.bottom')!.getBoundingClientRect();
+      return { lastBottom: last.bottom, limit: Math.min(bar.top, innerHeight) };
+    });
+    expect(r.lastBottom).toBeLessThanOrEqual(r.limit + 1);
+  });
 });

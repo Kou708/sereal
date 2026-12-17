@@ -224,10 +224,11 @@ export function Reader(props: ReaderProps) {
     setBars(true);
   };
 
-  const pct = Math.round(progress * 100);
+  const done = progress >= 0.999 && !!work;
+  // 四捨五入すると長い作品では最後の段落を残して100%になるため、末尾に達するまでは99%までにする
+  const pct = done ? 100 : Math.min(99, Math.floor(progress * 100));
   const chars = work?.chars ?? summary.chars;
   const remain = Math.ceil((chars * (1 - progress)) / READ_CHARS_PER_MINUTE);
-  const done = progress >= 0.999 && !!work;
   const chapters = work?.chapters ?? [];
   const title = summary.title;
 
