@@ -56,7 +56,8 @@ export function computeCut(body: HTMLElement, maxBottom: number, opts: { minLine
   if (fit.length < lines.length) exhausted = false;
   if (fit.length === 0) return null;
   const flat = fit.flatMap((l, li) => l.chars.map((c) => ({ c, li })));
-  const minLines = Math.min(fit.length, opts.minLines ?? 8);
+  // 8行を目安に、狭い画面では収まる行数の2行手前までの文末を許す
+  const minLines = Math.min(opts.minLines ?? 8, Math.max(1, fit.length - 2));
   const isSentenceEnd = (k: number) => {
     const c = flat[k].c;
     const next = flat[k + 1]?.c ?? (k + 1 >= flat.length ? undefined : undefined);
@@ -91,7 +92,12 @@ export function computeCut(body: HTMLElement, maxBottom: number, opts: { minLine
   const chosen = flat[pick];
   const line = fit[chosen.li];
   const center = (line.top + line.bottom) / 2;
-  const clipBottom = Math.min(center + lh / 2, maxBottom);
+  let clipBottom = Math.min(center + lh / 2, maxBottom);
+  // 次の行のルビ（読み）が上から覗かないよう、後続行のルビ上端より手前で切る
+  for (const rt of body.querySelectorAll('rt')) {
+    const r = rt.getBoundingClientRect();
+    if (r.height > 0 && r.top > center && r.top < clipBottom) clipBottom = Math.max(line.bottom, r.top - 1);
+  }
   const lineChars = line.chars;
   const isLastOnLine = lineChars[lineChars.length - 1] === chosen.c;
   let mask: Cut['mask'] = null;

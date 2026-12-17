@@ -133,7 +133,14 @@ export function Feed(props: FeedProps) {
       if (e.altKey || e.metaKey || e.ctrlKey) return;
       const t = e.target as HTMLElement | null;
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
-      if (free) return; // 通常スクロール時はブラウザ標準
+      if (free) {
+        // 通常スクロール時は少しずつ読み進める（作品送りはボタンで明示的に）
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          ref.current?.scrollBy({ top: (e.key === 'ArrowDown' ? 1 : -1) * height() * 0.4, behavior: reduced() ? 'auto' : 'smooth' });
+        }
+        return;
+      }
       if (e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) {
         e.preventDefault();
         go(1);
@@ -191,15 +198,20 @@ export function Feed(props: FeedProps) {
   // 文字が大きすぎて数行しか入らない場合は、通常スクロール＋明示的な作品送りに切り替える
   useLayoutEffect(() => {
     const decide = () => {
+      const el = ref.current;
+      const bar = bottomRef.current;
+      const slide = el?.querySelector<HTMLElement>('.slide[data-work]');
+      const clip = slide?.querySelector<HTMLElement>('.clip');
+      if (!el || !bar || !slide || !clip) return;
       const s = store.data.settings;
-      const head = Math.max(66, 0.25 * window.innerHeight - 104) + 105;
-      const avail = window.innerHeight - head - 110;
-      setFree(avail / (s.fontSize * s.lineHeight) < 3.5);
+      const clipTop = clip.getBoundingClientRect().top - slide.getBoundingClientRect().top;
+      const avail = bar.getBoundingClientRect().top - 20 - clipTop;
+      setFree(avail / (s.fontSize * s.lineHeight) < 3);
     };
     decide();
     window.addEventListener('resize', decide);
     return () => window.removeEventListener('resize', decide);
-  }, [props.settingsKey]);
+  }, [props.settingsKey, active]);
 
   // 切り出し位置の計算。表示中と前後を先に、残りは少しずつ
   const measureRange = useCallback(
@@ -316,7 +328,7 @@ export function Feed(props: FeedProps) {
             <section key={id} className="slide" aria-roledescription="作品" aria-label={`${w.title}　${w.author}`} aria-hidden={i !== idx ? true : undefined} data-work={id}>
               <div className="page">
                 <WorkHead title={w.title} author={w.author} minutes={w.minutes} />
-                <div className="clip" style={!free && cut ? { maxHeight: cut.clip } : free ? undefined : { maxHeight: 0 }}>
+                <div className="clip" style={!free && cut ? { maxHeight: cut.clip } : free ? undefined : { maxHeight: 0 }} data-lines={cut?.lines} data-cut-pid={cut?.pid} data-cut-off={cut?.off}>
                   <Body blocks={w.opening} hiddenAfter={free ? null : cut?.pid} />
                   {!free && cut?.mask && <div className="clip-mask" aria-hidden="true" style={cut.mask} />}
                 </div>
@@ -324,7 +336,7 @@ export function Feed(props: FeedProps) {
             </section>
           );
         })}
-        <section className="slide" aria-label="一巡しました">
+        <section className="slide" aria-label="一巡しました" aria-hidden={idx !== order.length ? true : undefined} inert={idx !== order.length ? true : undefined}>
           <div className="end-slide">
             <p>ここまでの作品をすべて開きました。</p>
             <div className="row">

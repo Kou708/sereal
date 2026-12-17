@@ -1,0 +1,30 @@
+import { defineConfig, devices } from '@playwright/test';
+
+const PORT = Number(process.env.E2E_PORT ?? 8788);
+const BASE = process.env.E2E_BASE_URL ?? `http://127.0.0.1:${PORT}`;
+const mobile = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, locale: 'ja-JP' };
+
+export default defineConfig({
+  testDir: './e2e',
+  timeout: 90_000,
+  expect: { timeout: 10_000 },
+  fullyParallel: true,
+  workers: process.env.CI ? 2 : 4,
+  retries: 0,
+  reporter: [['list'], ['html', { open: 'never' }]],
+  use: { baseURL: BASE, trace: 'off', screenshot: 'off', locale: 'ja-JP' },
+  webServer: process.env.E2E_BASE_URL
+    ? undefined
+    : {
+        command: `npx wrangler dev --port ${PORT} --ip 127.0.0.1 --log-level warn`,
+        url: `${BASE}/api/health`,
+        reuseExistingServer: !process.env.CI,
+        timeout: 120_000,
+        env: { WRANGLER_SEND_METRICS: 'false' },
+      },
+  projects: [
+    { name: 'chromium', use: { ...devices['Pixel 7'], ...mobile, isMobile: true, browserName: 'chromium' } },
+    { name: 'webkit', use: { ...devices['iPhone 14'], ...mobile, isMobile: true, browserName: 'webkit' }, grepInvert: /@chromium-only/ },
+    { name: 'firefox', use: { browserName: 'firefox', ...mobile }, grepInvert: /@chromium-only/ },
+  ],
+});

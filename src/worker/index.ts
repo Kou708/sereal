@@ -4,8 +4,13 @@
  * - 静的アセット（本文JSON、推薦データ、OG画像）は ASSETS から配信
  * - 一般公開の推論APIは持たない。/api/* は health 以外 404
  */
+/** 静的アセットのバインディング（Fetcher の必要部分だけ） */
+export interface AssetFetcher {
+  fetch(req: Request): Promise<Response>;
+}
+
 export interface Env {
-  ASSETS: Fetcher;
+  ASSETS: AssetFetcher;
   /** 公開先の絶対URL（例: https://sereal.example.workers.dev）。未設定ならリクエストのオリジン */
   SITE_ORIGIN?: string;
   ENVIRONMENT?: string;
@@ -155,4 +160,4 @@ export default {
     if (asset.status !== 404) return asset;
     return html(env, reqOrigin, { title: `見つかりません｜${BRAND}`, meta: '<meta name="robots" content="noindex" />', status: 404 });
   },
-} satisfies ExportedHandler<Env>;
+};

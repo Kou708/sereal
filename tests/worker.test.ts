@@ -15,10 +15,10 @@ const ASSETS = {
     const type = p.endsWith('.json') ? 'application/json' : p.endsWith('.html') ? 'text/html' : 'application/octet-stream';
     return new Response(readFileSync(p), { headers: { 'content-type': type } });
   },
-} as unknown as Fetcher;
+};
 
 const env = { ASSETS, SITE_ORIGIN: ORIGIN, ENVIRONMENT: 'test' };
-const get = (path: string, method = 'GET') => worker.fetch!(new Request(`http://localhost${path}`, { method }) as never, env, {} as never) as Promise<Response>;
+const get = (path: string, method = 'GET') => worker.fetch(new Request(`http://localhost${path}`, { method }), env);
 const ix = JSON.parse(readFileSync(join(ROOT, 'public/data/v1/index.json'), 'utf8')) as { works: { id: string; title: string; author: string }[] };
 
 describe('Worker', () => {
