@@ -1,0 +1,804 @@
+{
+  "generatedAt": "2026-12-17T05:19:32.901Z",
+  "source": "https://www.aozora.gr.jp/",
+  "rule": "https://www.aozora.gr.jp/guide/kijyunn.html",
+  "works": [
+    {
+      "id": "aozora-427",
+      "title": "桜の樹の下には",
+      "author": "梶井基次郎",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000074/card427.html",
+      "fileUrl": "https://www.aozora.gr.jp/cards/000074/files/427_19793.html",
+      "fetchedAt": "2026-12-17T05:17:17.334Z",
+      "lastModified": "Wed, 03 Jul 2024 16:55:48 GMT",
+      "encoding": "Shift_JIS",
+      "fileSha256": "d6a1d71c1f9fa348fab774b51e1b0e7f1a30493642401b221dbdad80fde3c571",
+      "parentSha256": "14078f0f36278ad3c9464b95d5e005f24f6d048854eb85f149eceedd041e2686",
+      "parentChars": 1730,
+      "firstChars": "　桜の樹の下には屍体が埋まっている！　これは信じていいことな",
+      "lastChars": "いている村人たちと同じ権利で、花見の酒が呑めそうな気がする。",
+      "firstPublication": "「詩と詩論」1928（昭和3）年12月 作品について： 「 櫻の樹の下には 」",
+      "kana": "新字新仮名",
+      "rights": [
+        "日本: 著者没年1932年、保護期間満了。図書カードに著作権存続の表示なし。関与者は著者のみ",
+        "米国: 著者没年1932年のため1996年時点で日本で保護終了（URAAによる回復対象外）"
+      ],
+      "history": [
+        "図書カード取得 2026-12-17T05:17:15.835Z（キャッシュ） sha256=fe2e237899350df9",
+        "XHTML取得 2026-12-17T05:17:17.334Z（キャッシュ） Shift_JIS sha256=d6a1d71c1f9fa348",
+        "本文領域(div.main_text)をパース: 段落16、見出し0、ルビ29",
+        "親文字列を独立抽出と照合: 一致"
+      ]
+    },
+    {
+      "id": "aozora-43017",
+      "title": "蜜柑",
+      "author": "芥川龍之介",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000879/card43017.html",
+      "fileUrl": "https://www.aozora.gr.jp/cards/000879/files/43017_17431.html",
+      "fetchedAt": "2026-12-17T05:16:35.332Z",
+      "lastModified": "Wed, 03 Jul 2024 17:09:23 GMT",
+      "encoding": "Shift_JIS",
+      "fileSha256": "d4d29aa380f56bade3be5361b25b6178c5dd4497ce18a1dbd1b34c8d7900e95f",
+      "parentSha256": "c490077424137562e4b312c9babc1ddbe426a09a9c5cc34a9a74fe52b30f44c1",
+      "parentChars": 3151,
+      "firstChars": "　或曇った冬の日暮である。私は横須賀発上り二等客車の隅に腰を",
+      "lastChars": "不可解な、下等な、退屈な人生を僅に忘れる事が出来たのである。",
+      "firstPublication": "「新潮」1919（大正8）年5月",
+      "kana": "新字新仮名",
+      "rights": [
+        "日本: 著者没年1927年、保護期間満了。図書カードに著作権存続の表示なし。関与者は著者のみ",
+        "米国: 著者没年1927年のため1996年時点で日本で保護終了（URAAによる回復対象外）"
+      ],
+      "history": [
+        "図書カード取得 2026-12-17T05:16:34.291Z（キャッシュ） sha256=d1647e54bdec24ab",
+        "XHTML取得 2026-12-17T05:16:35.332Z（キャッシュ） Shift_JIS sha256=d4d29aa380f56bad",
+        "本文領域(div.main_text)をパース: 段落8、見出し0、ルビ117",
+        "親文字列を独立抽出と照合: 一致"
+      ]
+    },
+    {
+      "id": "aozora-637",
+      "title": "手袋を買いに",
+      "author": "新美南吉",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000121/card637.html",
+      "fileUrl": "https://www.aozora.gr.jp/cards/000121/files/637_13341.html",
+      "fetchedAt": "2026-12-17T05:16:38.318Z",
+      "lastModified": "Wed, 03 Jul 2024 17:13:46 GMT",
+      "encoding": "Shift_JIS",
+      "fileSha256": "73d4ba057c8a2beb5a32623c3cad7c7f60d06bcb086c74b11a7a85290b71943e",
+      "parentSha256": "4f240374463206a9fac30d0129d68dfb080fb6c898f4a0d29715c785bd8b27a0",
+      "parentChars": 3493,
+      "firstChars": "　寒い冬が北方から、狐の親子の棲んでいる森へもやって来ました",
+      "lastChars": "のかしら。ほんとうに人間はいいものかしら」とつぶやきました。",
+      "firstPublication": "",
+      "kana": "新字新仮名",
+      "rights": [
+        "日本: 著者没年1943年、保護期間満了。図書カードに著作権存続の表示なし。関与者は著者のみ",
+        "米国: 著者没年1943年のため1996年時点で日本で保護終了（URAAによる回復対象外）"
+      ],
+      "history": [
+        "図書カード取得 2026-12-17T05:16:36.817Z（キャッシュ） sha256=2dacf62f963520de",
+        "XHTML取得 2026-12-17T05:16:38.318Z（キャッシュ） Shift_JIS sha256=73d4ba057c8a2beb",
+        "本文領域(div.main_text)をパース: 段落55、見出し0、ルビ64",
+        "親文字列を独立抽出と照合: 一致"
+      ]
+    },
+    {
+      "id": "aozora-799",
+      "title": "夢十夜",
+      "author": "夏目漱石",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000148/card799.html",
+      "fileUrl": "https://www.aozora.gr.jp/cards/000148/files/799_14972.html",
+      "fetchedAt": "2026-12-17T05:16:47.465Z",
+      "lastModified": "Wed, 03 Jul 2024 18:34:01 GMT",
+      "encoding": "Shift_JIS",
+      "fileSha256": "d92a8aa62607a8269324f95a7ba8fe6ff71cd56de25b42af566679832109ff04",
+      "parentSha256": "c5f90cb38eb289d1fcf78add1eb647c9b249b33f85761b4220795f1fceca84c8",
+      "parentChars": 15867,
+      "firstChars": "第一夜　こんな夢を見た。　腕組をして枕元に坐っていると、仰向",
+      "lastChars": "っていた。　庄太郎は助かるまい。パナマは健さんのものだろう。",
+      "firstPublication": "",
+      "kana": "新字新仮名",
+      "rights": [
+        "日本: 著者没年1916年、保護期間満了。図書カードに著作権存続の表示なし。関与者は著者のみ",
+        "米国: 著者没年1916年のため1996年時点で日本で保護終了（URAAによる回復対象外）"
+      ],
+      "history": [
+        "図書カード取得 2026-12-17T05:16:45.822Z（キャッシュ） sha256=6b62b5acd806fcbd",
+        "XHTML取得 2026-12-17T05:16:47.465Z（キャッシュ） Shift_JIS sha256=d92a8aa62607a826",
+        "本文領域(div.main_text)をパース: 段落177、見出し10、ルビ714",
+        "外字3箇所をUnicodeへ置換",
+        "親文字列を独立抽出と照合: 一致"
+      ]
+    },
+    {
+      "id": "aozora-43754",
+      "title": "注文の多い料理店",
+      "author": "宮沢賢治",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000081/card43754.html",
+      "fileUrl": "https://www.aozora.gr.jp/cards/000081/files/43754_17659.html",
+      "fetchedAt": "2026-12-17T05:17:50.693Z",
+      "lastModified": "Wed, 03 Jul 2024 17:50:10 GMT",
+      "encoding": "Shift_JIS",
+      "fileSha256": "bdcd423d8e0702fa49d9e9a14d9d2e7970e4e4dec87692ad1fab4e41d8ed88a7",
+      "parentSha256": "f203d4515a5a1e3d2665c2fe2210dad7e6f555e1bcb19ec25863b8a54f9924ff",
+      "parentChars": 5399,
+      "firstChars": "　二人の若い紳士が、すっかりイギリスの兵隊のかたちをして、ぴ",
+      "lastChars": "も、お湯にはいっても、もうもとのとおりになおりませんでした。",
+      "firstPublication": "「イーハトヴ童話 注文の多い料理店」盛岡市杜陵出版部・東京光原社、1924（大正13）年12月1日 作品について： この作品を含む以下の10作品は、詩集「春と修羅」に続いて出版された、著者のはじめての童話集「注文の多い料理店」（杜陵出版部、東京光原社、1924（大正13）年12月1日）に収録された。 「『注文の多い料理店』序」（ 新字新仮名 、 新字旧仮名 ） 「どんぐりと山猫」（ 新字新仮名 、 新字旧仮名 ） 「狼森と笊森、盗森」（ 新字新仮名 、 新字旧仮名 ） 「注文の多い料理店」（ 新字新仮名 、 新字旧仮名 ） 「烏の北斗七星」（ 新字新仮名 、 新字旧仮名 ） 「水仙月の四日」（ 新字新仮名 、 新字旧仮名 ） 「山男の四月」（ 新字新仮名 、 新字旧仮名 ） 「かしわばやしの夜」（ 新字新仮名 、 新字旧仮名 ） 「月夜のでんしんばしら」（ 新字新仮名 、 新字旧仮名 ） 「鹿踊りのはじまり」（ 新字新仮名 、 新字旧仮名 ） ※当該文字遣いのバージョンが公開に至っていない場合は、リンクが機能しません。 「 注文の多い料理店 」",
+      "kana": "新字新仮名",
+      "rights": [
+        "日本: 著者没年1933年、保護期間満了。図書カードに著作権存続の表示なし。関与者は著者のみ",
+        "米国: 著者没年1933年のため1996年時点で日本で保護終了（URAAによる回復対象外）"
+      ],
+      "history": [
+        "図書カード取得 2026-12-17T05:17:48.850Z（キャッシュ） sha256=85a28fdfd660e398",
+        "XHTML取得 2026-12-17T05:17:50.693Z（キャッシュ） Shift_JIS sha256=bdcd423d8e0702fa",
+        "本文領域(div.main_text)をパース: 段落153、見出し0、ルビ106",
+        "親文字列を独立抽出と照合: 一致"
+      ]
+    },
+    {
+      "id": "aozora-624",
+      "title": "山月記",
+      "author": "中島敦",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000119/card624.html",
+      "fileUrl": "https://www.aozora.gr.jp/cards/000119/files/624_14544.html",
+      "fetchedAt": "2026-12-17T05:16:50.342Z",
+      "lastModified": "Wed, 03 Jul 2024 18:14:50 GMT",
+      "encoding": "Shift_JIS",
+      "fileSha256": "86901f5550522fb76986ced682eb9e6b32908627b367a000ba52e71639ebc552",
+      "parentSha256": "13754cb6d4d7f1998a18a70450c4cf639c89a5936ecebaf83e52bb9da59d077f",
+      "parentChars": 5780,
+      "firstChars": "　隴西の李徴は博学才穎、天宝の末年、若くして名を虎榜に連ね、",
+      "lastChars": "かと思うと、又、元の叢に躍り入って、再びその姿を見なかった。",
+      "firstPublication": "",
+      "kana": "新字新仮名",
+      "rights": [
+        "日本: 著者没年1942年、保護期間満了。図書カードに著作権存続の表示なし。関与者は著者のみ",
+        "米国: 著者没年1942年のため1996年時点で日本で保護終了（URAAによる回復対象外）"
+      ],
+      "history": [
+        "図書カード取得 2026-12-17T05:16:48.833Z（キャッシュ） sha256=6b5f3f0782009196",
+        "XHTML取得 2026-12-17T05:16:50.342Z（キャッシュ） Shift_JIS sha256=86901f5550522fb7",
+        "本文領域(div.main_text)をパース: 段落25、見出し0、ルビ242",
+        "外字22箇所をUnicodeへ置換",
+        "親文字列を独立抽出と照合: 一致"
+      ]
+    },
+    {
+      "id": "aozora-2381",
+      "title": "瓶詰地獄",
+      "author": "夢野久作",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000096/card2381.html",
+      "fileUrl": "https://www.aozora.gr.jp/cards/000096/files/2381_13352.html",
+      "fetchedAt": "2026-12-17T05:16:41.339Z",
+      "lastModified": "Wed, 03 Jul 2024 18:32:12 GMT",
+      "encoding": "Shift_JIS",
+      "fileSha256": "40131af4befaf98e729089f8103805f0001d9c5685977ea198642444d2b3b62d",
+      "parentSha256": "357eb62a092bc7e36beeea0e3ca3d76777f1d871548e84588339ea803c85f57d",
+      "parentChars": 6671,
+      "firstChars": "　拝呈　時下益々御清栄、奉慶賀候。陳者、予てより御通達の、潮",
+      "lastChars": "。ハヤク、タスケニ、キテクダサイ。市川　太郎イチカワ　アヤコ",
+      "firstPublication": "「猟奇」1928（昭和3）年10月 作品について： 「 瓶詰の地獄 」",
+      "kana": "新字新仮名",
+      "rights": [
+        "日本: 著者没年1936年、保護期間満了。図書カードに著作権存続の表示なし。関与者は著者のみ",
+        "米国: 著者没年1936年のため1996年時点で日本で保護終了（URAAによる回復対象外）"
+      ],
+      "history": [
+        "図書カード取得 2026-12-17T05:16:39.817Z（キャッシュ） sha256=7276824e83ccb353",
+        "XHTML取得 2026-12-17T05:16:41.339Z（キャッシュ） Shift_JIS sha256=40131af4befaf98e",
+        "本文領域(div.main_text)をパース: 段落82、見出し3、ルビ202",
+        "外字9箇所をUnicodeへ置換",
+        "入力者注（字句を変えないもの）を除去: ［＃「学校ゴツコや」はママ］",
+        "親文字列を独立抽出と照合: 一致"
+      ]
+    },
+    {
+      "id": "aozora-45245",
+      "title": "高瀬舟",
+      "author": "森鴎外",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000129/card45245.html",
+      "fileUrl": "https://www.aozora.gr.jp/cards/000129/files/45245_22007.html",
+      "fetchedAt": "2026-12-17T05:17:26.360Z",
+      "lastModified": "Wed, 03 Jul 2024 18:29:00 GMT",
+      "encoding": "Shift_JIS",
+      "fileSha256": "20b6db066b5589d7c218733cbc992896213188de1c6affd6a69651416df158a1",
+      "parentSha256": "e80d419c91a96390e73dc6e69d82ee5de0b32bdb30d99e280d75f67278014d98",
+      "parentChars": 8723,
+      "firstChars": "　高瀬舟は京都の高瀬川を上下する小舟である。徳川時代に京都の",
+      "lastChars": "、沈黙の人二人を載せた高瀬舟は、黒い水の面をすべって行った。",
+      "firstPublication": "「中央公論 第31年第1号」1916（大正5）年1月1日 作品について： この作品が書かれた際の経緯は、 「高瀬舟縁起」 に示されています。 「 高瀬舟 (小説) 」",
+      "kana": "新字新仮名",
+      "rights": [
+        "日本: 著者没年1922年、保護期間満了。図書カードに著作権存続の表示なし。関与者は著者のみ",
+        "米国: 著者没年1922年のため1996年時点で日本で保護終了（URAAによる回復対象外）"
+      ],
+      "history": [
+        "図書カード取得 2026-12-17T05:17:24.839Z（キャッシュ） sha256=c8a46e384b2bdde1",
+        "XHTML取得 2026-12-17T05:17:26.360Z（キャッシュ） Shift_JIS sha256=20b6db066b5589d7",
+        "本文領域(div.main_text)をパース: 段落39、見出し0、ルビ123",
+        "親文字列を独立抽出と照合: 一致"
+      ]
+    },
+    {
+      "id": "aozora-42",
+      "title": "鼻",
+      "author": "芥川龍之介",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000879/card42.html",
+      "fileUrl": "https://www.aozora.gr.jp/cards/000879/files/42_15228.html",
+      "fetchedAt": "2026-12-17T05:16:59.344Z",
+      "lastModified": "Wed, 03 Jul 2024 17:08:59 GMT",
+      "encoding": "Shift_JIS",
+      "fileSha256": "646d4948414bc1d231375208421342657b82206f71979eac541f1e8f8b561174",
+      "parentSha256": "9242caab4150eb0543ae16c1ee6b2ab9dd51ea1884468c3caf109a8534c76e65",
+      "parentChars": 5735,
+      "firstChars": "　禅智内供の鼻と云えば、池の尾で知らない者はない。長さは五六",
+      "lastChars": "た。長い鼻をあけ方の秋風にぶらつかせながら。（大正五年一月）",
+      "firstPublication": "「新思潮」1916（大正5）年2月 作品について： 「 鼻 (芥川龍之介) 」",
+      "kana": "新字新仮名",
+      "rights": [
+        "日本: 著者没年1927年、保護期間満了。図書カードに著作権存続の表示なし。関与者は著者のみ",
+        "米国: 著者没年1927年のため1996年時点で日本で保護終了（URAAによる回復対象外）"
+      ],
+      "history": [
+        "図書カード取得 2026-12-17T05:16:57.865Z（キャッシュ） sha256=6bda5c85096cdc9b",
+        "XHTML取得 2026-12-17T05:16:59.344Z（キャッシュ） Shift_JIS sha256=646d4948414bc1d2",
+        "本文領域(div.main_text)をパース: 段落45、見出し0、ルビ145",
+        "親文字列を独立抽出と照合: 一致"
+      ]
+    },
+    {
+      "id": "aozora-54372",
+      "title": "赤い蝋燭と人魚",
+      "author": "小川未明",
+      "cardUrl": "https://www.aozora.gr.jp/cards/001475/card54372.html",
+      "fileUrl": "https://www.aozora.gr.jp/cards/001475/files/54372_46225.html",
+      "fetchedAt": "2026-12-17T05:16:53.341Z",
+      "lastModified": "Wed, 03 Jul 2024 18:38:25 GMT",
+      "encoding": "Shift_JIS",
+      "fileSha256": "a976a5fe9f0bcdbc534f5eecc57b6676353fdd830726edc027aa5201adcb802f",
+      "parentSha256": "1efbb4c5e762d6c505d97dceab602b03c2d34c209b48d512de5f670d8516d4b2",
+      "parentChars": 6513,
+      "firstChars": "一　人魚は、南の方の海にばかり棲んでいるのではありません。北",
+      "lastChars": "幾年も経たずして、その下の町は亡びて、失なってしまいました。",
+      "firstPublication": "「東京朝日新聞」1921（大正10）年2月16日～20日 作品について： 「 赤い蝋燭と人魚 」",
+      "kana": "新字新仮名",
+      "rights": [
+        "日本: 著者没年1961年、保護期間満了。図書カードに著作権存続の表示なし。関与者は著者のみ",
+        "米国: 初出1921年（1930年以前の発行）で公有"
+      ],
+      "history": [
+        "図書カード取得 2026-12-17T05:16:51.823Z（キャッシュ） sha256=f6a2f0d5f7720044",
+        "XHTML取得 2026-12-17T05:16:53.341Z（キャッシュ） Shift_JIS sha256=a976a5fe9f0bcdbc",
+        "本文領域(div.main_text)をパース: 段落77、見出し5、ルビ64",
+        "親文字列を独立抽出と照合: 一致"
+      ]
+    },
+    {
+      "id": "aozora-424",
+      "title": "檸檬",
+      "author": "梶井基次郎",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000074/card424.html",
+      "fileUrl": "https://www.aozora.gr.jp/cards/000074/files/424_19826.html",
+      "fetchedAt": "2026-12-17T05:16:44.339Z",
+      "lastModified": "Wed, 03 Jul 2024 16:55:53 GMT",
+      "encoding": "Shift_JIS",
+      "fileSha256": "5e3e8a10842d7bea38106c953e30c353c295af9b0126abbf3f933b06f4b62a17",
+      "parentSha256": "1f21b0f91f2e3863ce03dcecb4705026c0ad1e61f86370ef5ec7b0f23b9c0bc1",
+      "parentChars": 4930,
+      "firstChars": "　えたいの知れない不吉な塊が私の心を始終圧えつけていた。焦躁",
+      "lastChars": "写真の看板画が奇体な趣きで街を彩っている京極を下って行った。",
+      "firstPublication": "「青空 創刊号」青空社、1925（大正14）年1月 作品について： 1925年１月、同人誌『青空』の創刊号に発表。現在では梶井基次郎の代表作ではあるが、当時は、ただ静かに一同人誌に発表されただけであった。 「 檸檬 (小説) 」",
+      "kana": "新字新仮名",
+      "rights": [
+        "日本: 著者没年1932年、保護期間満了。図書カードに著作権存続の表示なし。関与者は著者のみ",
+        "米国: 著者没年1932年のため1996年時点で日本で保護終了（URAAによる回復対象外）"
+      ],
+      "history": [
+        "図書カード取得 2026-12-17T05:16:42.820Z（キャッシュ） sha256=2b7e5e0c3828881b",
+        "XHTML取得 2026-12-17T05:16:44.339Z（キャッシュ） Shift_JIS sha256=5e3e8a10842d7bea",
+        "本文領域(div.main_text)をパース: 段落30、見出し0、ルビ95",
+        "外字1箇所をUnicodeへ置換",
+        "親文字列を独立抽出と照合: 一致"
+      ]
+    },
+    {
+      "id": "aozora-46605",
+      "title": "やまなし",
+      "author": "宮沢賢治",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000081/card46605.html",
+      "fileUrl": "https://www.aozora.gr.jp/cards/000081/files/46605_31178.html",
+      "fetchedAt": "2026-12-17T05:16:56.324Z",
+      "lastModified": "Wed, 03 Jul 2024 17:50:00 GMT",
+      "encoding": "Shift_JIS",
+      "fileSha256": "2b5f52025d42ceb2465f34b80c58e9d47cce2c92364ed163d629e0bd86ab987f",
+      "parentSha256": "2b82eb189b281000594126f8186ba4611e2696c29af5d292c870da177a057f41",
+      "parentChars": 2592,
+      "firstChars": "　小さな谷川の底を写した二枚の青い幻燈です。一、五月　二疋の",
+      "lastChars": "た。　　　　　　　　＊　私の幻燈はこれでおしまいであります。",
+      "firstPublication": "「岩手毎日新聞」岩手毎日新聞社、1923（大正12年）4月8日 作品について： 「 やまなし 」",
+      "kana": "新字新仮名",
+      "rights": [
+        "日本: 著者没年1933年、保護期間満了。図書カードに著作権存続の表示なし。関与者は著者のみ",
+        "米国: 著者没年1933年のため1996年時点で日本で保護終了（URAAによる回復対象外）"
+      ],
+      "history": [
+        "図書カード取得 2026-12-17T05:16:54.824Z（キャッシュ） sha256=4d96add5dcd5d9a2",
+        "XHTML取得 2026-12-17T05:16:56.324Z（キャッシュ） Shift_JIS sha256=2b5f52025d42ceb2",
+        "本文領域(div.main_text)をパース: 段落83、見出し2、ルビ56",
+        "親文字列を独立抽出と照合: 一致"
+      ]
+    },
+    {
+      "id": "aozora-1409",
+      "title": "忘れえぬ人々",
+      "author": "国木田独歩",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000038/card1409.html",
+      "fileUrl": "https://www.aozora.gr.jp/cards/000038/files/1409_34798.html",
+      "fetchedAt": "2026-12-17T05:17:08.368Z",
+      "lastModified": "Wed, 03 Jul 2024 17:12:46 GMT",
+      "encoding": "Shift_JIS",
+      "fileSha256": "2e186b091db509ef3c6198f9b78232442b5fe9e47c6173871bdb3f5f6b61ddee",
+      "parentSha256": "855b97120f8c6a4a1ace193057a7ea214664efb289ba2a3629a33912d9827c04",
+      "parentChars": 9331,
+      "firstChars": "　多摩川の二子の渡しをわたって少しばかり行くと溝口という宿場",
+      "lastChars": "えてあったのは『亀屋の主人』であった。『秋山』ではなかった。",
+      "firstPublication": "「国民之友」1898（明治31）年4月",
+      "kana": "新字新仮名",
+      "rights": [
+        "日本: 著者没年1908年、保護期間満了。図書カードに著作権存続の表示なし。関与者は著者のみ",
+        "米国: 著者没年1908年のため1996年時点で日本で保護終了（URAAによる回復対象外）"
+      ],
+      "history": [
+        "図書カード取得 2026-12-17T05:17:06.829Z（キャッシュ） sha256=5cbdab2602f5f257",
+        "XHTML取得 2026-12-17T05:17:08.368Z（キャッシュ） Shift_JIS sha256=2e186b091db509ef",
+        "本文領域(div.main_text)をパース: 段落105、見出し0、ルビ343",
+        "親文字列を独立抽出と照合: 一致"
+      ]
+    },
+    {
+      "id": "aozora-127",
+      "title": "羅生門",
+      "author": "芥川龍之介",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000879/card127.html",
+      "fileUrl": "https://www.aozora.gr.jp/cards/000879/files/127_15260.html",
+      "fetchedAt": "2026-12-17T05:17:56.373Z",
+      "lastModified": "Wed, 03 Jul 2024 17:08:29 GMT",
+      "encoding": "Shift_JIS",
+      "fileSha256": "96aa53761067394c36b615f964dd7f8af563f09aebcc6ee0c2b3c46b6038d832",
+      "parentSha256": "c9171d057367b48215a038f0c4c11a0841489863c89e71902b7587d5fc13d631",
+      "parentChars": 5682,
+      "firstChars": "　ある日の暮方の事である。一人の下人が、羅生門の下で雨やみを",
+      "lastChars": "ばかりである。　下人の行方は、誰も知らない。（大正四年九月）",
+      "firstPublication": "「帝国文学」1915（大正4）年11月号 作品について： 芥川の５作目の短編小説。次の作品『今昔物語集』巻二十九「羅城門登上層見死人盗人語第十八」に題材を取り、人間のエゴイズムについて作者自身の解釈を加えたものである。 「 羅生門(小説) 」",
+      "kana": "新字新仮名",
+      "rights": [
+        "日本: 著者没年1927年、保護期間満了。図書カードに著作権存続の表示なし。関与者は著者のみ",
+        "米国: 著者没年1927年のため1996年時点で日本で保護終了（URAAによる回復対象外）"
+      ],
+      "history": [
+        "図書カード取得 2026-12-17T05:17:54.854Z（キャッシュ） sha256=5869785cf3ab1818",
+        "XHTML取得 2026-12-17T05:17:56.373Z（キャッシュ） Shift_JIS sha256=96aa53761067394c",
+        "本文領域(div.main_text)をパース: 段落37、見出し0、ルビ129",
+        "外字3箇所をUnicodeへ置換",
+        "親文字列を独立抽出と照合: 一致"
+      ]
+    },
+    {
+      "id": "aozora-211",
+      "title": "一房の葡萄",
+      "author": "有島武郎",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000025/card211.html",
+      "fileUrl": "https://www.aozora.gr.jp/cards/000025/files/211_20472.html",
+      "fetchedAt": "2026-12-17T05:17:14.353Z",
+      "lastModified": "Wed, 03 Jul 2024 16:58:59 GMT",
+      "encoding": "Shift_JIS",
+      "fileSha256": "c795b46060584e54d4dad16bb6f20db6e441806daca3449ae398b1730e32b213",
+      "parentSha256": "958b014d9439e36cc658a38110e517095dc5d74ce5acd88c4ea3d975aee4f033",
+      "parentChars": 6314,
+      "firstChars": "一　僕は小さい時に絵を描くことが好きでした。僕の通っていた学",
+      "lastChars": "を受けた大理石のような白い美しい手はどこにも見つかりません。",
+      "firstPublication": "「赤い鳥」1920（大正9）年8月",
+      "kana": "新字新仮名",
+      "rights": [
+        "日本: 著者没年1923年、保護期間満了。図書カードに著作権存続の表示なし。関与者は著者のみ",
+        "米国: 著者没年1923年のため1996年時点で日本で保護終了（URAAによる回復対象外）"
+      ],
+      "history": [
+        "図書カード取得 2026-12-17T05:17:12.833Z（キャッシュ） sha256=1f5da6aacc13057a",
+        "XHTML取得 2026-12-17T05:17:14.353Z（キャッシュ） Shift_JIS sha256=c795b46060584e54",
+        "本文領域(div.main_text)をパース: 段落34、見出し3、ルビ150",
+        "外字1箇所をUnicodeへ置換",
+        "親文字列を独立抽出と照合: 一致"
+      ]
+    },
+    {
+      "id": "aozora-360",
+      "title": "外科室",
+      "author": "泉鏡花",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000050/card360.html",
+      "fileUrl": "https://www.aozora.gr.jp/cards/000050/files/360_19397.html",
+      "fetchedAt": "2026-12-17T05:17:02.345Z",
+      "lastModified": "Wed, 03 Jul 2024 17:29:40 GMT",
+      "encoding": "Shift_JIS",
+      "fileSha256": "59f2676b9d03832fea4a5d9e7aa380c6a5daa7ee02f721809eac4736c05c57b9",
+      "parentSha256": "4609cae6310f88980709f5447e58675380687400ab8d126d0412ae50a4cff6cb",
+      "parentChars": 7252,
+      "firstChars": "上　実は好奇心のゆえに、しかれども予は予が画師たるを利器とし",
+      "lastChars": "の宗教家、渠ら二人は罪悪ありて、天に行くことを得ざるべきか。",
+      "firstPublication": "「文芸倶楽部」1895（明治28）年6月 作品について： 博文館の『日用百科全書』の編集者として糧を得ていた、鏡花22歳のときの作品。明治28年に雑誌『文芸倶楽部』に掲載され、「観念小説」と呼ばれて賞賛された。 「 外科室 」",
+      "kana": "新字新仮名",
+      "rights": [
+        "日本: 著者没年1939年、保護期間満了。図書カードに著作権存続の表示なし。関与者は著者のみ",
+        "米国: 著者没年1939年のため1996年時点で日本で保護終了（URAAによる回復対象外）"
+      ],
+      "history": [
+        "図書カード取得 2026-12-17T05:17:00.825Z（キャッシュ） sha256=a8683ba36a0f77a8",
+        "XHTML取得 2026-12-17T05:17:02.345Z（キャッシュ） Shift_JIS sha256=59f2676b9d03832f",
+        "本文領域(div.main_text)をパース: 段落158、見出し2、ルビ258",
+        "外字3箇所をUnicodeへ置換",
+        "親文字列を独立抽出と照合: 一致"
+      ]
+    },
+    {
+      "id": "aozora-51089",
+      "title": "月夜と眼鏡",
+      "author": "小川未明",
+      "cardUrl": "https://www.aozora.gr.jp/cards/001475/card51089.html",
+      "fileUrl": "https://www.aozora.gr.jp/cards/001475/files/51089_53359.html",
+      "fetchedAt": "2026-12-17T05:17:20.619Z",
+      "lastModified": "Wed, 03 Jul 2024 18:39:04 GMT",
+      "encoding": "Shift_JIS",
+      "fileSha256": "dc057f118aaedfeb22a5751830cb23825c3e03b4fef36e309025d1eebb130e3c",
+      "parentSha256": "a2d033d5bffad88f3cef4e8dad48827afc25774921cc5f93f5bc23eef7d009d3",
+      "parentChars": 3652,
+      "firstChars": "　町も、野も、いたるところ、緑の葉に包まれているころでありま",
+      "lastChars": "て、家の中へ入ってゆきました。　ほんとうに、いい月夜でした。",
+      "firstPublication": "「赤い鳥」赤い鳥社、1922（大正11）年7月",
+      "kana": "新字新仮名",
+      "rights": [
+        "日本: 著者没年1961年、保護期間満了。図書カードに著作権存続の表示なし。関与者は著者のみ",
+        "米国: 初出1922年（1930年以前の発行）で公有"
+      ],
+      "history": [
+        "図書カード取得 2026-12-17T05:17:19.512Z（キャッシュ） sha256=8391621e070a04b0",
+        "XHTML取得 2026-12-17T05:17:20.619Z（キャッシュ） Shift_JIS sha256=dc057f118aaedfeb",
+        "本文領域(div.main_text)をパース: 段落47、見出し0、ルビ455",
+        "親文字列を独立抽出と照合: 一致"
+      ]
+    },
+    {
+      "id": "aozora-43016",
+      "title": "トロッコ",
+      "author": "芥川龍之介",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000879/card43016.html",
+      "fileUrl": "https://www.aozora.gr.jp/cards/000879/files/43016_16836.html",
+      "fetchedAt": "2026-12-17T05:17:11.352Z",
+      "lastModified": "Wed, 03 Jul 2024 17:08:11 GMT",
+      "encoding": "Shift_JIS",
+      "fileSha256": "ac3a07d58672803e19b72220c0439bae9bca6ac3ac0d4365f9239acb67855d1e",
+      "parentSha256": "c8e1b6ccf3cf05a4b29a1d34b6afaedcc96d585076a68afe055068f4ea748357",
+      "parentChars": 4324,
+      "firstChars": "　小田原熱海間に、軽便鉄道敷設の工事が始まったのは、良平の八",
+      "lastChars": "、薄暗い藪や坂のある路が、細細と一すじ断続している。…………",
+      "firstPublication": "",
+      "kana": "新字新仮名",
+      "rights": [
+        "日本: 著者没年1927年、保護期間満了。図書カードに著作権存続の表示なし。関与者は著者のみ",
+        "米国: 著者没年1927年のため1996年時点で日本で保護終了（URAAによる回復対象外）"
+      ],
+      "history": [
+        "図書カード取得 2026-12-17T05:17:09.831Z（キャッシュ） sha256=a3eb470cfe93d0d9",
+        "XHTML取得 2026-12-17T05:17:11.352Z（キャッシュ） Shift_JIS sha256=ac3a07d58672803e",
+        "本文領域(div.main_text)をパース: 段落42、見出し0、ルビ136",
+        "外字2箇所をUnicodeへ置換",
+        "親文字列を独立抽出と照合: 一致"
+      ]
+    },
+    {
+      "id": "aozora-621",
+      "title": "名人伝",
+      "author": "中島敦",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000119/card621.html",
+      "fileUrl": "https://www.aozora.gr.jp/cards/000119/files/621_14498.html",
+      "fetchedAt": "2026-12-17T05:17:44.455Z",
+      "lastModified": "Wed, 03 Jul 2024 18:14:50 GMT",
+      "encoding": "Shift_JIS",
+      "fileSha256": "0b15eb216047ed2bf40d7ce0194214260f87f1081046fee331dd9c6071089486",
+      "parentSha256": "ee1d78b3a430be69cfc609e2f1dd4daf6081f4fa38bc7a2a2edc0b2330ab20b0",
+      "parentChars": 5714,
+      "firstChars": "　趙の邯鄲の都に住む紀昌という男が、天下第一の弓の名人になろ",
+      "lastChars": "矩を手にするのを恥じたということである。（昭和十七年十二月）",
+      "firstPublication": "",
+      "kana": "新字新仮名",
+      "rights": [
+        "日本: 著者没年1942年、保護期間満了。図書カードに著作権存続の表示なし。関与者は著者のみ",
+        "米国: 著者没年1942年のため1996年時点で日本で保護終了（URAAによる回復対象外）"
+      ],
+      "history": [
+        "図書カード取得 2026-12-17T05:17:42.847Z（キャッシュ） sha256=fc8fa09b2727f2f4",
+        "XHTML取得 2026-12-17T05:17:44.455Z（キャッシュ） Shift_JIS sha256=0b15eb216047ed2b",
+        "本文領域(div.main_text)をパース: 段落28、見出し0、ルビ342",
+        "外字6箇所をUnicodeへ置換",
+        "親文字列を独立抽出と照合: 一致"
+      ]
+    },
+    {
+      "id": "aozora-628",
+      "title": "ごん狐",
+      "author": "新美南吉",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000121/card628.html",
+      "fileUrl": "https://www.aozora.gr.jp/cards/000121/files/628_14895.html",
+      "fetchedAt": "2026-12-17T05:17:29.360Z",
+      "lastModified": "Wed, 03 Jul 2024 17:14:04 GMT",
+      "encoding": "Shift_JIS",
+      "fileSha256": "b5349b05e15045ce567769ccce400c176c7657ede7fcd65eacc898c5c4c552b0",
+      "parentSha256": "5091a9214d9ad0070de21064bbf10f82736f5dfe95514104ddcb2444438b8721",
+      "parentChars": 4798,
+      "firstChars": "一　これは、私が小さいときに、村の茂平というおじいさんからき",
+      "lastChars": "と、とり落しました。青い煙が、まだ筒口から細く出ていました。",
+      "firstPublication": "「赤い鳥 復刊第三巻第一号」1932（昭和7）年1月号 作品について： 1932（昭和７）年、『赤い鳥』に掲載された著者の初期作品を代表する童話。貧しい村人といたずら好きの狐とのふれあいといきちがいが、民話風に描かれる。小学校の国語教科書でも、教材としてよく使われる。（表記は岩波文庫版に合わせた。） 「 ごん狐 」 この作品を含む以下の7作品は、著者の死の直後に刊行された第三童話集「花のき村と盗人たち」（帝国教育出版部、1943（昭和18）年9月30日）に収録されていた。 「ごん狐」（ 新字新仮名 ） 「百姓の足、坊さんの足」（ 新字旧仮名 ） 「のら犬」（ 新字新仮名 ） 「和太郎さんと牛」（ 新字新仮名 ） 「花のき村と盗人たち」（ 新字新仮名 ） 「正坊とクロ」（新字新仮名）（ 新字新仮名 ） 「鳥右ヱ門諸国をめぐる」（ 新字旧仮名 ） 「 花のき村と盗人たち 」",
+      "kana": "新字新仮名",
+      "rights": [
+        "日本: 著者没年1943年、保護期間満了。図書カードに著作権存続の表示なし。関与者は著者のみ",
+        "米国: 著者没年1943年のため1996年時点で日本で保護終了（URAAによる回復対象外）"
+      ],
+      "history": [
+        "図書カード取得 2026-12-17T05:17:27.840Z（キャッシュ） sha256=8e55e0d0874e53df",
+        "XHTML取得 2026-12-17T05:17:29.360Z（キャッシュ） Shift_JIS sha256=b5349b05e15045ce",
+        "本文領域(div.main_text)をパース: 段落76、見出し6、ルビ69",
+        "親文字列を独立抽出と照合: 一致"
+      ]
+    },
+    {
+      "id": "aozora-753",
+      "title": "文鳥",
+      "author": "夏目漱石",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000148/card753.html",
+      "fileUrl": "https://www.aozora.gr.jp/cards/000148/files/753_42587.html",
+      "fetchedAt": "2026-12-17T05:17:35.382Z",
+      "lastModified": "Wed, 03 Jul 2024 18:34:08 GMT",
+      "encoding": "Shift_JIS",
+      "fileSha256": "ed32ea3485e465db2169a002a6ef2e4702ae9026c70a8c1438dfe5b94e5eb791",
+      "parentSha256": "1c16a57ea15bf6ad71fd8f3ca8d7e7db9507404820262170bf5e79d591162b4c",
+      "parentChars": 10502,
+      "firstChars": "　十月早稲田に移る。伽藍のような書斎にただ一人、片づけた顔を",
+      "lastChars": "あるばかりで家人が悪いとも残酷だともいっこう書いてなかった。",
+      "firstPublication": "「大阪朝日」1908（明治41）年6月",
+      "kana": "新字新仮名",
+      "rights": [
+        "日本: 著者没年1916年、保護期間満了。図書カードに著作権存続の表示なし。関与者は著者のみ",
+        "米国: 著者没年1916年のため1996年時点で日本で保護終了（URAAによる回復対象外）"
+      ],
+      "history": [
+        "図書カード取得 2026-12-17T05:17:33.850Z（キャッシュ） sha256=79cd7a4c4bf0fae0",
+        "XHTML取得 2026-12-17T05:17:35.382Z（キャッシュ） Shift_JIS sha256=ed32ea3485e465db",
+        "本文領域(div.main_text)をパース: 段落67、見出し0、ルビ444",
+        "親文字列を独立抽出と照合: 一致"
+      ]
+    },
+    {
+      "id": "aozora-473",
+      "title": "よだかの星",
+      "author": "宮沢賢治",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000081/card473.html",
+      "fileUrl": "https://www.aozora.gr.jp/cards/000081/files/473_42318.html",
+      "fetchedAt": "2026-12-17T05:17:47.375Z",
+      "lastModified": "Sun, 02 Feb 2025 18:05:38 GMT",
+      "encoding": "Shift_JIS",
+      "fileSha256": "879e7aef2da3bf7dee8c6794c50ef8357252b0fa8822b8af0516fd1b54ffe680",
+      "parentSha256": "3508fb14dd0c1cc64e8879a6f5de646b5a32e4cb1016d278011b6ae821f3407b",
+      "parentChars": 5159,
+      "firstChars": "　よだかは、実にみにくい鳥です。　顔は、ところどころ、味噌を",
+      "lastChars": "までもいつまでも燃えつづけました。　今でもまだ燃えています。",
+      "firstPublication": "",
+      "kana": "新字新仮名",
+      "rights": [
+        "日本: 著者没年1933年、保護期間満了。図書カードに著作権存続の表示なし。関与者は著者のみ",
+        "米国: 著者没年1933年のため1996年時点で日本で保護終了（URAAによる回復対象外）"
+      ],
+      "history": [
+        "図書カード取得 2026-12-17T05:17:45.847Z（キャッシュ） sha256=71ec88b4254af888",
+        "XHTML取得 2026-12-17T05:17:47.375Z（キャッシュ） Shift_JIS sha256=879e7aef2da3bf7d",
+        "本文領域(div.main_text)をパース: 段落66、見出し0、ルビ64",
+        "親文字列を独立抽出と照合: 一致"
+      ]
+    },
+    {
+      "id": "aozora-92",
+      "title": "蜘蛛の糸",
+      "author": "芥川龍之介",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000879/card92.html",
+      "fileUrl": "https://www.aozora.gr.jp/cards/000879/files/92_14545.html",
+      "fetchedAt": "2026-12-17T05:17:05.348Z",
+      "lastModified": "Wed, 03 Jul 2024 17:09:02 GMT",
+      "encoding": "Shift_JIS",
+      "fileSha256": "47cdc4b16202cc9556107e0b7bf86fc7c831e140dd8894ce93fa7425eadce419",
+      "parentSha256": "843830a9081a220aee36b5e228eb4e3c73b4caff36a2d81723c82822921626bb",
+      "parentChars": 2868,
+      "firstChars": "一　ある日の事でございます。御釈迦様は極楽の蓮池のふちを、独",
+      "lastChars": "もう午に近くなったのでございましょう。（大正七年四月十六日）",
+      "firstPublication": "「赤い鳥」1918（大正7）年7月 作品について： 「 蜘蛛の糸 」",
+      "kana": "新字新仮名",
+      "rights": [
+        "日本: 著者没年1927年、保護期間満了。図書カードに著作権存続の表示なし。関与者は著者のみ",
+        "米国: 著者没年1927年のため1996年時点で日本で保護終了（URAAによる回復対象外）"
+      ],
+      "history": [
+        "図書カード取得 2026-12-17T05:17:03.829Z（キャッシュ） sha256=9a5a5f98009e4639",
+        "XHTML取得 2026-12-17T05:17:05.348Z（キャッシュ） Shift_JIS sha256=47cdc4b16202cc95",
+        "本文領域(div.main_text)をパース: 段落15、見出し3、ルビ68",
+        "外字17箇所をUnicodeへ置換",
+        "親文字列を独立抽出と照合: 一致"
+      ]
+    },
+    {
+      "id": "aozora-1071",
+      "title": "寒山拾得",
+      "author": "森鴎外",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000129/card1071.html",
+      "fileUrl": "https://www.aozora.gr.jp/cards/000129/files/1071_17107.html",
+      "fetchedAt": "2026-12-17T05:17:59.380Z",
+      "lastModified": "Wed, 03 Jul 2024 18:29:00 GMT",
+      "encoding": "Shift_JIS",
+      "fileSha256": "bb02bb015fc290e5a41624c84c5b459b7e0d6d5df31db211a6c82fe3024e61a0",
+      "parentSha256": "a0c19358ca8dce89ccd519f2a07f462c2f43ebc4ee98c237aa0f132fa4abcef5",
+      "parentChars": 6132,
+      "firstChars": "　唐の貞観のころだというから、西洋は七世紀の初め日本は年号と",
+      "lastChars": "たかった。道翹は真蒼な顏をして立ちすくんでいた。大正五年一月",
+      "firstPublication": "",
+      "kana": "新字新仮名",
+      "rights": [
+        "日本: 著者没年1922年、保護期間満了。図書カードに著作権存続の表示なし。関与者は著者のみ",
+        "米国: 著者没年1922年のため1996年時点で日本で保護終了（URAAによる回復対象外）"
+      ],
+      "history": [
+        "図書カード取得 2026-12-17T05:17:57.857Z（キャッシュ） sha256=67082e9d854236c5",
+        "XHTML取得 2026-12-17T05:17:59.380Z（キャッシュ） Shift_JIS sha256=bb02bb015fc290e5",
+        "本文領域(div.main_text)をパース: 段落72、見出し0、ルビ91",
+        "外字1箇所をUnicodeへ置換",
+        "親文字列を独立抽出と照合: 一致"
+      ]
+    },
+    {
+      "id": "aozora-149",
+      "title": "白",
+      "author": "芥川龍之介",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000879/card149.html",
+      "fileUrl": "https://www.aozora.gr.jp/cards/000879/files/149_15204.html",
+      "fetchedAt": "2026-12-17T05:17:23.361Z",
+      "lastModified": "Wed, 03 Jul 2024 17:09:19 GMT",
+      "encoding": "Shift_JIS",
+      "fileSha256": "d94787f6cd25ee3cd76ea609638cd2ff885597f66e9827d1d12789ef803b128c",
+      "parentSha256": "aa57339ee9b1d61d2e99241b276da27c7ed3f9e67004fda837abed6baa384674",
+      "parentChars": 7447,
+      "firstChars": "一　ある春の午過ぎです。白と云う犬は土を嗅ぎ嗅ぎ、静かな往来",
+      "lastChars": "を！「へっ、姉さんだって泣いている癖に！」（大正十二年七月）",
+      "firstPublication": "「女性改造」1923（大正12）年8月",
+      "kana": "新字新仮名",
+      "rights": [
+        "日本: 著者没年1927年、保護期間満了。図書カードに著作権存続の表示なし。関与者は著者のみ",
+        "米国: 著者没年1927年のため1996年時点で日本で保護終了（URAAによる回復対象外）"
+      ],
+      "history": [
+        "図書カード取得 2026-12-17T05:17:21.837Z（キャッシュ） sha256=8cce582b37f71fe8",
+        "XHTML取得 2026-12-17T05:17:23.361Z（キャッシュ） Shift_JIS sha256=d94787f6cd25ee3c",
+        "本文領域(div.main_text)をパース: 段落80、見出し5、ルビ242",
+        "外字1箇所をUnicodeへ置換",
+        "親文字列を独立抽出と照合: 一致"
+      ]
+    },
+    {
+      "id": "aozora-466",
+      "title": "オツベルと象",
+      "author": "宮沢賢治",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000081/card466.html",
+      "fileUrl": "https://www.aozora.gr.jp/cards/000081/files/466_42316.html",
+      "fetchedAt": "2026-12-17T05:17:32.363Z",
+      "lastModified": "Wed, 03 Jul 2024 17:50:06 GMT",
+      "encoding": "Shift_JIS",
+      "fileSha256": "efd6aff174b43bd1d8bb7b286cf0a123a38e09f74fec55a5b7cc6482866713f1",
+      "parentSha256": "e6409f65de95abd48761acbba94f24de7a74ed2662dc5db74733244892be5557",
+      "parentChars": 5645,
+      "firstChars": "　　　　　　　……ある牛飼いがものがたる第一日曜　オツベルと",
+      "lastChars": "う云った。　おや〔一字不明〕、川へはいっちゃいけないったら。",
+      "firstPublication": "",
+      "kana": "新字新仮名",
+      "rights": [
+        "日本: 著者没年1933年、保護期間満了。図書カードに著作権存続の表示なし。関与者は著者のみ",
+        "米国: 著者没年1933年のため1996年時点で日本で保護終了（URAAによる回復対象外）"
+      ],
+      "history": [
+        "図書カード取得 2026-12-17T05:17:30.842Z（キャッシュ） sha256=ff660ed4efd25f06",
+        "XHTML取得 2026-12-17T05:17:32.363Z（キャッシュ） Shift_JIS sha256=efd6aff174b43bd1",
+        "本文領域(div.main_text)をパース: 段落92、見出し3、ルビ110",
+        "親文字列を独立抽出と照合: 一致"
+      ]
+    },
+    {
+      "id": "aozora-95",
+      "title": "魔術",
+      "author": "芥川龍之介",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000879/card95.html",
+      "fileUrl": "https://www.aozora.gr.jp/cards/000879/files/95_15247.html",
+      "fetchedAt": "2026-12-17T05:17:41.366Z",
+      "lastModified": "Wed, 03 Jul 2024 17:09:16 GMT",
+      "encoding": "Shift_JIS",
+      "fileSha256": "b7e51588ef937c8fa555e4dcee32ee11875bafadcde082f2c28ab3313671cb2b",
+      "parentSha256": "3286ea63c0aff08de450f9a913a003326a6941f9c86438439740f7ed1b34ad4e",
+      "parentChars": 7144,
+      "firstChars": "　ある時雨の降る晩のことです。私を乗せた人力車は、何度も大森",
+      "lastChars": "をついて、静にこう私をたしなめました。（大正八年十一月十日）",
+      "firstPublication": "「赤い鳥」1920（大正9）年1月",
+      "kana": "新字新仮名",
+      "rights": [
+        "日本: 著者没年1927年、保護期間満了。図書カードに著作権存続の表示なし。関与者は著者のみ",
+        "米国: 著者没年1927年のため1996年時点で日本で保護終了（URAAによる回復対象外）"
+      ],
+      "history": [
+        "図書カード取得 2026-12-17T05:17:39.846Z（キャッシュ） sha256=8284bf4816b17497",
+        "XHTML取得 2026-12-17T05:17:41.366Z（キャッシュ） Shift_JIS sha256=b7e51588ef937c8f",
+        "本文領域(div.main_text)をパース: 段落88、見出し0、ルビ164",
+        "外字2箇所をUnicodeへ置換",
+        "親文字列を独立抽出と照合: 一致"
+      ]
+    },
+    {
+      "id": "aozora-635",
+      "title": "おじいさんのランプ",
+      "author": "新美南吉",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000121/card635.html",
+      "fileUrl": "https://www.aozora.gr.jp/cards/000121/files/635_14853.html",
+      "fetchedAt": "2026-12-17T05:17:53.372Z",
+      "lastModified": "Wed, 03 Jul 2024 17:13:47 GMT",
+      "encoding": "Shift_JIS",
+      "fileSha256": "ac6c4f199aa8fcdb959b4503eaa51d54d55b498caf888eda1201debbbf8ee815",
+      "parentSha256": "52b2997b1cca55540cdf48f77fa5a27b5082191f142d1522ab209b782383e839",
+      "parentChars": 11842,
+      "firstChars": "　かくれんぼで、倉の隅にもぐりこんだ東一君がランプを持って出",
+      "lastChars": "ねえ」　そしてなつかしむように、かたわらの古いランプを見た。",
+      "firstPublication": "",
+      "kana": "新字新仮名",
+      "rights": [
+        "日本: 著者没年1943年、保護期間満了。図書カードに著作権存続の表示なし。関与者は著者のみ",
+        "米国: 著者没年1943年のため1996年時点で日本で保護終了（URAAによる回復対象外）"
+      ],
+      "history": [
+        "図書カード取得 2026-12-17T05:17:51.852Z（キャッシュ） sha256=0fce5c70b06bbcd1",
+        "XHTML取得 2026-12-17T05:17:53.372Z（キャッシュ） Shift_JIS sha256=ac6c4f199aa8fcdb",
+        "本文領域(div.main_text)をパース: 段落163、見出し0、ルビ143",
+        "親文字列を独立抽出と照合: 一致"
+      ]
+    },
+    {
+      "id": "aozora-429",
+      "title": "城のある町にて",
+      "author": "梶井基次郎",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000074/card429.html",
+      "fileUrl": "https://www.aozora.gr.jp/cards/000074/files/429_19794.html",
+      "fetchedAt": "2026-12-17T05:18:02.397Z",
+      "lastModified": "Wed, 03 Jul 2024 16:55:50 GMT",
+      "encoding": "Shift_JIS",
+      "fileSha256": "6e1634a70c2c6e75d76068a02ac2acd411094b526a03e0ec3c04dff334f2d4ba",
+      "parentSha256": "0ba9053cd58f6da4954ed420e1943c1b93c6ce6e7f0370fa4fb2c364ee5bab5b",
+      "parentChars": 17681,
+      "firstChars": "ある午後「高いとこの眺めは、アアッ（と咳をして）また格段でご",
+      "lastChars": "額を感じながら、城を越えてもう一つ夕立が来るのを待っていた。",
+      "firstPublication": "「青空」青空社、1925（大正14）年2月号 作品について： 梶井基次郎は、大正13年8月、姉夫婦（宮田汎・富士夫妻）を訪ねて、三重県松坂市を訪れた。その時の経験を元にこの作品は書かれてある。",
+      "kana": "新字新仮名",
+      "rights": [
+        "日本: 著者没年1932年、保護期間満了。図書カードに著作権存続の表示なし。関与者は著者のみ",
+        "米国: 著者没年1932年のため1996年時点で日本で保護終了（URAAによる回復対象外）"
+      ],
+      "history": [
+        "図書カード取得 2026-12-17T05:18:00.859Z（キャッシュ） sha256=c90b41c05495dd0a",
+        "XHTML取得 2026-12-17T05:18:02.397Z（キャッシュ） Shift_JIS sha256=6e1634a70c2c6e75",
+        "本文領域(div.main_text)をパース: 段落320、見出し6、ルビ278",
+        "親文字列を独立抽出と照合: 一致"
+      ]
+    }
+  ]
+}

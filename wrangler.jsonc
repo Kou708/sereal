@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sereal",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "run_worker_first": ["/", "/index.html", "/shelf", "/shelf/", "/read/*", "/api/*"]
+  },
+  "vars": {
+    "SITE_ORIGIN": "https://sereal.takara-31707x13.workers.dev",
+    "ENVIRONMENT": "production"
+  },
+  "observability": { "enabled": true },
+  "env": {
+    "preview": {
+      "name": "sereal-preview",
+      "vars": {
+        "SITE_ORIGIN": "https://sereal-preview.takara-31707x13.workers.dev",
+        "ENVIRONMENT": "preview"
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+import type { Recs, Work, WorkIndex } from '../shared/types';
+
+export type LoadErrorKind = 'timeout' | 'offline' | 'server' | 'broken' | 'empty' | 'notfound';
+
+export class LoadError extends Error {
+  kind: LoadErrorKind;
+  constructor(kind: LoadErrorKind, message?: string) {
+    super(message ?? kind);
+    this.kind = kind;
+  }
+}
+
+export const INDEX_URL = '/data/v1/index.json';
+export const RECS_URL = '/data/v1/recs.json';
+const TIMEOUT_MS = 15000;
+
+async function getJson<T>(url: string, timeout = TIMEOUT_MS): Promise<T> {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeout);
+  let res: Response;
+  try {
+    res = await fetch(url, { signal: ctrl.signal, credentials: 'same-origin' });
+  } catch (e) {
+    clearTimeout(timer);
+    if ((e as Error).name === 'AbortError') throw new LoadError('timeout');
+    throw new LoadError(typeof navigator !== 'undefined' && navigator.onLine === false ? 'offline' : 'offline', String(e));
+  }
+  clearTimeout(timer);
+  if (res.status === 404) throw new LoadError('notfound');
+  if (!res.ok) throw new LoadError('server', `HTTP ${res.status}`);
+  try {
+    return (await res.json()) as T;
+  } catch {
+    throw new LoadError('broken');
+  }
+}
+
+let indexPromise: Promise<WorkIndex> | null = null;
+export function loadIndex(): Promise<WorkIndex> {
+  if (!indexPromise) {
+    indexPromise = getJson<WorkIndex>(INDEX_URL).then((ix) => {
+      if (!ix || !Array.isArray(ix.works)) throw new LoadError('broken');
+      const works = ix.works.filter((w) => w && typeof w.id === 'string' && Array.isArray(w.opening) && w.opening.length > 0);
+      if (works.length === 0) throw new LoadError('empty');
+      return { ...ix, works };
+    });
+    indexPromise.catch(() => {
+      indexPromise = null;
+    });
+  }
+  return indexPromise;
+}
+
+const workCache = new Map<string, Promise<Work>>();
+export function loadWork(path: string): Promise<Work> {
+  let p = workCache.get(path);
+  if (!p) {
+    p = getJson<Work>(path).then((w) => {
+      if (!w || !Array.isArray(w.blocks) || w.blocks.length === 0) throw new LoadError('broken');
+      return w;
+    });
+    workCache.set(path, p);
+    p.catch(() => workCache.delete(path));
+  }
+  return p;
+}
+export function peekWork(path: string): Promise<Work> | undefined {
+  return workCache.get(path);
+}
+
+/** 推薦データ。取得できなくても読書は編集順で続く */
+export async function loadRecs(): Promise<Recs | null> {
+  try {
+    const r = await getJson<Recs>(RECS_URL, 8000);
+    if (!r || typeof r.neighbors !== 'object') return null;
+    return r;
+  } catch {
+    return null;
+  }
+}
+
+export const ERROR_TEXT: Record<LoadErrorKind, string> = {
+  timeout: '読み込みに時間がかかりすぎています。',
+  offline: 'インターネットに接続できません。接続を確認してください。',
+  server: 'サーバーで問題が起きています。しばらくしてからお試しください。',
+  broken: 'データを読み取れませんでした。',
+  empty: '読める作品が見つかりませんでした。',
+  notfound: 'この作品は見つかりませんでした。',
+};

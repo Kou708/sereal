@@ -1,0 +1,111 @@
+{
+  "model": "@cf/baai/bge-m3",
+  "endpoint": "POST /client/v4/accounts/{account_id}/ai/run/@cf/baai/bge-m3",
+  "generatedAt": "2026-12-17T05:31:45.608Z",
+  "elapsedMs": 820,
+  "count": 29,
+  "dimensions": 1024,
+  "shape": [
+    29,
+    1024
+  ],
+  "inputChars": 300,
+  "inputHash": "5502aa481d3dd3d80ffe7eb18ce733766181a0154be61c4e27dcd7f1bad19e3d",
+  "inputSha256PerWork": {
+    "aozora-427": "79fd28ef9411cba2",
+    "aozora-43017": "2255bc12980d3146",
+    "aozora-637": "23a5edd7e05726c1",
+    "aozora-799": "4ce68c0011fb247b",
+    "aozora-43754": "d8a5a5fff87f47f4",
+    "aozora-624": "9caaec35881828b0",
+    "aozora-2381": "b6e37462ad326cce",
+    "aozora-45245": "a77d9d1441fb08db",
+    "aozora-42": "62d2bd129bd72c0a",
+    "aozora-54372": "dc0eae39c8620af4",
+    "aozora-424": "b9fb784ad70f89d0",
+    "aozora-46605": "ab29044b1eb957c7",
+    "aozora-1409": "3cbc7c94e7efeb17",
+    "aozora-127": "40e37c80d70c505a",
+    "aozora-211": "6f89403d52b49985",
+    "aozora-360": "60b2f8a263a488e2",
+    "aozora-51089": "136f58f1c21b6acf",
+    "aozora-43016": "27b066567e891599",
+    "aozora-621": "3d1567c9e36b5906",
+    "aozora-628": "e535958d86ae776d",
+    "aozora-753": "a35a4f7b6c1b8924",
+    "aozora-473": "67d85c05caea4546",
+    "aozora-92": "a1e1fce249cd8d41",
+    "aozora-1071": "227cf7d0ba00aafa",
+    "aozora-149": "86994d005a484fb5",
+    "aozora-466": "3bfa0be1b4aed515",
+    "aozora-95": "8a09450c285e2495",
+    "aozora-635": "73d4c41027ec1f2c",
+    "aozora-429": "e17fdbf779797e18"
+  },
+  "examples": [
+    {
+      "work": "桜の樹の下には",
+      "nearest": [
+        "夢十夜 (0.6154)",
+        "蜘蛛の糸 (0.5524)",
+        "白 (0.5219)"
+      ]
+    },
+    {
+      "work": "蜜柑",
+      "nearest": [
+        "忘れえぬ人々 (0.6148)",
+        "白 (0.5785)",
+        "羅生門 (0.5592)"
+      ]
+    },
+    {
+      "work": "手袋を買いに",
+      "nearest": [
+        "ごん狐 (0.6027)",
+        "赤い蝋燭と人魚 (0.5233)",
+        "夢十夜 (0.5161)"
+      ]
+    },
+    {
+      "work": "夢十夜",
+      "nearest": [
+        "桜の樹の下には (0.6154)",
+        "赤い蝋燭と人魚 (0.5746)",
+        "城のある町にて (0.5472)"
+      ]
+    },
+    {
+      "work": "注文の多い料理店",
+      "nearest": [
+        "おじいさんのランプ (0.5835)",
+        "城のある町にて (0.5647)",
+        "オツベルと象 (0.5575)"
+      ]
+    },
+    {
+      "work": "山月記",
+      "nearest": [
+        "名人伝 (0.5323)",
+        "寒山拾得 (0.5038)",
+        "羅生門 (0.4874)"
+      ]
+    },
+    {
+      "work": "瓶詰地獄",
+      "nearest": [
+        "城のある町にて (0.4986)",
+        "やまなし (0.4788)",
+        "赤い蝋燭と人魚 (0.4749)"
+      ]
+    },
+    {
+      "work": "高瀬舟",
+      "nearest": [
+        "忘れえぬ人々 (0.5262)",
+        "外科室 (0.4884)",
+        "城のある町にて (0.4653)"
+      ]
+    }
+  ]
+}

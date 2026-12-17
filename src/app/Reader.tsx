@@ -1,0 +1,343 @@
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import type { Work, WorkSummary } from '../shared/types';
+import { Body, WorkHead } from './Body';
+import { anchorDelta, captureAnchor, type Anchor } from '../lib/geometry';
+import { loadWork, peekWork, ERROR_TEXT, LoadError } from '../lib/data';
+import { store } from '../lib/store';
+import { useStore } from './useStore';
+import { IconBack, IconBookmark, IconShare, IconToc, IconType } from './Icons';
+import { READ_CHARS_PER_MINUTE } from '../shared/text';
+
+export interface ReaderProps {
+  summary: WorkSummary;
+  /** 続きを読む直前の基準文字（発見画面から来たとき） */
+  startAnchor: Anchor | null;
+  /** 再読み込み・ブラウザバックで戻す位置 */
+  restoreAnchor: Anchor | null;
+  onBack: () => void;
+  onNext: () => void;
+  onSettings: (opener: HTMLElement) => void;
+  onToc: (opener: HTMLElement, chapters: { id: string; title: string }[], jump: (id: string) => void) => void;
+  onShare: (id: string) => void;
+  onAnchor: (a: Anchor) => void;
+  modalOpen: boolean;
+  settingsKey: string;
+}
+
+const TOP_SAFE = 88; // 上部バーの下端より下を基準文字の探索範囲にする
+
+export function Reader(props: ReaderProps) {
+  const { summary } = props;
+  const [work, setWork] = useState<Work | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [bars, setBars] = useState(true);
+  const [progress, setProgress] = useState(0);
+  const [chapter, setChapter] = useState<string | null>(null);
+  const [prompt, setPrompt] = useState<null | { pid: string; off: number }>(null);
+  const articleRef = useRef<HTMLElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const lastAnchor = useRef<Anchor | null>(props.restoreAnchor ?? props.startAnchor);
+  const restoring = useRef<Anchor | null>(props.restoreAnchor);
+  const saved = useStore((d) => d.saved.some((s) => s.id === summary.id));
+  const finishedRef = useRef(false);
+
+  const load = useCallback(() => {
+    setError(null);
+    const p = peekWork(summary.path) ?? loadWork(summary.path);
+    p.then((w) => setWork(w)).catch((e: unknown) => setError(e instanceof LoadError ? ERROR_TEXT[e.kind] : ERROR_TEXT.server));
+  }, [summary.path]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  const blocks = work?.blocks ?? summary.opening;
+
+  // 続きを読む直後: 基準文字を遷移前と同じY座標に合わせる
+  useLayoutEffect(() => {
+    const a = props.startAnchor;
+    if (a && articleRef.current && !props.restoreAnchor) {
+      window.scrollTo(0, 0);
+      const d = anchorDelta(articleRef.current, a);
+      if (d) window.scrollTo(0, Math.max(0, d));
+    } else if (!props.restoreAnchor) window.scrollTo(0, 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // 再読み込み・戻る: 全文が揃ってから位置を戻す
+  useLayoutEffect(() => {
+    const a = restoring.current;
+    if (!a || !work || !articleRef.current) return;
+    const d = anchorDelta(articleRef.current, a);
+    if (d !== null) window.scrollBy(0, d);
+    restoring.current = null;
+  }, [work]);
+
+  // 保存済みの途中位置があれば「続きから」「最初から」を選べる
+  useEffect(() => {
+    if (props.restoreAnchor) return;
+    const pos = store.data.positions[summary.id];
+    if (pos && pos.progress > 0.04 && pos.progress < 0.99) setPrompt({ pid: pos.pid, off: pos.off });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [summary.id]);
+
+  const jumpTo = useCallback((pid: string, off: number, y = TOP_SAFE + 16) => {
+    if (!articleRef.current) return;
+    const d = anchorDelta(articleRef.current, { pid, off, y });
+    if (d !== null) window.scrollBy(0, d);
+  }, []);
+
+  const resume = () => {
+    const p = prompt;
+    setPrompt(null);
+    if (!p) return;
+    if (work) jumpTo(p.pid, p.off);
+    else
+      loadWork(summary.path)
+        .then((w) => {
+          setWork(w);
+          requestAnimationFrame(() => jumpTo(p.pid, p.off));
+        })
+        .catch(() => undefined);
+  };
+
+  // スクロール: 進捗、バーの表示、章名、位置の保存
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let upAcc = 0;
+    let raf = 0;
+    let saveTimer = 0;
+    const update = () => {
+      raf = 0;
+      const body = bodyRef.current;
+      if (!body) return;
+      const y = window.scrollY;
+      const vh = window.innerHeight;
+      const r = body.getBoundingClientRect();
+      const bottomDoc = r.bottom + y;
+      const reserve = 92;
+      const denom = bottomDoc - (vh - reserve);
+      const p = work ? (denom <= 0 ? 1 : Math.min(1, Math.max(0, y / denom))) : Math.min(0.99, Math.max(0, y / Math.max(1, denom)));
+      setProgress(p);
+      if (p >= 0.999 && work && !finishedRef.current) {
+        finishedRef.current = true;
+        store.markFinished(summary.id);
+      }
+      // バー
+      const dy = y - lastY;
+      if (y < 40 || p >= 0.999) {
+        setBars(true);
+        upAcc = 0;
+      } else if (dy > 4) {
+        setBars(false);
+        upAcc = 0;
+      } else if (dy < 0) {
+        upAcc += -dy;
+        if (upAcc > 28) setBars(true);
+      }
+      lastY = y;
+      // 章名
+      if (work && work.chapters.length) {
+        let cur: string | null = null;
+        for (const c of work.chapters) {
+          const el = document.getElementById(c.id);
+          if (el && el.getBoundingClientRect().top < TOP_SAFE + 40) cur = c.title;
+        }
+        setChapter(cur);
+      }
+      // 位置
+      window.clearTimeout(saveTimer);
+      saveTimer = window.setTimeout(() => {
+        if (!articleRef.current || restoring.current) return;
+        const a = captureAnchor(bodyRef.current!, TOP_SAFE);
+        if (!a) return;
+        lastAnchor.current = a;
+        props.onAnchor(a);
+        if (work) store.setPosition(summary.id, { pid: a.pid, off: a.off, progress: p, at: Date.now() });
+      }, 250);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(raf);
+      window.clearTimeout(saveTimer);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [work, summary.id]);
+
+  // 回転・文字設定の変更: 読んでいた箇所を同じ位置に保つ
+  useEffect(() => {
+    const body = bodyRef.current;
+    if (!body || typeof ResizeObserver === 'undefined') return;
+    let w = body.clientWidth;
+    let h = body.clientHeight;
+    const ro = new ResizeObserver(() => {
+      const nw = body.clientWidth;
+      const nh = body.clientHeight;
+      const a = lastAnchor.current;
+      const changed = nw !== w || (nh !== h && w === nw && !restoring.current);
+      w = nw;
+      h = nh;
+      if (!changed || !a || window.scrollY < 4) return;
+      if (!work) return;
+      const d = anchorDelta(articleRef.current!, a);
+      if (d !== null && Math.abs(d) > 1) window.scrollBy(0, d);
+    });
+    ro.observe(body);
+    return () => ro.disconnect();
+  }, [work]);
+
+  // 文字設定が変わったら直前の基準文字に戻す
+  useLayoutEffect(() => {
+    const a = lastAnchor.current;
+    if (!a || !articleRef.current || window.scrollY < 4) return;
+    const d = anchorDelta(articleRef.current, a);
+    if (d !== null && Math.abs(d) > 1) window.scrollBy(0, d);
+  }, [props.settingsKey]);
+
+  const onTap = (e: React.MouseEvent) => {
+    const t = e.target as HTMLElement;
+    if (t.closest('a,button,summary,input,details,label')) return;
+    const sel = window.getSelection();
+    if (sel && !sel.isCollapsed) return;
+    setBars(true);
+  };
+
+  const pct = Math.round(progress * 100);
+  const chars = work?.chars ?? summary.chars;
+  const remain = Math.ceil((chars * (1 - progress)) / READ_CHARS_PER_MINUTE);
+  const done = progress >= 0.999 && !!work;
+  const chapters = work?.chapters ?? [];
+  const title = summary.title;
+
+  const toggleSave = () => (saved ? store.unsave(summary.id) : store.save(summary.id));
+
+  const src = work?.source;
+  const revealAfter = props.startAnchor?.pid ?? null;
+  const bodyEl = useMemo(() => <Body blocks={blocks} revealAfter={revealAfter} />, [blocks, revealAfter]);
+
+  return (
+    <div className="reader" inert={props.modalOpen ? true : undefined} onFocusCapture={() => setBars(true)}>
+      <div className="topline" style={{ '--p': progress } as React.CSSProperties} aria-hidden="true" />
+      <div className={`bar top glass${bars ? '' : ' hidden'}`}>
+        <button type="button" className="btn icon" aria-label="戻る" onClick={props.onBack}>
+          <IconBack />
+        </button>
+        <div className="center">
+          <span className="t1">{title}</span>
+          {chapter && <span className="t2">{chapter}</span>}
+        </div>
+        <div className="right">
+          {chapters.length > 0 && (
+            <button type="button" className="btn icon" aria-label="目次" onClick={(e) => props.onToc(e.currentTarget, chapters, (id) => jumpTo(id, 0))}>
+              <IconToc />
+            </button>
+          )}
+          <button type="button" className="btn icon" aria-label="文字設定" onClick={(e) => props.onSettings(e.currentTarget)}>
+            <IconType />
+          </button>
+        </div>
+      </div>
+      <article ref={articleRef} className="page" aria-labelledby="work-title" onClick={onTap} data-work={summary.id}>
+        <WorkHead title={summary.title} author={summary.author} minutes={summary.minutes} headingId="work-title" />
+        <div ref={bodyRef} className="body">
+          {bodyEl}
+        </div>
+        {!work && error && (
+          <div className="retry-box" role="alert">
+            <span>続きを読み込めませんでした。{error}</span>
+            <button type="button" className="btn plain" onClick={load}>
+              再試行
+            </button>
+          </div>
+        )}
+        {!work && !error && (
+          <p className="retry-box" role="status">
+            続きを読み込んでいます
+          </p>
+        )}
+        {work && (
+          <footer className="end">
+            <div className="row">
+              <button type="button" className={`btn plain${saved ? ' saved-mark' : ''}`} aria-pressed={saved} onClick={toggleSave}>
+                <IconBookmark filled={saved} />
+                {saved ? '保存済み' : '保存'}
+              </button>
+              <button type="button" className="btn plain" onClick={() => props.onShare(summary.id)}>
+                <IconShare />
+                共有
+              </button>
+            </div>
+            <button type="button" className="btn next" onClick={props.onNext}>
+              次の作品
+            </button>
+            {src && (
+              <details className="source">
+                <summary>出典</summary>
+                <p>
+                  {work.title}　{work.author}
+                  <br />
+                  初出：{src.firstPublication || '記載なし'}
+                </p>
+                <div className="bib">{src.bibliography.join('\n')}</div>
+                <p>
+                  本文は
+                  <a href={src.cardUrl} target="_blank" rel="noopener noreferrer">
+                    青空文庫の図書カード
+                  </a>
+                  からリンクされた
+                  <a href={src.fileUrl} target="_blank" rel="noopener noreferrer">
+                    XHTMLファイル
+                  </a>
+                  を元にしています（取得 {src.fetchedAt.slice(0, 10)}）。書誌データは青空文庫により
+                  <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener noreferrer">
+                    クリエイティブ・コモンズ 表示 4.0
+                  </a>
+                  で提供されています。
+                </p>
+                <p>このサイトでの加工：</p>
+                <ul>
+                  {src.processing.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+                {src.notationNotes.length > 0 && <div className="bib">{src.notationNotes.join('\n')}</div>}
+              </details>
+            )}
+          </footer>
+        )}
+      </article>
+      <div className={`bar bottom glass${bars ? '' : ' hidden'}`} role="group" aria-label="読書の進み具合">
+        <div className="progress-row">
+          <div className="track" role="progressbar" aria-label="進捗" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
+            <i style={{ '--p': progress } as React.CSSProperties} />
+          </div>
+          <span className="pct" data-testid="pct">
+            {pct}%
+          </span>
+        </div>
+        <div className="sub-row">
+          <span>{chapter ?? ''}</span>
+          <span data-testid="remain">{done ? '' : `残り約${Math.max(1, remain)}分`}</span>
+        </div>
+      </div>
+      {prompt && (
+        <div className="prompt glass" role="dialog" aria-label="読書位置">
+          <span>前回の続きがあります</span>
+          <div className="row">
+            <button type="button" className="btn" onClick={resume}>
+              続きから
+            </button>
+            <button type="button" className="btn" onClick={() => setPrompt(null)}>
+              最初から
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

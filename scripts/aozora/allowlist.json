@@ -1,0 +1,215 @@
+{
+  "_comment": "取り込み許可リスト。図書カードURLとXHTML URLは青空文庫公式の作家別作品一覧CSV(list_person_all_extended_utf8.zip)から転記し、取り込み時に図書カード上のリンクと照合する。並びは編集順。",
+  "works": [
+    {
+      "workId": 427,
+      "title": "桜の樹の下には",
+      "author": "梶井基次郎",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000074/card427.html",
+      "xhtmlUrl": "https://www.aozora.gr.jp/cards/000074/files/427_19793.html"
+    },
+    {
+      "workId": 43017,
+      "title": "蜜柑",
+      "author": "芥川竜之介",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000879/card43017.html",
+      "xhtmlUrl": "https://www.aozora.gr.jp/cards/000879/files/43017_17431.html"
+    },
+    {
+      "workId": 637,
+      "title": "手袋を買いに",
+      "author": "新美南吉",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000121/card637.html",
+      "xhtmlUrl": "https://www.aozora.gr.jp/cards/000121/files/637_13341.html"
+    },
+    {
+      "workId": 799,
+      "title": "夢十夜",
+      "author": "夏目漱石",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000148/card799.html",
+      "xhtmlUrl": "https://www.aozora.gr.jp/cards/000148/files/799_14972.html"
+    },
+    {
+      "workId": 43754,
+      "title": "注文の多い料理店",
+      "author": "宮沢賢治",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000081/card43754.html",
+      "xhtmlUrl": "https://www.aozora.gr.jp/cards/000081/files/43754_17659.html"
+    },
+    {
+      "workId": 624,
+      "title": "山月記",
+      "author": "中島敦",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000119/card624.html",
+      "xhtmlUrl": "https://www.aozora.gr.jp/cards/000119/files/624_14544.html"
+    },
+    {
+      "workId": 2381,
+      "title": "瓶詰地獄",
+      "author": "夢野久作",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000096/card2381.html",
+      "xhtmlUrl": "https://www.aozora.gr.jp/cards/000096/files/2381_13352.html"
+    },
+    {
+      "workId": 45245,
+      "title": "高瀬舟",
+      "author": "森鴎外",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000129/card45245.html",
+      "xhtmlUrl": "https://www.aozora.gr.jp/cards/000129/files/45245_22007.html"
+    },
+    {
+      "workId": 42,
+      "title": "鼻",
+      "author": "芥川竜之介",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000879/card42.html",
+      "xhtmlUrl": "https://www.aozora.gr.jp/cards/000879/files/42_15228.html"
+    },
+    {
+      "workId": 54372,
+      "title": "赤い蝋燭と人魚",
+      "author": "小川未明",
+      "cardUrl": "https://www.aozora.gr.jp/cards/001475/card54372.html",
+      "xhtmlUrl": "https://www.aozora.gr.jp/cards/001475/files/54372_46225.html"
+    },
+    {
+      "workId": 424,
+      "title": "檸檬",
+      "author": "梶井基次郎",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000074/card424.html",
+      "xhtmlUrl": "https://www.aozora.gr.jp/cards/000074/files/424_19826.html"
+    },
+    {
+      "workId": 46605,
+      "title": "やまなし",
+      "author": "宮沢賢治",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000081/card46605.html",
+      "xhtmlUrl": "https://www.aozora.gr.jp/cards/000081/files/46605_31178.html"
+    },
+    {
+      "workId": 1409,
+      "title": "忘れえぬ人々",
+      "author": "国木田独歩",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000038/card1409.html",
+      "xhtmlUrl": "https://www.aozora.gr.jp/cards/000038/files/1409_34798.html"
+    },
+    {
+      "workId": 127,
+      "title": "羅生門",
+      "author": "芥川竜之介",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000879/card127.html",
+      "xhtmlUrl": "https://www.aozora.gr.jp/cards/000879/files/127_15260.html"
+    },
+    {
+      "workId": 211,
+      "title": "一房の葡萄",
+      "author": "有島武郎",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000025/card211.html",
+      "xhtmlUrl": "https://www.aozora.gr.jp/cards/000025/files/211_20472.html"
+    },
+    {
+      "workId": 360,
+      "title": "外科室",
+      "author": "泉鏡花",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000050/card360.html",
+      "xhtmlUrl": "https://www.aozora.gr.jp/cards/000050/files/360_19397.html"
+    },
+    {
+      "workId": 51089,
+      "title": "月夜と眼鏡",
+      "author": "小川未明",
+      "cardUrl": "https://www.aozora.gr.jp/cards/001475/card51089.html",
+      "xhtmlUrl": "https://www.aozora.gr.jp/cards/001475/files/51089_53359.html"
+    },
+    {
+      "workId": 43016,
+      "title": "トロッコ",
+      "author": "芥川竜之介",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000879/card43016.html",
+      "xhtmlUrl": "https://www.aozora.gr.jp/cards/000879/files/43016_16836.html"
+    },
+    {
+      "workId": 621,
+      "title": "名人伝",
+      "author": "中島敦",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000119/card621.html",
+      "xhtmlUrl": "https://www.aozora.gr.jp/cards/000119/files/621_14498.html"
+    },
+    {
+      "workId": 628,
+      "title": "ごん狐",
+      "author": "新美南吉",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000121/card628.html",
+      "xhtmlUrl": "https://www.aozora.gr.jp/cards/000121/files/628_14895.html"
+    },
+    {
+      "workId": 753,
+      "title": "文鳥",
+      "author": "夏目漱石",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000148/card753.html",
+      "xhtmlUrl": "https://www.aozora.gr.jp/cards/000148/files/753_42587.html"
+    },
+    {
+      "workId": 473,
+      "title": "よだかの星",
+      "author": "宮沢賢治",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000081/card473.html",
+      "xhtmlUrl": "https://www.aozora.gr.jp/cards/000081/files/473_42318.html"
+    },
+    {
+      "workId": 92,
+      "title": "蜘蛛の糸",
+      "author": "芥川竜之介",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000879/card92.html",
+      "xhtmlUrl": "https://www.aozora.gr.jp/cards/000879/files/92_14545.html"
+    },
+    {
+      "workId": 1071,
+      "title": "寒山拾得",
+      "author": "森鴎外",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000129/card1071.html",
+      "xhtmlUrl": "https://www.aozora.gr.jp/cards/000129/files/1071_17107.html"
+    },
+    {
+      "workId": 149,
+      "title": "白",
+      "author": "芥川竜之介",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000879/card149.html",
+      "xhtmlUrl": "https://www.aozora.gr.jp/cards/000879/files/149_15204.html"
+    },
+    {
+      "workId": 466,
+      "title": "オツベルと象",
+      "author": "宮沢賢治",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000081/card466.html",
+      "xhtmlUrl": "https://www.aozora.gr.jp/cards/000081/files/466_42316.html"
+    },
+    {
+      "workId": 95,
+      "title": "魔術",
+      "author": "芥川竜之介",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000879/card95.html",
+      "xhtmlUrl": "https://www.aozora.gr.jp/cards/000879/files/95_15247.html"
+    },
+    {
+      "workId": 635,
+      "title": "おじいさんのランプ",
+      "author": "新美南吉",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000121/card635.html",
+      "xhtmlUrl": "https://www.aozora.gr.jp/cards/000121/files/635_14853.html"
+    },
+    {
+      "workId": 429,
+      "title": "城のある町にて",
+      "author": "梶井基次郎",
+      "cardUrl": "https://www.aozora.gr.jp/cards/000074/card429.html",
+      "xhtmlUrl": "https://www.aozora.gr.jp/cards/000074/files/429_19794.html"
+    },
+    {
+      "workId": 56647,
+      "title": "二銭銅貨",
+      "author": "江戸川乱歩",
+      "cardUrl": "https://www.aozora.gr.jp/cards/001779/card56647.html",
+      "xhtmlUrl": "https://www.aozora.gr.jp/cards/001779/files/56647_58167.html"
+    }
+  ]
+}
