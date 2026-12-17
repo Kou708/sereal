@@ -36,12 +36,30 @@ test.describe('03 作品送り', () => {
     expect(errors).toEqual([]);
   });
 
-  test('ホイール: 1ジェスチャー1作品、慣性ホイールで飛び越さない', async ({ page }) => {
+  test('マウスホイール: 1ノッチずつ間をおいて回すと1作品ずつ進む', async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, isMobile: false, hasTouch: false, locale: 'ja-JP' });
+    const page = await ctx.newPage();
+    await page.goto('/');
+    await waitFeed(page);
+    const order = await sessionOrder(page);
+    await page.mouse.move(640, 400);
+    for (let k = 1; k <= 3; k++) {
+      await page.mouse.wheel(0, 100);
+      await expectCurrent(page, order[k]);
+      await page.waitForTimeout(450);
+    }
+    await ctx.close();
+  });
+
+  test('ホイール: 1ジェスチャー1作品、慣性ホイールで飛び越さない', async ({ browser }) => {
+    // ホイールはPCの入力。モバイル端末設定（WebKit の iPhone 等）では発生しないため、PC相当の環境で確かめる
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, isMobile: false, hasTouch: false, locale: 'ja-JP' });
+    const page = await ctx.newPage();
     const errors = watchErrors(page);
     await page.goto('/');
     await waitFeed(page);
     const order = await sessionOrder(page);
-    await page.mouse.move(195, 420);
+    await page.mouse.move(640, 400);
     // 慣性付きのトラックパッド操作を模した減衰する連続ホイール
     for (let i = 0; i < 40; i++) {
       await page.mouse.wheel(0, Math.max(2, 60 * Math.pow(0.9, i)));
@@ -58,6 +76,7 @@ test.describe('03 作品送り', () => {
     await page.waitForTimeout(900);
     await expectCurrent(page, order[0]);
     expect(errors).toEqual([]);
+    await ctx.close();
   });
 
   test('キー・ボタン: 上下キー、連続20回の送りで飛び越し・二重送りなし、戻った作品が一致', async ({ page }) => {

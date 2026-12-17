@@ -41,6 +41,23 @@ export function Reader(props: ReaderProps) {
   const saved = useStore((d) => d.saved.some((s) => s.id === summary.id));
   const finishedRef = useRef(false);
 
+  // 固定配置のバー内にフォーカスがあると、エンジンによっては Home/End/PageUp/PageDown が本文に届かない。本文のスクロールに回す
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      const t = e.target as HTMLElement | null;
+      if (!t?.closest?.('.bar') || document.querySelector('[role="dialog"]')) return;
+      const page = window.innerHeight * 0.85;
+      const max = document.documentElement.scrollHeight;
+      const top = e.key === 'End' ? max : e.key === 'Home' ? 0 : e.key === 'PageDown' ? window.scrollY + page : e.key === 'PageUp' ? window.scrollY - page : null;
+      if (top === null) return;
+      e.preventDefault();
+      window.scrollTo({ top, behavior: 'auto' });
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
   const load = useCallback(() => {
     setError(null);
     const p = peekWork(summary.path) ?? loadWork(summary.path);

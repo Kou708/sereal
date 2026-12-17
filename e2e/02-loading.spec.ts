@@ -64,8 +64,7 @@ test.describe('02 読み込み状態', () => {
     await waitFeed(page);
   });
 
-  test('応答が返らない場合はタイムアウトとして知らせ、骨格を出し続けない @chromium-only', async ({ page }, info) => {
-    test.skip(info.project.name !== 'chromium', '時計の早送りはChromiumで実施');
+  test('応答が返らない場合はタイムアウトとして知らせ、骨格を出し続けない', async ({ page }) => {
     await page.clock.install();
     await page.route('**/data/v1/index.json', () => {
       /* 応答しない */

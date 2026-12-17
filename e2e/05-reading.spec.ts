@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { shot, waitFeed, watchErrors } from './helpers';
+import { shot, waitFeed, watchErrors, scrollPage } from './helpers';
 
 const openReader = async (page: import('@playwright/test').Page, id: string) => {
   await page.goto(`/read/${id}`);
@@ -16,7 +16,7 @@ test.describe('05 集中読書', () => {
     await expect(page.getByTestId('remain')).toHaveText(/残り約\d+分/);
     await page.mouse.move(195, 420);
     for (let i = 0; i < 6; i++) {
-      await page.mouse.wheel(0, 120);
+      await scrollPage(page, 120);
       await page.waitForTimeout(60);
     }
     await expect(top).toHaveClass(/hidden/);
@@ -27,13 +27,13 @@ test.describe('05 集中読書', () => {
     await expect(page.locator('.topline')).toBeAttached();
     // 少し上へ戻すと再表示
     for (let i = 0; i < 3; i++) {
-      await page.mouse.wheel(0, -30);
+      await scrollPage(page, -30);
       await page.waitForTimeout(60);
     }
     await expect(top).not.toHaveClass(/hidden/);
     // もう一度隠してから余白タップ
     for (let i = 0; i < 4; i++) {
-      await page.mouse.wheel(0, 120);
+      await scrollPage(page, 120);
       await page.waitForTimeout(60);
     }
     await expect(top).toHaveClass(/hidden/);
@@ -41,7 +41,7 @@ test.describe('05 集中読書', () => {
     await expect(top).not.toHaveClass(/hidden/);
     // 文字選択では反応しない
     for (let i = 0; i < 4; i++) {
-      await page.mouse.wheel(0, 120);
+      await scrollPage(page, 120);
       await page.waitForTimeout(60);
     }
     await expect(top).toHaveClass(/hidden/);

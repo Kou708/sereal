@@ -2,19 +2,36 @@ import { expect, type Page, type TestInfo } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
+/**
+ * 撮影中の時間帯。WebKit では Playwright が撮影のために注入するスタイルが本アプリの CSP で拒否され、
+ * console に出る。アプリの不具合ではないので、その時間帯のこのメッセージだけを除外する。
+ */
+const shooting = new WeakMap<Page, { from: number; to: number }[]>();
+
 /** 画面証跡（EVIDENCE_DIR があるときだけ保存。リポジトリには含めない） */
 export async function shot(page: Page, info: TestInfo, name: string) {
   const dir = process.env.EVIDENCE_DIR;
   if (!dir) return;
   mkdirSync(dir, { recursive: true });
-  await page.screenshot({ path: join(dir, `${info.project.name}-${name}.png`) });
+  const w = { from: Date.now(), to: Infinity };
+  shooting.set(page, [...(shooting.get(page) ?? []), w]);
+  try {
+    await page.screenshot({ path: join(dir, `${info.project.name}-${name}.png`), caret: 'initial' });
+  } finally {
+    w.to = Date.now() + 300;
+  }
 }
+
+const HARNESS_CSP = /^Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive/;
+const duringShot = (page: Page, t: number) => (shooting.get(page) ?? []).some((w) => t >= w.from && t <= w.to);
 
 /** console.error・未処理例外・意図しない4xx/5xx を集める */
 export function watchErrors(page: Page, allow: (url: string, status: number) => boolean = () => false) {
   const errors: string[] = [];
   page.on('console', (m) => {
-    if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(`console: ${m.text()}`);
+    if (m.type() !== 'error' || /Failed to load resource/.test(m.text())) return;
+    if (HARNESS_CSP.test(m.text()) && duringShot(page, Date.now())) return;
+    errors.push(`console: ${m.text()}`);
   });
   page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
   page.on('response', (r) => {
@@ -104,4 +121,17 @@ export async function cutOf(page: Page) {
     off: Number(await clip.getAttribute('data-cut-off')),
     lines: Number(await clip.getAttribute('data-lines')),
   };
+}
+
+/**
+ * 読書画面を縦にスクロールする。ホイールを扱えるエンジンではホイールで、
+ * モバイル WebKit（Playwright がホイール未対応）では同量の scrollBy で進める。
+ */
+export async function scrollPage(page: Page, dy: number) {
+  if (page.context().browser()?.browserType().name() === 'webkit') {
+    await page.evaluate((d) => window.scrollBy(0, d), dy);
+    await page.waitForTimeout(20);
+  } else {
+    await page.mouse.wheel(0, dy);
+  }
 }

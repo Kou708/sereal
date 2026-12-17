@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { charTop, cutOf, currentId, shot, waitFeed, watchErrors } from './helpers';
+import { charTop, cutOf, currentId, shot, waitFeed, watchErrors, scrollPage } from './helpers';
 
 test.describe('04 続きを読む', () => {
   for (const k of [0, 1, 2]) {
@@ -60,7 +60,7 @@ test.describe('04 続きを読む', () => {
       // 全文を末尾までスクロールしても同じ作品
       await page.mouse.move(195, 400);
       for (let i = 0; i < 80; i++) {
-        await page.mouse.wheel(0, 1200);
+        await scrollPage(page, 1200);
         if (i % 10 === 9) {
           await page.waitForTimeout(50);
           expect(new URL(page.url()).pathname).toBe(`/read/${id}`);

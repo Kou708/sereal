@@ -25,8 +25,7 @@ test.describe('08 組版・アクセシビリティ', () => {
     expect(await axe(page)).toEqual([]);
   });
 
-  test('キーボードだけで主要導線を完走（送り→続きを読む→設定→戻る→本棚）', async ({ page }, info) => {
-    test.skip(info.project.name === 'webkit', 'WebKitはTabでボタンへ移動しない既定設定のため、Option+Tab相当は別途確認');
+  test('キーボードだけで主要導線を完走（送り→続きを読む→設定→戻る→本棚）', async ({ page }) => {
     const errors = watchErrors(page);
     await page.goto('/');
     await waitFeed(page);

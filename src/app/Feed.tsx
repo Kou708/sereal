@@ -104,18 +104,25 @@ export function Feed(props: FeedProps) {
     if (!el || !active || free) return;
     let acc = 0;
     let last = 0;
+    let lastDy = 0;
     let consumed = false;
     const onWheel = (e: WheelEvent) => {
       if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // ピンチ・横操作は奪わない
       e.preventDefault();
-      const now = performance.now();
-      if (now - last > 220) {
+      // 処理時刻ではなく発生時刻で測る（主スレッドが詰まって遅れて届いた慣性を別の操作と誤認しない）
+      const now = e.timeStamp || performance.now();
+      const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * height() : e.deltaY;
+      const gap = now - last;
+      // 同じ向きで勢いが減り続けている入力（またはごく小さな尾）は、間が空いても1秒までは慣性の続きとみなす。
+      // マウスのノッチは毎回同じ量なので、ここには当たらず1ノッチ1作品になる
+      const inertia = consumed && gap < 1000 && Math.sign(dy) === Math.sign(lastDy) && (Math.abs(dy) < Math.abs(lastDy) || Math.abs(dy) <= 4);
+      if (gap > 220 && !inertia) {
         acc = 0;
         consumed = false;
       }
       last = now;
+      lastDy = dy;
       if (consumed) return;
-      const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * height() : e.deltaY;
       acc += dy;
       if (Math.abs(acc) >= 24) {
         consumed = true;

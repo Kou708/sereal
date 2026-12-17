@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { currentId, expectCurrent, sessionOrder, waitFeed } from './helpers';
+import { currentId, expectCurrent, sessionOrder, waitFeed, scrollPage } from './helpers';
 
 /** 読書画面で、上部バー下端より下にある最初の段落ID */
 const firstVisiblePara = (page: Page) =>
@@ -13,7 +13,7 @@ const firstVisiblePara = (page: Page) =>
 async function readSome(page: Page, px: number) {
   await page.mouse.move(195, 420);
   for (let i = 0; i < px / 200; i++) {
-    await page.mouse.wheel(0, 200);
+    await scrollPage(page, 200);
     await page.waitForTimeout(40);
   }
   await page.waitForTimeout(600);

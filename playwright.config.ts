@@ -24,7 +24,7 @@ export default defineConfig({
       },
   projects: [
     { name: 'chromium', use: { ...devices['Pixel 7'], ...mobile, isMobile: true, browserName: 'chromium' } },
-    { name: 'webkit', use: { ...devices['iPhone 14'], ...mobile, isMobile: true, browserName: 'webkit' }, grepInvert: /@chromium-only/ },
-    { name: 'firefox', use: { browserName: 'firefox', ...mobile }, grepInvert: /@chromium-only/ },
+    { name: 'webkit', use: { ...devices['iPhone 14'], ...mobile, isMobile: true, browserName: 'webkit' }, grepInvert: process.env.ALL_ENGINES ? undefined : /@chromium-only/ },
+    { name: 'firefox', use: { browserName: 'firefox', ...mobile }, grepInvert: process.env.ALL_ENGINES ? undefined : /@chromium-only/ },
   ],
 });

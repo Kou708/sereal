@@ -40,8 +40,7 @@ const SIZES = [
 ];
 
 for (const s of SIZES) {
-  test(`全作品で横溢れ・文字の上下欠け・UIとの重なりがない ${s.w}x${s.h} @chromium-only`, async ({ page }, info) => {
-    test.skip(info.project.name !== 'chromium', '全サイズ×全作品の幾何検査はChromiumで実施（主要導線は3エンジン）');
+  test(`全作品で横溢れ・文字の上下欠け・UIとの重なりがない ${s.w}x${s.h}`, async ({ page }, info) => {
     await page.setViewportSize({ width: s.w, height: s.h });
     await page.goto('/');
     await waitFeed(page);
