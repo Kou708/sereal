@@ -272,11 +272,8 @@ test.describe('v2 B2 画面証跡', () => {
       for (const [path, label] of [['/works', 'works'], ['/authors/aozora-person-test', 'author'], ['/about', 'about'], ['/shelf', 'shelf'], ['/authors/x', 'notfound']] as const) {
         await page.goto(path);
         await page.waitForTimeout(600);
-        const dir = '/home/user/sereal-evidence/v2/B2';
-        await (await import('node:fs')).mkdirSync(dir, { recursive: true });
-        await page.screenshot({ path: `${dir}/${label}-${w}x${h}.png` });
+        await shot(page, info, `v2-b2-${label}-${w}x${h}`);
       }
-      void info;
       await ctx.close();
     });
   }
