@@ -3,6 +3,8 @@ import { expect, test } from '@playwright/test';
 import { currentId, shot, waitFeed, watchErrors } from './helpers';
 
 async function axe(page: import('@playwright/test').Page) {
+  // フェードインなどの演出が終わった、利用者が読む状態で検査する
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'));
   const r = await new AxeBuilder({ page: page as never }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   return r.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious').map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
 }

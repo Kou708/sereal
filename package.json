@@ -16,7 +16,10 @@
     "og": "tsx scripts/og-images.ts",
     "deploy": "npm run build && wrangler deploy --var COMMIT:$(git rev-parse HEAD)",
     "deploy:preview": "npm run build && wrangler deploy --env preview --var COMMIT:$(git rev-parse HEAD)",
-    "check": "tsc -b && eslint . && vitest run"
+    "check": "tsc -b && eslint . && vitest run",
+    "build:embedded": "npm run build && tsx scripts/embed-assets.ts",
+    "deploy:embedded": "npm run build:embedded && wrangler deploy -c wrangler.embed.jsonc --var COMMIT:$(git rev-parse HEAD)",
+    "deploy:embedded:preview": "npm run build:embedded && wrangler deploy -c wrangler.embed.jsonc --env preview --var COMMIT:$(git rev-parse HEAD)"
   },
   "dependencies": {
     "react": "^19.3.1",

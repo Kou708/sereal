@@ -18,3 +18,4 @@ coverage/
 SPEC.md
 *.webp
 .DS_Store
+.embed/

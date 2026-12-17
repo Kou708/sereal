@@ -82,3 +82,24 @@ describe('leadOf', () => {
     expect(leadOf([{ k: 'p', id: 'p1', c: [{ k: 't', s: long }] }] as never)).toBe('あ'.repeat(80) + '…');
   });
 });
+
+describe('同梱アセット配信（embeddedFetcher）', () => {
+  it('_headers と同じヘッダー、ETag による 304、HEAD、404', async () => {
+    const { embeddedFetcher, cacheControlFor } = await import('../src/worker/embedded');
+    const f = embeddedFetcher({ '/data/v1/index.json': { b64: Buffer.from('{"a":1}').toString('base64'), type: 'application/json; charset=utf-8', etag: '"abc"' } });
+    const r = await f.fetch(new Request('https://x/data/v1/index.json'));
+    expect(r.status).toBe(200);
+    expect(await r.text()).toBe('{"a":1}');
+    expect(r.headers.get('cache-control')).toBe('public, max-age=0, must-revalidate');
+    expect(r.headers.get('x-content-type-options')).toBe('nosniff');
+    expect(r.headers.get('content-security-policy')).toContain("default-src 'self'");
+    expect((await f.fetch(new Request('https://x/data/v1/index.json', { headers: { 'if-none-match': '"abc"' } }))).status).toBe(304);
+    const h = await f.fetch(new Request('https://x/data/v1/index.json', { method: 'HEAD' }));
+    expect(h.status).toBe(200);
+    expect(await h.text()).toBe('');
+    expect((await f.fetch(new Request('https://x/nope'))).status).toBe(404);
+    expect((await f.fetch(new Request('https://x/constructor'))).status).toBe(404);
+    expect(cacheControlFor('/assets/index-abc.js')).toContain('immutable');
+    expect(cacheControlFor('/og/a.png')).toBe('public, max-age=3600');
+  });
+});

@@ -1,0 +1,24 @@
+// 同梱デプロイ用の設定。静的アセットのアップロード API を使えない環境から公開するときに使う
+// （npm run deploy:embedded）。配信内容・ヘッダーは wrangler.jsonc（Workers Static Assets）と同じ。
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sereal",
+  "main": ".embed/entry.ts",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "SITE_ORIGIN": "https://sereal.takara-31707x13.workers.dev",
+    "ENVIRONMENT": "production"
+  },
+  "observability": { "enabled": true },
+  "env": {
+    "preview": {
+      "name": "sereal-preview",
+      "vars": {
+        "SITE_ORIGIN": "https://sereal-preview.takara-31707x13.workers.dev",
+        "ENVIRONMENT": "preview"
+      }
+    }
+  }
+}

@@ -16,7 +16,7 @@ export default defineConfig({
   webServer: process.env.E2E_BASE_URL
     ? undefined
     : {
-        command: `npx wrangler dev --port ${PORT} --ip 127.0.0.1 --log-level warn`,
+        command: `npx wrangler dev${process.env.E2E_WRANGLER_CONFIG ? ` -c ${process.env.E2E_WRANGLER_CONFIG}` : ''} --port ${PORT} --ip 127.0.0.1 --log-level warn`,
         url: `${BASE}/api/health`,
         reuseExistingServer: !process.env.CI,
         timeout: 120_000,
