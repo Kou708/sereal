@@ -4,6 +4,8 @@
  * - 静的アセット（本文JSON、推薦データ、OG画像）は ASSETS から配信
  * - 一般公開の推論APIは持たない。/api/* は health 以外 404
  */
+import type { Block } from '../shared/types';
+import { parentText } from '../shared/text';
 /** 静的アセットのバインディング（Fetcher の必要部分だけ） */
 export interface AssetFetcher {
   fetch(req: Request): Promise<Response>;
@@ -20,6 +22,18 @@ interface Meta {
   id: string;
   title: string;
   author: string;
+  lead: string;
+}
+
+/** 共有プレビュー用に冒頭の文を切り出す（親文字のみ。80字を超えたら省略） */
+export function leadOf(blocks: Block[]): string {
+  const t = blocks
+    .filter((b) => b.k === 'p')
+    .map((b) => parentText([b]).replace(/^[\s\u3000]+/, ''))
+    .join('')
+    .replace(/\s+/g, '');
+  const chars = [...t];
+  return chars.length > 80 ? chars.slice(0, 80).join('') + '…' : t;
 }
 
 const BRAND = 'SEREAL';
@@ -39,8 +53,8 @@ async function worksMeta(env: Env, origin: string): Promise<Map<string, Meta>> {
   if (metaCache && Date.now() - metaCache.at < 60_000) return metaCache.map;
   const res = await env.ASSETS.fetch(new Request(`${origin}/data/v1/index.json`));
   if (!res.ok) throw new Error(`index ${res.status}`);
-  const ix = (await res.json()) as { works: Meta[] };
-  const map = new Map(ix.works.map((w) => [w.id, { id: w.id, title: w.title, author: w.author }]));
+  const ix = (await res.json()) as { works: (Omit<Meta, 'lead'> & { opening: Block[] })[] };
+  const map = new Map(ix.works.map((w) => [w.id, { id: w.id, title: w.title, author: w.author, lead: leadOf(w.opening) }]));
   metaCache = { at: Date.now(), map };
   return map;
 }
@@ -145,7 +159,7 @@ export default {
         title: `${title}｜${BRAND}`,
         meta: metaTags({
           title,
-          desc: `${w.author}「${w.title}」を冒頭から読む`,
+          desc: w.lead || `${w.author}「${w.title}」を冒頭から読む`,
           url: `${site}/read/${encodeURIComponent(w.id)}`,
           image: `${site}/og/${encodeURIComponent(w.id)}.png`,
           type: 'article',

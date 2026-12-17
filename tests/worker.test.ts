@@ -73,3 +73,12 @@ describe('Worker', () => {
     expect(r.headers.get('content-type')).toContain('application/json');
   });
 });
+
+describe('leadOf', () => {
+  it('冒頭の段落を親文字だけで80字までにする', async () => {
+    const { leadOf } = await import('../src/worker/index');
+    expect(leadOf([{ k: 'p', id: 'p1', c: [{ k: 't', s: '　桜の' }, { k: 'r', b: '樹', rt: 'き' }] }] as never)).toBe('桜の樹');
+    const long = 'あ'.repeat(100);
+    expect(leadOf([{ k: 'p', id: 'p1', c: [{ k: 't', s: long }] }] as never)).toBe('あ'.repeat(80) + '…');
+  });
+});

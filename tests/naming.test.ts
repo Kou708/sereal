@@ -13,7 +13,7 @@ function files(dir: string): string[] {
 }
 
 describe('名称の点検', () => {
-  const list = files(ROOT).filter((f) => /\.(ts|tsx|js|json|jsonc|md|html|css|yml|yaml|webmanifest|svg)$/.test(f) && !f.includes('naming.test.ts'));
+  const list = files(ROOT).filter((f) => /\.(ts|tsx|js|json|jsonc|md|html|css|yml|yaml|webmanifest|svg)$/.test(f) && !f.includes('naming.test.ts') && !f.includes('11-naming.spec.ts'));
   it('テンプレート名・仮のサービス名が残っていない', () => {
     const bad = /(Vite \+ React|vite-project|my-app|create-react-app|react-app|hello-world|TODO: ?name|u60|bloom-ai|bloom-talk|最後の郵便配達|蒼井 瑞季)/i;
     const hits = list.filter((f) => bad.test(readFileSync(f, 'utf8'))).map((f) => relative(ROOT, f));
