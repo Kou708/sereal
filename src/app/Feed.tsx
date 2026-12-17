@@ -319,7 +319,7 @@ export function Feed(props: FeedProps) {
           </button>
         </div>
       </div>
-      <div ref={ref} className={`feed${free ? ' free' : ''}`} aria-label="作品の冒頭" role="region" tabIndex={-1}>
+      <div ref={ref} className={`feed${free ? ' free' : ''}`} aria-label="作品の冒頭" role="region" tabIndex={0}>
         {order.map((id, i) => {
           const w = works.get(id);
           if (!w) return <section key={id} className="slide" aria-hidden="true" />;
