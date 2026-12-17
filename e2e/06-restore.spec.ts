@@ -79,14 +79,33 @@ test.describe('06 位置の復元', () => {
     const prompt = p2.getByRole('dialog', { name: '読書位置' });
     await expect(prompt).toBeVisible();
     await prompt.getByRole('button', { name: '続きから' }).click();
-    await p2.waitForTimeout(500);
-    const resumed = await firstVisiblePara(p2);
-    expect(Number(resumed!.slice(1))).toBeGreaterThanOrEqual(Number(at!.slice(1)) - 1);
-    expect(Number(resumed!.slice(1))).toBeLessThanOrEqual(Number(at!.slice(1)) + 1);
+    // 全文の到着と位置の復元が終わるまで待つ（判定の幅は前後1段落のまま）
+    const target = Number(at!.slice(1));
+    await expect.poll(async () => Math.abs(Number((await firstVisiblePara(p2))!.slice(1)) - target), { timeout: 10000 }).toBeLessThanOrEqual(1);
     const p3 = await page.context().newPage();
     await p3.goto('/read/aozora-1409');
     await p3.getByRole('dialog', { name: '読書位置' }).getByRole('button', { name: '最初から' }).click();
     expect(await p3.evaluate(() => scrollY)).toBe(0);
+  });
+
+  test('全文の到着前に「続きから」を押しても、到着後に読んでいた段落へ移る', async ({ page }) => {
+    await page.goto('/read/aozora-1409');
+    await expect(page.locator('footer.end')).toBeAttached();
+    await readSome(page, 4000);
+    const target = Number((await firstVisiblePara(page))!.slice(1));
+    const p2 = await page.context().newPage();
+    await p2.route('**/data/v1/works/aozora-1409.json', async (r) => {
+      await new Promise((res) => setTimeout(res, 1500));
+      await r.continue();
+    });
+    await p2.goto('/read/aozora-1409');
+    const prompt = p2.getByRole('dialog', { name: '読書位置' });
+    await prompt.getByRole('button', { name: '続きから' }).click();
+    expect(await p2.locator('footer.end').count()).toBe(0); // まだ全文は届いていない
+    await expect(p2.locator('footer.end')).toBeAttached();
+    await expect.poll(async () => Math.abs(Number((await firstVisiblePara(p2))!.slice(1)) - target), { timeout: 10000 }).toBeLessThanOrEqual(1);
+    await p2.waitForTimeout(800);
+    expect(Math.abs(Number((await firstVisiblePara(p2))!.slice(1)) - target)).toBeLessThanOrEqual(1);
   });
 
   test('読書中の回転・文字設定の変更で同じ箇所を見失わない', async ({ page }) => {

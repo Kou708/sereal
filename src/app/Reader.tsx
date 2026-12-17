@@ -108,14 +108,12 @@ export function Reader(props: ReaderProps) {
     const p = prompt;
     setPrompt(null);
     if (!p) return;
+    const target: Anchor = { pid: p.pid, off: p.off, y: TOP_SAFE + 16 };
+    // 以後の高さ変化（全文の到着など）でも、この位置を基準に保つ
+    lastAnchor.current = target;
     if (work) jumpTo(p.pid, p.off);
-    else
-      loadWork(summary.path)
-        .then((w) => {
-          setWork(w);
-          requestAnimationFrame(() => jumpTo(p.pid, p.off));
-        })
-        .catch(() => undefined);
+    // 全文がまだなら、到着時の復元処理（描画前）で移動する
+    else restoring.current = target;
   };
 
   // スクロール: 進捗、バーの表示、章名、位置の保存
