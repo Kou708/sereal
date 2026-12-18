@@ -46,9 +46,21 @@ export interface Work {
   minutes: number;
   chapters: Chapter[];
   blocks: Block[];
-  source: SourceInfo;
+  /** 収録作品の出典（投稿作品には無い） */
+  source?: SourceInfo;
+  /** 投稿作品の情報（収録作品には無い） */
+  post?: PostInfo;
   /** 作品ごとの権利情報（本文を含まない。data/rights/registry.json と同じ内容） */
   rights?: RightsRecord;
+}
+
+/** 投稿作品の公開情報（src/shared/post.ts の PostSummary.post と同じ） */
+export interface PostInfo {
+  by: { handle: string; name: string };
+  kind: '掌編' | '短編';
+  aiUse: 'none' | 'assisted' | 'generated';
+  createdAt: number;
+  updatedAt: number;
 }
 
 export interface WorkSummary {
@@ -68,6 +80,8 @@ export interface WorkSummary {
   head: string;
   /** 全文JSONのパス */
   path: string;
+  /** 投稿作品のときだけ */
+  post?: PostInfo;
 }
 
 export interface WorkIndex {

@@ -5,10 +5,11 @@ import { anchorDelta, captureAnchor, type Anchor } from '../lib/geometry';
 import { loadIndex, loadRecs, loadWork, peekWork, ERROR_TEXT, LoadError } from '../lib/data';
 import { store } from '../lib/store';
 import { useStore } from './useStore';
-import { IconBack, IconBookmark, IconComment, IconQuote, IconShare, IconToc, IconType } from './Icons';
+import { IconBack, IconBookmark, IconComment, IconFlag, IconQuote, IconShare, IconToc, IconType } from './Icons';
 import { addHighlight, rangeOf, removeHighlight, spanFromSelection, type SelectionSpan } from '../lib/highlights';
 import { CommentsSheet } from './Comments';
 import { WorkInfo } from './WorkInfo';
+import { PostInfo } from './PostInfo';
 import { READ_CHARS_PER_MINUTE } from '../shared/text';
 
 export interface ReaderProps {
@@ -23,6 +24,8 @@ export interface ReaderProps {
   onToc: (opener: HTMLElement, chapters: { id: string; title: string }[], jump: (id: string) => void) => void;
   onShare: (id: string) => void;
   onAnchor: (a: Anchor) => void;
+  /** 投稿作品の通報・非表示 */
+  onReport: (id: string, opener: HTMLElement) => void;
   modalOpen: boolean;
   settingsKey: string;
 }
@@ -308,7 +311,7 @@ export function Reader(props: ReaderProps) {
   const title = summary.title;
 
   const toggleSave = () => (saved ? store.unsave(summary.id) : store.save(summary.id));
-  const related = useRelated(summary.id, summary.author, (summary as WorkLike).authorId, !!work);
+  const related = useRelated(summary.id, summary.author, (summary as WorkLike).authorId, !!work && !summary.post);
 
   const revealAfter = props.startAnchor?.pid ?? null;
   const bodyEl = useMemo(() => <Body blocks={blocks} revealAfter={revealAfter} />, [blocks, revealAfter]);
@@ -365,17 +368,24 @@ export function Reader(props: ReaderProps) {
                   <IconShare />
                   共有
                 </button>
-                <button type="button" className="btn plain" aria-label="読了した人のコメント" onClick={(e) => setComments(e.currentTarget)}>
-                  <IconComment />
-                  コメント
-                </button>
+                {summary.post ? (
+                  <button type="button" className="btn plain" onClick={(e) => props.onReport(summary.id, e.currentTarget)}>
+                    <IconFlag />
+                    通報・表示しない
+                  </button>
+                ) : (
+                  <button type="button" className="btn plain" aria-label="読了した人のコメント" onClick={(e) => setComments(e.currentTarget)}>
+                    <IconComment />
+                    コメント
+                  </button>
+                )}
               </div>
               <button type="button" className="btn next" onClick={props.onNext}>
                 次の作品
               </button>
               {related.near.length > 0 && <RelatedList title="この書き出しに近い作品" items={related.near} testId="near" />}
               {related.same.length > 0 && <RelatedList title="同じ作家の作品" items={related.same} testId="same-author" />}
-              {work && <WorkInfo work={work} />}
+              {work && (work.post ? <PostInfo work={work} /> : <WorkInfo work={work} />)}
             </footer>
           )}
         </article>
@@ -415,7 +425,7 @@ export function Reader(props: ReaderProps) {
           </div>
         )}
       </div>
-      {comments && <CommentsSheet workId={summary.id} title={summary.title} floor={0} live={done ? 100 : progress * 100} onClose={closeComments} opener={comments} />}
+      {comments && !summary.post && <CommentsSheet workId={summary.id} title={summary.title} floor={0} live={done ? 100 : progress * 100} onClose={closeComments} opener={comments} />}
     </>
   );
 }

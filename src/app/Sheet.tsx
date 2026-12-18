@@ -13,7 +13,7 @@ export function Sheet({ title, onClose, opener, children }: { title: string; onC
         e.preventDefault();
         onClose();
       } else if (e.key === 'Tab' && el) {
-        const f = [...el.querySelectorAll<HTMLElement>('button:not([disabled]), input, [href], select, [tabindex]:not([tabindex="-1"])')];
+        const f = [...el.querySelectorAll<HTMLElement>('button:not([disabled]), input, textarea, [href], select, [tabindex]:not([tabindex="-1"])')];
         if (f.length === 0) return;
         const a = f[0];
         const z = f[f.length - 1];

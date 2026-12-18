@@ -3,17 +3,20 @@
  * - HTMLルート（/、/shelf、/read/:id）に、JavaScript実行前から作品別のメタ情報とスケルトンを入れて返す
  * - 作品の本文（作品一覧・全文）は非公開の R2 から、権利確認済み・配信地域内のリクエストにだけ返す（works.ts）
  * - 静的アセット（推薦データ、作家データ、OG画像）は ASSETS から配信
- * - 一般公開の推論APIは持たない。/api/* は health 以外 404
+ * - 投稿作品・アカウント・フォロー・通報は D1（accounts.ts）。ログインは Google（招待制）
+ * - 一般公開の推論APIは持たない
  */
 import type { Block } from '../shared/types';
 import { parentText } from '../shared/text';
-import { availability, countryOf, loadManifest, publishedIndex, serveWorksData, WITHDRAWN_MESSAGE, type WorksEnv } from './works';
+import { availability, countryOf, inServiceRegion, loadManifest, publishedIndex, serveWorksData, WITHDRAWN_MESSAGE } from './works';
+import { postMeta, serveAccounts, userMeta, type AccountsEnv } from './accounts';
+import { isPostId, postBlocks } from '../shared/post';
 /** 静的アセットのバインディング（Fetcher の必要部分だけ） */
 export interface AssetFetcher {
   fetch(req: Request): Promise<Response>;
 }
 
-export interface Env extends WorksEnv {
+export interface Env extends AccountsEnv {
   ASSETS: AssetFetcher;
   /** 公開先の絶対URL（例: https://sereal.example.workers.dev）。未設定ならリクエストのオリジン */
   SITE_ORIGIN?: string;
@@ -86,6 +89,13 @@ export function authorDesc(a: AuthorMeta): string {
   return `${a.name}${years}の収録作品。短編小説を最初の一行から。`;
 }
 
+/** アプリ内のアカウント関連ページ（本文は SPA 側）。検索エンジンの対象外 */
+export const ACCOUNT_PAGES: Record<string, string> = {
+  '/me': 'アカウント',
+  '/welcome': 'アカウントの作成',
+  '/write': '作品を書く',
+};
+
 /** sitemap.xml を組み立てる（純粋関数） */
 export function buildSitemap(site: string, workIds: string[], authorIds: string[]): string {
   const urls = [`${site}/`, `${site}/works`, `${site}/about`, ...authorIds.map((id) => `${site}/authors/${encodeURIComponent(id)}`), ...workIds.map((id) => `${site}/read/${encodeURIComponent(id)}`)];
@@ -94,7 +104,7 @@ export function buildSitemap(site: string, workIds: string[], authorIds: string[
 
 /** robots.txt。本棚と API は対象外 */
 export function buildRobots(site: string): string {
-  return `User-agent: *\nAllow: /\nDisallow: /shelf\nDisallow: /api/\n\nSitemap: ${site}/sitemap.xml\n`;
+  return `User-agent: *\nAllow: /\nDisallow: /shelf\nDisallow: /api/\nDisallow: /auth/\nDisallow: /me\nDisallow: /welcome\nDisallow: /write\n\nSitemap: ${site}/sitemap.xml\n`;
 }
 
 async function sha12(text: string): Promise<string> {
@@ -180,6 +190,9 @@ export default {
     const site = (env.SITE_ORIGIN || reqOrigin).replace(/\/$/, '');
     const path = url.pathname;
 
+    const accounts = await serveAccounts(req, env, path, SECURITY_HEADERS);
+    if (accounts) return accounts;
+
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       return new Response('Method Not Allowed', { status: 405, headers: { allow: 'GET, HEAD', ...SECURITY_HEADERS } });
     }
@@ -238,6 +251,27 @@ export default {
         meta: metaTags({ title: t, desc: legal.desc, url: `${site}${path.replace(/\/$/, '')}`, image: `${site}/og/default.png`, type: 'website', imageAlt: BRAND }),
       });
     }
+    const acc = ACCOUNT_PAGES[path.replace(/\/$/, '')] ?? (/^\/write\/p-[a-z0-9]+\/?$/.test(path) ? '作品を直す' : undefined);
+    if (acc) {
+      return html(env, reqOrigin, { title: `${acc}｜${BRAND}`, meta: '<meta name="robots" content="noindex" />', skeleton: SHELF_SKELETON });
+    }
+    const um = /^\/users\/([^/]+)\/?$/.exec(path);
+    if (um) {
+      let handle: string;
+      try {
+        handle = decodeURIComponent(um[1]);
+      } catch {
+        handle = '';
+      }
+      const u = handle ? await userMeta(env, handle) : null;
+      if (!u) return html(env, reqOrigin, { title: `見つかりません｜${BRAND}`, meta: '<meta name="robots" content="noindex" />', skeleton: SHELF_SKELETON, status: env.DB ? 404 : 503 });
+      const t = `${u.name}（@${u.handle}）`;
+      return html(env, reqOrigin, {
+        title: `${t}｜${BRAND}`,
+        meta: metaTags({ title: t, desc: u.bio || `${u.name}さんがSEREALに投稿した作品`, url: `${site}/users/${encodeURIComponent(u.handle)}`, image: `${site}/og/default.png`, type: 'profile', imageAlt: BRAND }),
+        skeleton: SHELF_SKELETON,
+      });
+    }
     const am = /^\/authors\/([^/]+)\/?$/.exec(path);
     if (am) {
       let id: string;
@@ -271,6 +305,25 @@ export default {
         id = decodeURIComponent(rm[1]);
       } catch {
         id = '';
+      }
+      if (isPostId(id)) {
+        const pm = await postMeta(env, id);
+        if (pm.status !== 'ok' || !pm.row) {
+          return html(env, reqOrigin, {
+            title: `${pm.status === 'withdrawn' ? '公開停止中' : '見つかりません'}｜${BRAND}`,
+            meta: '<meta name="robots" content="noindex" />',
+            skeleton: READ_SKELETON,
+            status: pm.status === 'withdrawn' ? 410 : 404,
+          });
+        }
+        const r = pm.row;
+        const title = `${r.title} — ${r.name}`;
+        const lead = inServiceRegion(req, env) ? leadOf(postBlocks(r.body)) : '';
+        return html(env, reqOrigin, {
+          title: `${title}｜${BRAND}`,
+          meta: metaTags({ title, desc: lead || `${r.name}「${r.title}」を冒頭から読む`, url: `${site}/read/${id}`, image: `${site}/og/default.png`, type: 'article', imageAlt: BRAND }),
+          skeleton: READ_SKELETON,
+        });
       }
       const m = await loadManifest(env);
       const entry = m?.works[id];

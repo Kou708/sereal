@@ -1,15 +1,17 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import type { Block } from '../shared/types';
 import { CommentsSheet } from './Comments';
 import type { WorkSummary } from '../shared/types';
 import { Body, WorkHead, useAuthors } from './Body';
 import { computeCut, type Cut } from '../lib/cut';
-import { IconBookmark, IconComment, IconDown, IconSearch, IconShelf, IconType, IconUp } from './Icons';
+import { IconBookmark, IconComment, IconDown, IconMore, IconPerson, IconSearch, IconShelf, IconType, IconUp } from './Icons';
+import { neighborTab, swipeDir, TABS, type Tab } from '../lib/timeline';
 import type { Anchor } from '../lib/geometry';
 import { store } from '../lib/store';
 import { loadWork } from '../lib/data';
 import { cacheWorksOffline } from '../lib/offline';
 import { useStore } from './useStore';
+import { useMe } from '../lib/api';
 
 const DWELL_MS = 2000;
 
@@ -25,6 +27,19 @@ export interface FeedProps {
   onAgain: () => void;
   modalOpen: boolean;
   settingsKey: string;
+  /** 表示中のタブと切り替え */
+  tab: Tab;
+  onTab: (t: Tab) => void;
+  /** タブを切り替えて表示したときの入り方（右から・左から） */
+  enter?: 1 | -1 | 0;
+  /** 並びが空のときの表示（フォロー中で未ログインなど） */
+  empty?: ReactNode;
+  /** 並びの末尾の表示（省略時は「一巡しました」） */
+  end?: ReactNode;
+  /** アカウントの画面へ */
+  onAccount: () => void;
+  /** 投稿作品の通報・非表示 */
+  onPostMenu: (id: string, opener: HTMLElement) => void;
 }
 
 /** 冒頭の切り出し位置までが全文の何%か（未読でも開くコメントの範囲） */
@@ -59,6 +74,7 @@ export function Feed(props: FeedProps) {
   const count = order.length + 1; // 末尾の「一巡」画面
   const saved = useStore((d) => d.saved);
   const authors = useAuthors();
+  const me = useMe();
   const currentId = order[idx];
   const isSaved = !!currentId && saved.some((s) => s.id === currentId);
 
@@ -187,6 +203,99 @@ export function Feed(props: FeedProps) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [active, modalOpen, go, free]);
+
+  // 左右のスワイプ・横方向のホイール・左右キーでタブを切り替える（縦の作品送りとは別の操作）
+  const onTab = props.onTab;
+  const tab = props.tab;
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !active || modalOpen) return;
+    let sx = 0;
+    let sy = 0;
+    let st = 0;
+    let tracking = false;
+    let horizontal = false;
+    const reset = () => {
+      el.style.transform = '';
+      el.style.transition = '';
+    };
+    const onStart = (e: TouchEvent) => {
+      if (e.touches.length !== 1) return (tracking = false);
+      tracking = true;
+      horizontal = false;
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+      st = e.timeStamp;
+    };
+    const onMove = (e: TouchEvent) => {
+      if (!tracking) return;
+      const dx = e.touches[0].clientX - sx;
+      const dy = e.touches[0].clientY - sy;
+      if (!horizontal && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 2) horizontal = true;
+      if (!horizontal) return;
+      // 端のタブでは少しだけ動いて止まる
+      const edge = !neighborTab(tab, dx < 0 ? 1 : -1);
+      if (!reduced()) el.style.transform = `translateX(${dx * (edge ? 0.08 : 0.3)}px)`;
+    };
+    const onEnd = (e: TouchEvent) => {
+      if (!tracking) return;
+      tracking = false;
+      const t = e.changedTouches[0];
+      const dir = horizontal ? swipeDir(t.clientX - sx, t.clientY - sy, e.timeStamp - st) : 0;
+      const next = dir ? neighborTab(tab, dir) : null;
+      if (next) onTab(next);
+      else {
+        el.style.transition = 'transform 0.2s var(--ease)';
+        el.style.transform = '';
+        window.setTimeout(reset, 220);
+      }
+    };
+    let wx = 0;
+    let wlast = 0;
+    let wdone = false;
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      const now = e.timeStamp || performance.now();
+      if (now - wlast > 300) {
+        wx = 0;
+        wdone = false;
+      }
+      wlast = now;
+      if (wdone) return;
+      wx += e.deltaX;
+      if (Math.abs(wx) > 90) {
+        wdone = true;
+        const next = neighborTab(tab, wx > 0 ? 1 : -1);
+        if (next) onTab(next);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable || t.closest('[role="tablist"]'))) return;
+      const next = neighborTab(tab, e.key === 'ArrowRight' ? 1 : -1);
+      if (next) {
+        e.preventDefault();
+        onTab(next);
+      }
+    };
+    el.addEventListener('touchstart', onStart, { passive: true });
+    el.addEventListener('touchmove', onMove, { passive: true });
+    el.addEventListener('touchend', onEnd, { passive: true });
+    el.addEventListener('touchcancel', onEnd, { passive: true });
+    el.addEventListener('wheel', onWheel, { passive: true });
+    window.addEventListener('keydown', onKey);
+    return () => {
+      el.removeEventListener('touchstart', onStart);
+      el.removeEventListener('touchmove', onMove);
+      el.removeEventListener('touchend', onEnd);
+      el.removeEventListener('touchcancel', onEnd);
+      el.removeEventListener('wheel', onWheel);
+      window.removeEventListener('keydown', onKey);
+      reset();
+    };
+  }, [active, modalOpen, tab, onTab]);
 
   // 2秒以上表示された作品を履歴へ（非表示タブの時間は除外）
   useEffect(() => {
@@ -342,7 +451,7 @@ export function Feed(props: FeedProps) {
     const ids = saved.map((x) => x.id);
     const fresh = offlined.current ? ids.filter((id) => !offlined.current!.has(id)) : ids;
     offlined.current = new Set(ids);
-    if (fresh.length) cacheWorksOffline(fresh).catch(() => undefined);
+    if (fresh.length) cacheWorksOffline(fresh.filter((id) => !id.startsWith('p-'))).catch(() => undefined);
   }, [saved]);
   const closeComments = useCallback(() => setComments(null), []);
   const currentWork = currentId ? works.get(currentId) : undefined;
@@ -355,8 +464,18 @@ export function Feed(props: FeedProps) {
 
   return (
     <>
-      <div hidden={!active} inert={!active || modalOpen ? true : undefined}>
+      <div className="tl" hidden={!active} inert={!active || modalOpen ? true : undefined}>
         <div className="feed-top">
+          <button type="button" className="btn icon glass tl-account" aria-label={me.user ? `アカウント（${me.user.name}）` : 'アカウント'} title="アカウント" onClick={props.onAccount}>
+            {me.user ? (
+              <span className="mark mono" aria-hidden="true">
+                {[...me.user.name.trim()][0] ?? ''}
+              </span>
+            ) : (
+              <IconPerson />
+            )}
+          </button>
+          <TimelineTabs tab={props.tab} onTab={props.onTab} />
           <div className="pill glass">
             <a className="btn icon" href="/works" aria-label="さがす" title="さがす">
               <IconSearch />
@@ -369,7 +488,20 @@ export function Feed(props: FeedProps) {
             </button>
           </div>
         </div>
-        <div ref={ref} className={`feed${free ? ' free' : ''}`} aria-label="作品の冒頭" role="region" tabIndex={0}>
+        <div
+          ref={ref}
+          id="timeline-panel"
+          className={`feed${free ? ' free' : ''}${props.enter ? (props.enter > 0 ? ' enter-next' : ' enter-prev') : ''}`}
+          aria-label={`作品の冒頭（${TABS.find((t) => t.key === props.tab)?.label}）`}
+          role="region"
+          tabIndex={0}
+          data-tab={props.tab}
+        >
+          {order.length === 0 && props.empty && (
+            <section className="slide" aria-label="作品がありません">
+              <div className="end-slide">{props.empty}</div>
+            </section>
+          )}
           {order.map((id, i) => {
             const w = works.get(id);
             if (!w) return <section key={id} className="slide" aria-hidden="true" />;
@@ -377,7 +509,18 @@ export function Feed(props: FeedProps) {
             return (
               <section key={id} className="slide" aria-roledescription="作品" aria-label={`${w.title}　${w.author}`} aria-hidden={i !== idx ? true : undefined} data-work={id}>
                 <div className="page">
-                  <WorkHead work={w} authors={authors} focusable={i === idx} />
+                  <WorkHead
+                    work={w}
+                    authors={authors}
+                    focusable={i === idx}
+                    menu={
+                      w.post ? (
+                        <button type="button" className="btn icon post-menu" aria-label="この作品について（通報・表示しない）" title="通報・表示しない" tabIndex={i === idx ? undefined : -1} onClick={(e) => props.onPostMenu(id, e.currentTarget)}>
+                          <IconMore />
+                        </button>
+                      ) : undefined
+                    }
+                  />
                   <div className="clip" style={!free && cut ? { maxHeight: cut.clip } : free ? undefined : { maxHeight: 0 }} data-lines={cut?.lines} data-cut-pid={cut?.pid} data-cut-off={cut?.off}>
                     <Body blocks={w.opening} hiddenAfter={free ? null : cut?.pid} />
                     {!free && cut?.mask && <div className="clip-mask" aria-hidden="true" style={cut.mask} />}
@@ -386,19 +529,21 @@ export function Feed(props: FeedProps) {
               </section>
             );
           })}
-          <section className="slide" aria-label="一巡しました" aria-hidden={idx !== order.length ? true : undefined} inert={idx !== order.length ? true : undefined}>
-            <div className="end-slide">
-              <p>ここまでの作品をすべて開きました。</p>
-              <div className="row">
-                <button type="button" className="btn plain" onClick={props.onAgain}>
-                  もう一度読む
-                </button>
-                <button type="button" className="btn plain" onClick={props.onShelf}>
-                  本棚
-                </button>
+          {(order.length > 0 || !props.empty) && (
+            <section className="slide" aria-label="一巡しました" aria-hidden={idx !== order.length ? true : undefined} inert={idx !== order.length ? true : undefined}>
+              <div className="end-slide">
+                {props.end ?? <p>ここまでの作品をすべて開きました。</p>}
+                <div className="row">
+                  <button type="button" className="btn plain" onClick={props.onAgain}>
+                    もう一度読む
+                  </button>
+                  <button type="button" className="btn plain" onClick={props.onShelf}>
+                    本棚
+                  </button>
+                </div>
               </div>
-            </div>
-          </section>
+            </section>
+          )}
         </div>
         <div ref={bottomRef} className={`feed-bottom${leaving ? ' leaving' : ''}`}>
           <button type="button" className={`btn solo glass${isSaved ? ' saved-mark' : ''}`} aria-label={isSaved ? '保存を解除' : '保存'} aria-pressed={isSaved} disabled={atEnd} onClick={toggleSave}>
@@ -407,9 +552,15 @@ export function Feed(props: FeedProps) {
           <button type="button" className="btn main glass" disabled={atEnd} onClick={continueReading}>
             続きを読む
           </button>
-          <button type="button" className="btn comments-btn glass" aria-label="読了した人のコメント" disabled={atEnd} onClick={(e) => setComments(e.currentTarget)}>
-            <IconComment />
-          </button>
+          {currentWork?.post ? (
+            <a className="btn comments-btn glass" href={`/users/${encodeURIComponent(currentWork.post.by.handle)}`} aria-label={`${currentWork.post.by.name}さんのページ`} title="書き手のページ">
+              <IconPerson />
+            </a>
+          ) : (
+            <button type="button" className="btn comments-btn glass" aria-label="読了した人のコメント" disabled={atEnd} onClick={(e) => setComments(e.currentTarget)}>
+              <IconComment />
+            </button>
+          )}
           <div className="stack glass">
             <button type="button" className="btn" aria-label="前へ" aria-disabled={idx === 0} onClick={() => idx > 0 && go(-1)}>
               <IconUp />
@@ -420,9 +571,43 @@ export function Feed(props: FeedProps) {
           </div>
         </div>
       </div>
-      {comments && active && currentWork && (
+      {comments && active && currentWork && !currentWork.post && (
         <CommentsSheet workId={currentWork.id} title={currentWork.title} floor={cutPercent(currentWork.opening, currentWork.chars, cuts[currentWork.id])} onClose={closeComments} opener={comments} />
       )}
     </>
+  );
+}
+
+/** タイムラインのタブ（近代文学・おすすめ・フォロー中）。左右キーでも移れる */
+function TimelineTabs({ tab, onTab }: { tab: Tab; onTab: (t: Tab) => void }) {
+  const onKey = (e: React.KeyboardEvent) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'Home' && e.key !== 'End') return;
+    e.preventDefault();
+    const next = e.key === 'Home' ? TABS[0].key : e.key === 'End' ? TABS[TABS.length - 1].key : neighborTab(tab, e.key === 'ArrowRight' ? 1 : -1);
+    if (next) {
+      onTab(next);
+      // タブを替えると発見画面ごと描き直すので、描き直したあとのタブへフォーカスを移す
+      requestAnimationFrame(() => document.getElementById(`tab-${next}`)?.focus());
+    }
+  };
+  const i = TABS.findIndex((t) => t.key === tab);
+  return (
+    <div className="tl-tabs glass" role="tablist" aria-label="タイムライン" onKeyDown={onKey} style={{ '--i': i, '--n': TABS.length } as React.CSSProperties}>
+      {TABS.map((t) => (
+        <button
+          key={t.key}
+          type="button"
+          role="tab"
+          className="tl-tab"
+          id={`tab-${t.key}`}
+          aria-selected={t.key === tab}
+          aria-controls="timeline-panel"
+          tabIndex={t.key === tab ? 0 : -1}
+          onClick={() => t.key !== tab && onTab(t.key)}
+        >
+          <span>{t.label}</span>
+        </button>
+      ))}
+    </div>
   );
 }

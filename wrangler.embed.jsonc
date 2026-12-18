@@ -9,6 +9,8 @@
   "preview_urls": false,
   // 作品の原文・表示用データ・配信可否の一覧を置く非公開バケット（公開アクセスは設定しない）
   "r2_buckets": [{ "binding": "WORKS", "bucket_name": "sereal-works" }],
+  // 投稿作品・アカウント・フォロー・通報（招待制）
+  "d1_databases": [{ "binding": "DB", "database_name": "sereal-db", "database_id": "6ac3e728-abfb-48a7-8ecd-f8cf68a036d4", "migrations_dir": "migrations" }],
   "vars": {
     "SITE_ORIGIN": "https://sereal.takara-31707x13.workers.dev",
     "ENVIRONMENT": "production",
@@ -20,6 +22,7 @@
     "preview": {
       "name": "sereal-preview",
       "r2_buckets": [{ "binding": "WORKS", "bucket_name": "sereal-works" }],
+      "d1_databases": [{ "binding": "DB", "database_name": "sereal-db-preview", "database_id": "a40118ac-94d0-4702-9d17-7a89f8ed5e90", "migrations_dir": "migrations" }],
       "vars": {
         "SITE_ORIGIN": "https://sereal-preview.takara-31707x13.workers.dev",
         "ENVIRONMENT": "preview",

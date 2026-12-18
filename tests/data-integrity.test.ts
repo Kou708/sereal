@@ -73,9 +73,9 @@ describe('収録作品のデータ整合性（全件）', () => {
         for (const c of w.chapters) expect(w.blocks.some((b) => b.k === 'h' && b.id === c.id && b.text === c.title)).toBe(true);
       });
       it('出典に底本と青空文庫のURLを保持', () => {
-        expect(w.source.bibliography.some((l) => l.startsWith('底本'))).toBe(true);
-        expect(w.source.cardUrl).toBe(entry.cardUrl);
-        expect(w.source.processing.length).toBeGreaterThan(0);
+        expect(w.source!.bibliography.some((l) => l.startsWith('底本'))).toBe(true);
+        expect(w.source!.cardUrl).toBe(entry.cardUrl);
+        expect(w.source!.processing.length).toBeGreaterThan(0);
       });
       it('共有画像がある', () => {
         expect(existsSync(join(ROOT, 'public/og', `${w.id}.png`))).toBe(true);

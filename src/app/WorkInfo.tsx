@@ -10,6 +10,7 @@ const or = (s: string, alt = '記載なし') => (s ? s : alt);
 export function WorkInfo({ work }: { work: Work }) {
   const src = work.source;
   const r = work.rights;
+  if (!src) return null;
   return (
     <details className="source">
       <summary>作品情報・出典</summary>

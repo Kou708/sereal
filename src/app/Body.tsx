@@ -75,6 +75,7 @@ export type WorkLike = {
   minutes: number;
   authorId?: string;
   published?: string;
+  post?: { kind: string; aiUse: string };
 };
 
 /** 作家データの必要部分（契約の Author と同じ構造） */
@@ -126,7 +127,8 @@ export function useAuthors(): Map<string, AuthorLite> | null {
 }
 
 export function authorFor(w: WorkLike, m: Map<string, AuthorLite> | null): AuthorLite | null {
-  if (!m) return null;
+  // 投稿作品の書き手は収録作家と結び付けない（同名でも肖像を出さない）
+  if (!m || w.authorId?.startsWith('user:')) return null;
   return (w.authorId ? m.get(w.authorId) : undefined) ?? m.get('name:' + normName(w.author)) ?? null;
 }
 
@@ -152,12 +154,13 @@ export function AuthorMark({ name, portrait, size = 30 }: { name: string; portra
  * 題名と著者行（ファーストビュー案A）。著者行は [肖像] 著者名 · 初出年 · 約○分。
  * 肖像と著者名は作家ページへのリンク（作家IDが分かるときだけ）。
  */
-export const WorkHead = memo(function WorkHead({ work, headingId, authors, focusable = true }: { work: WorkLike; headingId?: string; authors: Map<string, AuthorLite> | null; focusable?: boolean }) {
+export const WorkHead = memo(function WorkHead({ work, headingId, authors, focusable = true, menu }: { work: WorkLike; headingId?: string; authors: Map<string, AuthorLite> | null; focusable?: boolean; menu?: ReactNode }) {
   const a = authorFor(work, authors);
   const id = work.authorId ?? a?.id;
+  const href = id ? (id.startsWith('user:') ? `/users/${encodeURIComponent(id.slice(5))}` : `/authors/${encodeURIComponent(id)}`) : null;
   const link = (children: ReactNode, cls: string) =>
-    id ? (
-      <a className={cls} href={`/authors/${encodeURIComponent(id)}`} tabIndex={focusable ? undefined : -1}>
+    href ? (
+      <a className={cls} href={href} tabIndex={focusable ? undefined : -1}>
         {children}
       </a>
     ) : (
@@ -165,6 +168,14 @@ export const WorkHead = memo(function WorkHead({ work, headingId, authors, focus
     );
   const rest = (
     <>
+      {work.post && (
+        <>
+          <span className="dot" aria-hidden="true">
+            ·
+          </span>
+          <span className="post-kind">{work.post.kind}</span>
+        </>
+      )}
       {work.published && (
         <>
           <span className="dot" aria-hidden="true">
@@ -193,7 +204,9 @@ export const WorkHead = memo(function WorkHead({ work, headingId, authors, focus
           'by',
         )}
         {rest}
+        {menu}
       </p>
+      {work.post && work.post.aiUse !== 'none' && <p className="ai-note">{work.post.aiUse === 'generated' ? 'AIが生成した文章を含みます（投稿者の申告）' : 'AIを補助的に使用（投稿者の申告）'}</p>}
     </header>
   );
 });

@@ -74,3 +74,25 @@ export const IconQuote = () => (
     <path d="M7 15.5l8.5-8.5 2 2L9 17.5H7z" />
   </Svg>
 );
+export const IconPerson = () => (
+  <Svg>
+    <circle cx="12" cy="8.5" r="3.5" />
+    <path d="M5 19.5c.8-3.4 3.6-5.5 7-5.5s6.2 2.1 7 5.5" />
+  </Svg>
+);
+export const IconPen = () => (
+  <Svg>
+    <path d="M4.5 19.5l1-4.2L15.8 5a1.8 1.8 0 0 1 2.6 0l.6.6a1.8 1.8 0 0 1 0 2.6L8.7 18.5z" />
+    <path d="M13.8 7l3.2 3.2" />
+  </Svg>
+);
+export const IconFlag = () => (
+  <Svg>
+    <path d="M6 20.5V4.5M6 5h11l-2.2 4L17 13H6" />
+  </Svg>
+);
+export const IconMore = () => (
+  <Svg>
+    <path d="M6 12h.01M12 12h.01M18 12h.01" strokeWidth={2.6} />
+  </Svg>
+);

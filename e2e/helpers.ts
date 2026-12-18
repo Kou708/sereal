@@ -189,3 +189,36 @@ export async function pressEnd(page: Page) {
     .toBe(true);
   await waitScrollIdle(page);
 }
+
+/** 投稿・アカウントの試験用サーバー（playwright.config.ts の2つ目の webServer。D1 を他の試験と分けている） */
+export const POSTS_BASE = `http://127.0.0.1:${Number(process.env.E2E_POSTS_PORT ?? Number(process.env.E2E_PORT ?? 8788) + 1)}`;
+
+/** 試験ごとに重ならないユーザー名（3〜20字の半角英小文字・数字） */
+export const uniqueHandle = (p = 'u') => (p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)).slice(0, 20);
+
+/**
+ * 試験用ログイン（ENVIRONMENT=test のサーバーだけにある /api/test/*）。Google の画面は通らない。
+ * signup=true なら招待コードでアカウントまで作る。page.request はブラウザと Cookie を共有する。
+ */
+export async function testLogin(page: Page, opts: { handle?: string; name?: string; signup?: boolean } = {}) {
+  const handle = opts.handle ?? uniqueHandle();
+  const headers = { origin: POSTS_BASE };
+  const code = `E2E${handle}`.toUpperCase();
+  await page.request.post(`${POSTS_BASE}/api/test/invite`, { data: { code, uses: 1 }, headers });
+  const r = await page.request.post(`${POSTS_BASE}/api/test/login`, { data: { sub: `e2e-${handle}` }, headers });
+  expect(r.ok()).toBe(true);
+  if (opts.signup !== false) {
+    const s = await page.request.post(`${POSTS_BASE}/api/signup`, { data: { invite: code, handle, name: opts.name ?? `試験${handle.slice(-4)}`, agree: true }, headers });
+    expect(s.status()).toBe(201);
+  }
+  return { handle, code };
+}
+
+export const BODY_SAMPLE = '雨の匂いがした。\n駅の｜改札《かいさつ》を抜けると、町はもう夜の色をしていた。\n\n傘を持たずに出てきたことを、少しだけ後悔する。けれど、濡れて帰る夜も悪くないと思えた。';
+
+/** API で作品を投稿する（ログイン済みの page で） */
+export async function apiPost(page: Page, title: string, extra: Record<string, unknown> = {}) {
+  const r = await page.request.post(`${POSTS_BASE}/api/posts`, { data: { title, body: BODY_SAMPLE, aiUse: 'none', rightsConfirmed: true, ...extra }, headers: { origin: POSTS_BASE } });
+  expect(r.status()).toBe(201);
+  return ((await r.json()) as { id: string }).id;
+}

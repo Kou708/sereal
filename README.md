@@ -2,7 +2,7 @@
 
 名称は SE（Serendipity）＋ REA（Read）＋ L（Literature）。偶然出会った数行から、忘れられない一作を見つけるための読書サービスです。
 
-日本語の短編小説を、題名や紹介文ではなく本文の冒頭から読みます。縦に送るたびに別の作品の書き出しが現れ、気になったら「続きを読む」で同じ位置から全文へつながります。
+日本語の短編小説を、題名や紹介文ではなく本文の冒頭から読みます。縦に送るたびに別の作品の書き出しが現れ、気になったら「続きを読む」で同じ位置から全文へつながります。著作権の切れた近代文学に加えて、利用者が書いた掌編・短編も投稿・閲覧できます（投稿は招待制）。
 
 - 公開URL: https://sereal.takara-31707x13.workers.dev
 - リポジトリ: https://github.com/Kou708/sereal
@@ -10,7 +10,12 @@
 
 ## 主な機能
 
-- **書き出しのフィード**（`/`）: 題名の下に著者の肖像（ない作家は頭文字の印）・初出年・読了目安を表示。「続きを読む」で同じ位置から全文へ。
+- **タイムラインのタブ**（`/`）: 上部の「近代文学・おすすめ・フォロー中」を、タップ・左右のスワイプ・横方向のホイール・左右キーで切り替えます。タブごとに読んでいた位置を覚えています。
+  - 近代文学: 収録作品だけ。おすすめ: 収録作品の間に新しい投稿作品を差し込んだ並び。フォロー中: フォローした書き手の投稿作品（ログインが必要）。
+- **投稿**（`/write`）: 掌編（4,000字まで）・短編（40,000字まで）を書いて公開できます。1行が1段落、空行は行アキ、ルビは `｜漢字《かんじ》`。下書きは端末に自動保存。AIの使用の申告（使っていない／補助的に使用／生成した文章を含む）と、権利の確認が必須です。
+- **書き手のページ**（`/users/:handle`）・**アカウント**（`/me`）: プロフィール、作品の一覧、フォロー、作品の直し・削除、ログアウト、退会（アカウント・作品・フォローを削除）。
+- **通報と「表示しない」**: 投稿作品の「…」や読了後の「通報・表示しない」から、ログインなしで通報できます。作品・書き手を表示しない設定は端末だけに保存します。ログイン中の利用者3人以上から通報された作品は、運営が確認するまで一覧から外れます。
+- **書き出しのフィード**: 題名の下に著者の肖像（ない作家は頭文字の印）・初出年・読了目安を表示。「続きを読む」で同じ位置から全文へ。
 - **読了者のコメント**（デモ）: 「続きを読む」の右の小さなボタンから開きます。コメントは読み進めた位置ごとに鍵がかかり、ネタバレを含むものはさらに伏せてあり、押したときだけ開きます。**表示されるコメントはデモ用にAIで作成したサンプルで、実在の読者の投稿でも原著者の文章でもありません。**
 - **作品情報・出典**: 各作品の末尾に、権利確認の結果（著作権の状態・商用利用の可否・配信地域・確認日と根拠URL）、底本、入力者・校正者、ファイルの日付、加工履歴、クレジットを表示します。
 - **規約とポリシー**: `/terms` `/privacy` `/copyright` `/contact` `/legal/commerce`。運営者・連絡先・施行日など未確定の項目は `src/shared/operator.ts` で `null` にしてあり、画面には「未定」と表示します（架空の内容は入れていません）。
@@ -26,7 +31,9 @@
 | `src/app` | 画面（React 19）。発見（冒頭フィード）・読書・本棚・文字設定 |
 | `src/lib` | 端末内保存（IndexedDB）、データ取得、並び順、冒頭の切り出し、共有 |
 | `src/shared` | 作品データの型と文字数計算（画面・Worker・スクリプトで共通） |
-| `src/worker` | Cloudflare Worker。HTML に共有プレビュー用メタ情報と骨格を入れて返す。作品データは R2 から、権利確認済み・日本国内のリクエストにだけ返す（`works.ts`）。`/api/health` 以外の API は持たない |
+| `src/worker` | Cloudflare Worker。HTML に共有プレビュー用メタ情報と骨格を入れて返す。作品データは R2 から、権利確認済み・日本国内のリクエストにだけ返す（`works.ts`）。アカウント・投稿・フォロー・通報の API と Google ログイン（`accounts.ts`、D1） |
+| `migrations/` | D1 のテーブル定義（`npm run db:migrate`） |
+| `scripts/moderate.ts` | 運営用: 招待コードの発行・通報の確認・投稿の公開停止・アカウントの利用停止（`npm run moderate`） |
 | `scripts/import-aozora.ts` | 青空文庫からの取り込み（許可リスト方式）と作品ごとの権利確認（`scripts/aozora/rights.ts`） |
 | `scripts/works-store.ts` | 作品データを R2 へ送る（`npm run works:upload`）・ローカルへ入れる（`npm run works:seed`） |
 | `scripts/takedown.ts` | 作品の公開停止・再開（`npm run takedown`） |
@@ -38,7 +45,40 @@
 | `.works/`（Git 管理外） | 取り込んだ原文（`raw/`、改変しない）・表示用データ（`display/v1/`）・配信可否の一覧（`manifest.json`） |
 | `tests/` `e2e/` | 単体テスト（Vitest）と E2E（Playwright: Chromium / WebKit / Firefox） |
 
-閲覧データ（保存・履歴・読書位置・文字設定）は利用者の端末の IndexedDB にだけ保存し、サーバーには送りません。
+閲覧データ（保存・履歴・読書位置・文字設定・表示しない設定）は利用者の端末にだけ保存し、サーバーには送りません。サーバー（D1）に保存するのは、アカウントを作った人の Google アカウント識別子（メールアドレス・氏名・写真は受け取らない）・ユーザー名・表示名・自己紹介・投稿作品・フォロー、と通報の内容だけです。
+
+## 投稿・アカウント（招待制）
+
+### Google ログインの設定（運営者が行う）
+
+1. Google Cloud コンソールで OAuth クライアント（種類: ウェブアプリケーション）を作る。スコープは `openid` だけを使う。
+2. 承認済みのリダイレクト URI に `https://sereal.takara-31707x13.workers.dev/auth/google/callback`（プレビューは `https://sereal-preview.takara-31707x13.workers.dev/auth/google/callback`）を登録する。
+3. クライアント ID とシークレットを Worker の秘密値として登録する（チャットやリポジトリに貼らない）:
+
+```sh
+npx wrangler secret put GOOGLE_CLIENT_ID
+npx wrangler secret put GOOGLE_CLIENT_SECRET
+```
+
+未設定の間は、アカウントの画面に「ログイン機能は準備中です」と表示し、ログインの導線を出しません。
+
+### データベースと運営の操作
+
+```sh
+npm run db:migrate                                   # 本番の D1（sereal-db）にテーブルを作る・更新する
+npm run moderate -- invite --uses 1 --days 30        # 招待コードを発行（表示はこの1回だけ。保存はハッシュのみ）
+npm run moderate -- reports                          # 未対応の通報
+npm run moderate -- hide p-xxxxxxxxxxxx --reason "無断転載のため"   # 公開停止（作者の画面に理由を表示）
+npm run moderate -- restore p-xxxxxxxxxxxx           # 公開に戻す
+npm run moderate -- suspend <handle>                 # アカウントの利用停止（作品も表示しない）
+```
+
+管理用の画面・API は Web に置いていません（Cloudflare の認証で D1 を直接操作します）。
+
+- ログインは OpenID Connect の認可コード + PKCE。state・nonce・戻り先は短命の HttpOnly Cookie に入れ、ID トークンの発行者・宛先・期限・nonce を確かめます。戻り先はサイト内の相対パスだけです。
+- セッションは 30 日。Cookie は `__Host-` 接頭辞・`HttpOnly`・`Secure`・`SameSite=Lax`、サーバーにはトークンのハッシュだけを保存します。
+- 状態を変える API は JSON のみ受け付け、別オリジンからの要求は拒否します（CSRF 対策）。
+- 投稿は1日10作品まで。作品の中身を返す API は、収録作品と同じく配信地域（日本）内だけです。
 
 ## 起動
 
@@ -47,7 +87,7 @@ Node.js 22 以上。
 ```sh
 npm ci
 npm run import:works             # 作品データを .works/ に作る（本文は Git に含めていない）
-npm run works:seed               # ローカルの R2 に入れる
+npm run works:seed -- --reset-db # ローカルの R2 に入れ、ローカルの D1 を作る
 npm run build
 npx wrangler dev --port 8787 --var ENVIRONMENT:development     # http://127.0.0.1:8787
 ```
@@ -132,9 +172,11 @@ CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... npm run ai:embed
 ```sh
 npm run check                    # 型検査・lint・単体テスト
 npx playwright install chromium webkit firefox
-npm run test:e2e                 # wrangler dev（:8788）を自動で起動
+npm run test:e2e                 # wrangler dev（:8788 と、投稿の試験用に D1 を分けた :8789）を自動で起動
 EVIDENCE_DIR=/path/to/dir npm run test:e2e   # 画面証跡を保存する場合（リポジトリ外へ）
 ```
+
+投稿・アカウントの E2E（`e2e/v4-*.spec.ts`）は、`ENVIRONMENT=test` のサーバーだけにある試験用ログイン（`/api/test/*`、本番・プレビューでは 404）で Google を通さずにログインします。
 
 E2E は 390×844 の携帯サイズを基準に、Chromium・WebKit・Firefox で実行します。CDP によるタッチ操作と LCP の計測は Chromium のみです。組版の検査は日本語フォント（Noto CJK など）が入った環境を前提にしています。
 
@@ -143,6 +185,7 @@ E2E は 390×844 の携帯サイズを基準に、Chromium・WebKit・Firefox �
 ```sh
 npx wrangler login              # または CLOUDFLARE_API_TOKEN を設定
 npm run works:upload            # 作品データを R2 に送る（変わったものだけ）
+npm run db:migrate              # D1 のテーブルを本番に反映（変更があるときだけ）
 npm run deploy:preview          # sereal-preview に公開して確認
 npm run deploy                  # sereal（本番）に公開
 curl https://sereal.takara-31707x13.workers.dev/api/health   # commit が公開したコミットと一致するか確認
@@ -162,6 +205,7 @@ npx wrangler rollback [<version-id>]    # 直前（または指定）の版に�
 ## ライセンス
 
 - **コード**: MIT License（`LICENSE`）。
+- **投稿作品**: 著作権はそれぞれの投稿者にあります。
 - **作品本文**: [青空文庫](https://www.aozora.gr.jp/)で公開されている、著作権の保護期間が満了した作品です。本文の入力・校正は青空文庫の作業者によるもので、各作品の「作品情報・出典」に底本、入力・校正者、図書カードと元ファイルへのリンク、このサイトでの加工内容を記載しています。本文はこのリポジトリに含めていません。「青空文庫」の名称は出所表示として用いており、青空文庫の関与・認知・許可を示すものではありません。
 - **書誌データ**: 青空文庫の書誌データは [クリエイティブ・コモンズ 表示 4.0 国際](https://creativecommons.org/licenses/by/4.0/deed.ja) で提供されています。
 - **著者の肖像**: 出典：国立国会図書館「近代日本人の肖像」(https://www.ndl.go.jp/portrait/)。同館の説明では掲載画像はいずれも著作権の保護期間が満了しています。切り抜きと縮小はこのリポジトリのスクリプトで行っています。

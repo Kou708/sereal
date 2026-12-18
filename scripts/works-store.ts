@@ -9,7 +9,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { BUCKET, MANIFEST_PATH, ROOT, WORKS_DIR } from './paths.ts';
 
@@ -36,9 +36,21 @@ export function objects(): { key: string; path: string; type: string }[] {
   return [...list, { key: 'manifest.json', path: MANIFEST_PATH, type: TYPES['.json'] }];
 }
 
+/**
+ * ローカル（wrangler dev）の状態を用意する。
+ *  --persist <dir>  wrangler dev --persist-to <dir> と同じ場所に書く（省略時は .wrangler/state）
+ *  --reset-db       ローカルの D1 を消して migrations/ を適用し直す（試験の前に空にする）
+ */
 async function seedLocal() {
+  const pi = process.argv.indexOf('--persist');
+  const base = pi > 0 ? join(ROOT, process.argv[pi + 1]) : join(ROOT, '.wrangler', 'state');
+  if (process.argv.includes('--reset-db')) {
+    rmSync(join(base, 'v3', 'd1'), { recursive: true, force: true });
+    execFileSync('npx', ['wrangler', 'd1', 'migrations', 'apply', 'sereal-db', '--local', '--persist-to', base], { stdio: ['ignore', 'ignore', 'inherit'], cwd: ROOT, env: { ...process.env, CI: '1' } });
+    console.log(`ローカルの D1 を作り直しました（${relative(ROOT, base)}）`);
+  }
   const { getPlatformProxy } = await import('wrangler');
-  const proxy = await getPlatformProxy<{ WORKS: { put(key: string, value: Uint8Array, opts: { httpMetadata: { contentType: string } }): Promise<unknown> } }>({ configPath: join(ROOT, 'wrangler.jsonc'), persist: { path: join(ROOT, '.wrangler', 'state', 'v3') } });
+  const proxy = await getPlatformProxy<{ WORKS: { put(key: string, value: Uint8Array, opts: { httpMetadata: { contentType: string } }): Promise<unknown> } }>({ configPath: join(ROOT, 'wrangler.jsonc'), persist: { path: join(base, 'v3') } });
   try {
     const list = objects();
     for (const o of list) await proxy.env.WORKS.put(o.key, readFileSync(o.path), { httpMetadata: { contentType: o.type } });

@@ -476,3 +476,107 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* アカウント・書き手のページ・作品を書く */
+.pg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0 4px;
+}
+.pg-primary {
+  background: var(--ink);
+  color: var(--paper) !important;
+  box-shadow: none;
+}
+.pg-danger {
+  color: var(--accent) !important;
+}
+.pg-btn svg {
+  width: 18px;
+  height: 18px;
+}
+.pg-alert {
+  padding: 10px 14px;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--accent);
+  color: var(--accent);
+}
+.pg .pg-note {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--sub);
+  margin: 6px 0;
+}
+.pg-confirm {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.pg-confirm p {
+  margin: 0;
+}
+.pg-mine {
+  border-bottom: 1px solid var(--line, var(--hair));
+  padding-bottom: 10px;
+}
+.pg-rows-inner {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pg-rows-inner .pg-row {
+  border-bottom: 0;
+}
+.pg-mine-actions {
+  display: flex;
+  gap: 8px;
+}
+.pg-bio {
+  white-space: pre-wrap;
+  font-family: var(--serif);
+}
+.pg-stat-row {
+  font-size: 13px;
+  color: var(--sub);
+}
+.pg-foot-note {
+  margin-top: 28px !important;
+}
+.write .write-title {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 600;
+}
+.write-body {
+  min-height: 52vh;
+  font-family: var(--serif) !important;
+  font-size: var(--fs) !important;
+  line-height: var(--lh) !important;
+  letter-spacing: var(--ls);
+}
+.write-tabs {
+  margin-top: 4px;
+}
+.write-preview {
+  padding: 18px 0 8px;
+  min-height: 30vh;
+  border-bottom: 1px solid var(--line, var(--hair));
+}
+.write-preview .work-title {
+  margin: 0 0 18px;
+}
+.write-count {
+  margin: 0 !important;
+  font-size: 14px !important;
+  font-variant-numeric: tabular-nums;
+}
+.write-count.over {
+  color: var(--accent);
+}
+.write-count-sub {
+  margin-left: 6px;
+  font-size: 12.5px;
+  color: var(--sub);
+}
