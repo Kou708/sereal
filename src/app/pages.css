@@ -445,3 +445,34 @@
   border-top: 1px solid var(--line);
   padding-top: 12px;
 }
+
+/* 肖像の出典と加工内容 */
+.pg-portrait-info summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+}
+.pg-portrait-info dl {
+  margin: 4px 0 8px;
+  display: grid;
+  gap: 6px;
+}
+.pg-portrait-info dl > div {
+  display: grid;
+  grid-template-columns: 8.5em 1fr;
+  gap: 0 10px;
+}
+.pg-portrait-info dt {
+  color: var(--ink);
+}
+.pg-portrait-info dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 380px) {
+  .pg-portrait-info dl > div {
+    grid-template-columns: 1fr;
+  }
+}

@@ -9,7 +9,12 @@
  *     「全て著作権保護期間が満了」「お申込みは必要ありません」「商用も同様」の文言を確認できなければ全件不採用。
  *     人物ページの名前・生没年が作家データと一致しなければ不採用。1秒以上の間隔・キャッシュ（.cache/ndl）。
  *   - commons: 実行時に Commons の API でライセンス(extmetadata)を確認し、PD 系でなければ採用しない（429 のため現状は未使用）。
- *   取得できない・疑わしい場合は portrait: null。
+ *   取得できない・疑わしい場合は portrait: null（画面は頭文字の仮アイコン）。
+ *
+ *   npm run authors -- --refresh   キャッシュを使わず、利用条件・人物ページ・画像を取り直して権利を確認し直す
+ *
+ * 著者ごとに、出典元・原典URL・著作権の状態・ライセンス・商用利用可否・加工内容・権利確認日を authors.json と
+ * data/authors-log.json に記録し、確認結果を「確認済み／差し替え済み／未確認」に分類する（前回の記録と画像のハッシュを比べる）。
  */
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -17,7 +22,11 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { authorIdOf, readPerson, type PersonData } from './authors/card.ts';
-import type { Author, AuthorIndex, AuthorPortrait } from '../src/shared/types.ts';
+import type { Author, AuthorIndex, AuthorPortrait, PortraitAudit } from '../src/shared/types.ts';
+import { DISPLAY_DIR } from './paths.ts';
+
+const REFRESH = process.argv.includes('--refresh');
+const NOW = new Date().toISOString();
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = join(ROOT, '.cache', 'commons');
@@ -38,7 +47,7 @@ let ndlLast = 0;
 async function ndlGet(url: string): Promise<Buffer | null> {
   mkdirSync(NDL_CACHE, { recursive: true });
   const p = join(NDL_CACHE, createHash('sha256').update(url).digest('hex').slice(0, 24) + '.bin');
-  if (existsSync(p)) return readFileSync(p);
+  if (existsSync(p) && !REFRESH) return readFileSync(p);
   const wait = 1200 - (Date.now() - ndlLast);
   if (wait > 0) await sleep(wait);
   ndlLast = Date.now();
@@ -133,9 +142,13 @@ async function verify(file: string) {
 }
 
 async function main() {
-  const index = JSON.parse(readFileSync(join(ROOT, 'public/data/v1/index.json'), 'utf8')) as { works: { authorId: string }[] };
+  const index = JSON.parse(readFileSync(join(DISPLAY_DIR, 'index.json'), 'utf8')) as { works: { authorId: string }[] };
+  const logPath = join(ROOT, 'data/authors-log.json');
+  const prevLog = existsSync(logPath) ? (JSON.parse(readFileSync(logPath, 'utf8')) as { authors: { id: string; imageSha256?: string; sourceUrl?: string }[] }).authors : [];
   const log = JSON.parse(readFileSync(join(ROOT, 'data/import-log.json'), 'utf8')) as { works: { id: string; cardUrl: string }[] };
-  const crops = (JSON.parse(readFileSync(join(ROOT, 'scripts/authors/crops.json'), 'utf8')) as { portraits: Record<string, CropEntry> }).portraits;
+  const cropsFile = JSON.parse(readFileSync(join(ROOT, 'scripts/authors/crops.json'), 'utf8')) as { portraits: Record<string, CropEntry>; _candidates?: Record<string, unknown> };
+  const crops = cropsFile.portraits;
+  const candidates = cropsFile._candidates ?? {};
   const persons = new Map<string, PersonData>();
   for (const w of log.works) {
     const key = createHash('sha256').update(w.cardUrl).digest('hex').slice(0, 24);
@@ -151,7 +164,8 @@ async function main() {
     const p = persons.get(id);
     if (!p) throw new Error(`作家データが見つからない: ${id}`);
     let portrait: AuthorPortrait | null = null;
-    const rec: Record<string, unknown> = { id, name: p.name, aozoraUrl: p.aozoraUrl, decision: 'なし', reason: '採用候補が未登録（crops.json）' };
+    const pending = (candidates as Record<string, { status?: string } | undefined>)[p.personId];
+    const rec: Record<string, unknown> = { id, name: p.name, aozoraUrl: p.aozoraUrl, decision: 'なし', reason: pending?.status ?? '採用候補が未登録（crops.json）' };
     const cand = crops[p.personId];
     if (cand?.source === 'ndl') {
       const terms = await ndlTermsOnce();
@@ -169,15 +183,32 @@ async function main() {
           const base = sharp(img).rotate().extract({ left: c.left, top: c.top, width: c.size, height: c.size }).modulate({ saturation: 0.75 });
           await base.clone().resize(96, 96).webp({ quality: 85 }).toFile(join(ROOT, `public/portraits/${id}.webp`));
           await base.clone().resize(192, 192).webp({ quality: 85 }).toFile(join(ROOT, `public/portraits/${id}@2x.webp`));
-          portrait = { src: `/portraits/${id}.webp`, credit: NDL_CREDIT, license: NDL_LICENSE, sourceUrl: pg.url };
+          const imageUrl = `${NDL_BASE}/img/portrait/${cand.image}.jpg`;
+          const processing = `元画像（${meta.width}×${meta.height}px）から顔を中心に正方形（左${c.left}・上${c.top}・一辺${c.size}px）を切り出し、96px と 192px の WebP に縮小。彩度を0.75倍に下げた（明るさ・コントラストは変えていない）。丸い枠は表示時に付けている`;
+          portrait = {
+            src: `/portraits/${id}.webp`,
+            credit: NDL_CREDIT,
+            license: NDL_LICENSE,
+            sourceUrl: pg.url,
+            sourceName: NDL_CREDIT,
+            imageUrl,
+            ...(pg.material ? { originalMaterial: pg.material } : {}),
+            copyrightStatus: '著作権保護期間満了（国立国会図書館が掲載画像について明示）',
+            commercialUse: { allowed: true, basis: terms.quote, basisUrl: `${NDL_BASE}/about` },
+            processing,
+            checkedAt: NOW,
+          };
           Object.assign(rec, {
             decision: '採用', reason: undefined, source: 'NDL 近代日本人の肖像', sourceUrl: pg.url,
             imageUrl: `${NDL_BASE}/img/portrait/${cand.image}.jpg`, imageSha256: createHash('sha256').update(img).digest('hex'), imageSize: `${meta.width}x${meta.height}`,
             originalMaterial: pg.material || undefined, photoYear: cand.year,
             licenseBasis: { url: `${NDL_BASE}/about`, quote: terms.quote, termsUrl: 'https://www.ndl.go.jp/sitepolicy/terms (公共データ利用規約 第1.0版に準拠)' },
             nameCheck: `人物ページの名前・生没年(${p.born}-${p.died})が作家データと一致`,
-            processing: `元画像(${meta.width}x${meta.height})から顔中心の正方形(left=${c.left},top=${c.top},size=${c.size}px)を切り出し、96px/192pxのwebpへ縮小。彩度を0.75倍にわずかに落とした（明るさ・コントラストは未変更）`,
-            fetchedAt: new Date().toISOString(),
+            processing,
+            copyrightStatus: portrait.copyrightStatus,
+            commercialUse: true,
+            checkedAt: NOW,
+            fetchedAt: NOW,
           });
         }
       }
@@ -200,12 +231,20 @@ async function main() {
         }
       }
     }
-    authors.push({ id, name: p.name, kana: p.kana, ...(p.born ? { born: p.born } : {}), ...(p.died ? { died: p.died } : {}), aozoraUrl: p.aozoraUrl, portrait });
+    // 確認結果の分類。前回と同じ出典・同じ画像なら確認済み、前回と違う画像に替えたなら差し替え済み、掲載しないなら未確認
+    const prev = prevLog.find((x) => x.id === id);
+    const audit: PortraitAudit = !portrait
+      ? { status: '未確認', note: String(rec.reason ?? '権利を確認できる画像がない') + '。頭文字の仮アイコンを表示', checkedAt: NOW }
+      : prev?.imageSha256 && prev.imageSha256 === rec.imageSha256 && prev.sourceUrl === rec.sourceUrl
+        ? { status: '確認済み', note: '出典・利用条件・人物（氏名と生没年）・画像の同一性を確認', checkedAt: NOW }
+        : { status: '差し替え済み', note: prev?.imageSha256 ? '前回と異なる画像に差し替え' : '仮アイコンから肖像へ差し替え', checkedAt: NOW };
+    rec.audit = audit;
+    authors.push({ id, name: p.name, kana: p.kana, ...(p.born ? { born: p.born } : {}), ...(p.died ? { died: p.died } : {}), aozoraUrl: p.aozoraUrl, portrait, portraitAudit: audit });
     records.push(rec);
   }
   const out: AuthorIndex = { version: 1, generatedAt: new Date().toISOString(), authors };
   writeFileSync(join(ROOT, 'public/data/v1/authors.json'), JSON.stringify(out));
-  writeFileSync(join(ROOT, 'data/authors-log.json'), JSON.stringify({ generatedAt: out.generatedAt, source: 'https://www.aozora.gr.jp/ (作家データ) / https://www.ndl.go.jp/portrait/ (肖像)', policy: 'NDL「近代日本人の肖像」の利用条件(about)を実行時に確認でき、人物ページの名前・生没年が一致したもののみ採用。Commons は 429 のため未使用。不明は portrait: null', authors: records }, null, 2));
+  writeFileSync(join(ROOT, 'data/authors-log.json'), JSON.stringify({ generatedAt: out.generatedAt, source: 'https://www.aozora.gr.jp/ (作家データ) / https://www.ndl.go.jp/portrait/ (肖像)', policy: '肖像は原則として NDL「近代日本人の肖像」から取得する（利用条件 about を実行時に確認し、人物ページの名前・生没年が一致したものだけ採用）。掲載のない著者は、商用利用できることを確認できるパブリックドメイン画像だけを使う。出典不明の画像は使わない。確認できなければ portrait: null（頭文字の仮アイコン）', candidates, authors: records }, null, 2));
   console.log(`作家 ${authors.length}、肖像あり ${authors.filter((a) => a.portrait).length}`);
 }
 main().catch((e) => { console.error(e); process.exit(1); });

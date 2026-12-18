@@ -1,7 +1,26 @@
 {
-  "generatedAt": "2026-12-17T10:07:16.736Z",
+  "generatedAt": "2026-12-18T01:49:31.188Z",
   "source": "https://www.aozora.gr.jp/ (作家データ) / https://www.ndl.go.jp/portrait/ (肖像)",
-  "policy": "NDL「近代日本人の肖像」の利用条件(about)を実行時に確認でき、人物ページの名前・生没年が一致したもののみ採用。Commons は 429 のため未使用。不明は portrait: null",
+  "policy": "肖像は原則として NDL「近代日本人の肖像」から取得する（利用条件 about を実行時に確認し、人物ページの名前・生没年が一致したものだけ採用）。掲載のない著者は、商用利用できることを確認できるパブリックドメイン画像だけを使う。出典不明の画像は使わない。確認できなければ portrait: null（頭文字の仮アイコン）",
+  "candidates": {
+    "000121": {
+      "name": "新美南吉",
+      "source": "commons",
+      "file": "NiimiNankichi-Portrait-ca1941-42.png",
+      "pageUrl": "https://commons.wikimedia.org/wiki/File:NiimiNankichi-Portrait-ca1941-42.png",
+      "license": "PD-Japan-oldphoto（撮影 1941〜1942年頃、撮影者不明。出典『校訂 新美南吉全集 第8巻』大日本図書、1981年）",
+      "checkedAt": "2026-12-18",
+      "status": "権利は確認できたが、Wikimedia が画像の取得を 429（リクエスト過多）で拒否したため未取得。取得できたら切り抜き範囲を決めて portraits に移す"
+    },
+    "000119": {
+      "name": "中島敦",
+      "status": "NDL に掲載なし。Commons は 429 のため確認できず（2026-12-18）"
+    },
+    "001475": {
+      "name": "小川未明",
+      "status": "NDL に掲載なし。Commons は 429 のため確認できず（2026-12-18）"
+    }
+  },
   "authors": [
     {
       "id": "aozora-person-000074",
@@ -20,8 +39,16 @@
         "termsUrl": "https://www.ndl.go.jp/sitepolicy/terms (公共データ利用規約 第1.0版に準拠)"
       },
       "nameCheck": "人物ページの名前・生没年(1901-1932)が作家データと一致",
-      "processing": "元画像(921x1195)から顔中心の正方形(left=215,top=10,size=500px)を切り出し、96px/192pxのwebpへ縮小。彩度を0.75倍にわずかに落とした（明るさ・コントラストは未変更）",
-      "fetchedAt": "2026-12-17T10:07:16.185Z"
+      "processing": "元画像（921×1195px）から顔を中心に正方形（左215・上10・一辺500px）を切り出し、96px と 192px の WebP に縮小。彩度を0.75倍に下げた（明るさ・コントラストは変えていない）。丸い枠は表示時に付けている",
+      "copyrightStatus": "著作権保護期間満了（国立国会図書館が掲載画像について明示）",
+      "commercialUse": true,
+      "checkedAt": "2026-12-18T01:49:30.875Z",
+      "fetchedAt": "2026-12-18T01:49:30.875Z",
+      "audit": {
+        "status": "確認済み",
+        "note": "出典・利用条件・人物（氏名と生没年）・画像の同一性を確認",
+        "checkedAt": "2026-12-18T01:49:30.875Z"
+      }
     },
     {
       "id": "aozora-person-000879",
@@ -40,15 +67,28 @@
         "termsUrl": "https://www.ndl.go.jp/sitepolicy/terms (公共データ利用規約 第1.0版に準拠)"
       },
       "nameCheck": "人物ページの名前・生没年(1892-1927)が作家データと一致",
-      "processing": "元画像(793x1145)から顔中心の正方形(left=73,top=110,size=520px)を切り出し、96px/192pxのwebpへ縮小。彩度を0.75倍にわずかに落とした（明るさ・コントラストは未変更）",
-      "fetchedAt": "2026-12-17T10:07:16.250Z"
+      "processing": "元画像（793×1145px）から顔を中心に正方形（左73・上110・一辺520px）を切り出し、96px と 192px の WebP に縮小。彩度を0.75倍に下げた（明るさ・コントラストは変えていない）。丸い枠は表示時に付けている",
+      "copyrightStatus": "著作権保護期間満了（国立国会図書館が掲載画像について明示）",
+      "commercialUse": true,
+      "checkedAt": "2026-12-18T01:49:30.875Z",
+      "fetchedAt": "2026-12-18T01:49:30.875Z",
+      "audit": {
+        "status": "確認済み",
+        "note": "出典・利用条件・人物（氏名と生没年）・画像の同一性を確認",
+        "checkedAt": "2026-12-18T01:49:30.875Z"
+      }
     },
     {
       "id": "aozora-person-000121",
       "name": "新美南吉",
       "aozoraUrl": "https://www.aozora.gr.jp/index_pages/person121.html",
       "decision": "なし",
-      "reason": "採用候補が未登録（crops.json）"
+      "reason": "権利は確認できたが、Wikimedia が画像の取得を 429（リクエスト過多）で拒否したため未取得。取得できたら切り抜き範囲を決めて portraits に移す",
+      "audit": {
+        "status": "未確認",
+        "note": "権利は確認できたが、Wikimedia が画像の取得を 429（リクエスト過多）で拒否したため未取得。取得できたら切り抜き範囲を決めて portraits に移す。頭文字の仮アイコンを表示",
+        "checkedAt": "2026-12-18T01:49:30.875Z"
+      }
     },
     {
       "id": "aozora-person-000148",
@@ -67,8 +107,16 @@
         "termsUrl": "https://www.ndl.go.jp/sitepolicy/terms (公共データ利用規約 第1.0版に準拠)"
       },
       "nameCheck": "人物ページの名前・生没年(1867-1916)が作家データと一致",
-      "processing": "元画像(823x1201)から顔中心の正方形(left=95,top=50,size=600px)を切り出し、96px/192pxのwebpへ縮小。彩度を0.75倍にわずかに落とした（明るさ・コントラストは未変更）",
-      "fetchedAt": "2026-12-17T10:07:16.301Z"
+      "processing": "元画像（823×1201px）から顔を中心に正方形（左95・上50・一辺600px）を切り出し、96px と 192px の WebP に縮小。彩度を0.75倍に下げた（明るさ・コントラストは変えていない）。丸い枠は表示時に付けている",
+      "copyrightStatus": "著作権保護期間満了（国立国会図書館が掲載画像について明示）",
+      "commercialUse": true,
+      "checkedAt": "2026-12-18T01:49:30.875Z",
+      "fetchedAt": "2026-12-18T01:49:30.875Z",
+      "audit": {
+        "status": "確認済み",
+        "note": "出典・利用条件・人物（氏名と生没年）・画像の同一性を確認",
+        "checkedAt": "2026-12-18T01:49:30.875Z"
+      }
     },
     {
       "id": "aozora-person-000081",
@@ -87,15 +135,28 @@
         "termsUrl": "https://www.ndl.go.jp/sitepolicy/terms (公共データ利用規約 第1.0版に準拠)"
       },
       "nameCheck": "人物ページの名前・生没年(1896-1933)が作家データと一致",
-      "processing": "元画像(1413x1839)から顔中心の正方形(left=560,top=40,size=440px)を切り出し、96px/192pxのwebpへ縮小。彩度を0.75倍にわずかに落とした（明るさ・コントラストは未変更）",
-      "fetchedAt": "2026-12-17T10:07:16.337Z"
+      "processing": "元画像（1413×1839px）から顔を中心に正方形（左560・上40・一辺440px）を切り出し、96px と 192px の WebP に縮小。彩度を0.75倍に下げた（明るさ・コントラストは変えていない）。丸い枠は表示時に付けている",
+      "copyrightStatus": "著作権保護期間満了（国立国会図書館が掲載画像について明示）",
+      "commercialUse": true,
+      "checkedAt": "2026-12-18T01:49:30.875Z",
+      "fetchedAt": "2026-12-18T01:49:30.875Z",
+      "audit": {
+        "status": "確認済み",
+        "note": "出典・利用条件・人物（氏名と生没年）・画像の同一性を確認",
+        "checkedAt": "2026-12-18T01:49:30.875Z"
+      }
     },
     {
       "id": "aozora-person-000119",
       "name": "中島敦",
       "aozoraUrl": "https://www.aozora.gr.jp/index_pages/person119.html",
       "decision": "なし",
-      "reason": "採用候補が未登録（crops.json）"
+      "reason": "NDL に掲載なし。Commons は 429 のため確認できず（2026-12-18）",
+      "audit": {
+        "status": "未確認",
+        "note": "NDL に掲載なし。Commons は 429 のため確認できず（2026-12-18）。頭文字の仮アイコンを表示",
+        "checkedAt": "2026-12-18T01:49:30.875Z"
+      }
     },
     {
       "id": "aozora-person-000096",
@@ -114,8 +175,16 @@
         "termsUrl": "https://www.ndl.go.jp/sitepolicy/terms (公共データ利用規約 第1.0版に準拠)"
       },
       "nameCheck": "人物ページの名前・生没年(1889-1936)が作家データと一致",
-      "processing": "元画像(810x1210)から顔中心の正方形(left=120,top=90,size=560px)を切り出し、96px/192pxのwebpへ縮小。彩度を0.75倍にわずかに落とした（明るさ・コントラストは未変更）",
-      "fetchedAt": "2026-12-17T10:07:16.397Z"
+      "processing": "元画像（810×1210px）から顔を中心に正方形（左120・上90・一辺560px）を切り出し、96px と 192px の WebP に縮小。彩度を0.75倍に下げた（明るさ・コントラストは変えていない）。丸い枠は表示時に付けている",
+      "copyrightStatus": "著作権保護期間満了（国立国会図書館が掲載画像について明示）",
+      "commercialUse": true,
+      "checkedAt": "2026-12-18T01:49:30.875Z",
+      "fetchedAt": "2026-12-18T01:49:30.875Z",
+      "audit": {
+        "status": "確認済み",
+        "note": "出典・利用条件・人物（氏名と生没年）・画像の同一性を確認",
+        "checkedAt": "2026-12-18T01:49:30.875Z"
+      }
     },
     {
       "id": "aozora-person-000129",
@@ -135,15 +204,28 @@
         "termsUrl": "https://www.ndl.go.jp/sitepolicy/terms (公共データ利用規約 第1.0版に準拠)"
       },
       "nameCheck": "人物ページの名前・生没年(1862-1922)が作家データと一致",
-      "processing": "元画像(780x1203)から顔中心の正方形(left=90,top=30,size=620px)を切り出し、96px/192pxのwebpへ縮小。彩度を0.75倍にわずかに落とした（明るさ・コントラストは未変更）",
-      "fetchedAt": "2026-12-17T10:07:16.480Z"
+      "processing": "元画像（780×1203px）から顔を中心に正方形（左90・上30・一辺620px）を切り出し、96px と 192px の WebP に縮小。彩度を0.75倍に下げた（明るさ・コントラストは変えていない）。丸い枠は表示時に付けている",
+      "copyrightStatus": "著作権保護期間満了（国立国会図書館が掲載画像について明示）",
+      "commercialUse": true,
+      "checkedAt": "2026-12-18T01:49:30.875Z",
+      "fetchedAt": "2026-12-18T01:49:30.875Z",
+      "audit": {
+        "status": "確認済み",
+        "note": "出典・利用条件・人物（氏名と生没年）・画像の同一性を確認",
+        "checkedAt": "2026-12-18T01:49:30.875Z"
+      }
     },
     {
       "id": "aozora-person-001475",
       "name": "小川未明",
       "aozoraUrl": "https://www.aozora.gr.jp/index_pages/person1475.html",
       "decision": "なし",
-      "reason": "採用候補が未登録（crops.json）"
+      "reason": "NDL に掲載なし。Commons は 429 のため確認できず（2026-12-18）",
+      "audit": {
+        "status": "未確認",
+        "note": "NDL に掲載なし。Commons は 429 のため確認できず（2026-12-18）。頭文字の仮アイコンを表示",
+        "checkedAt": "2026-12-18T01:49:30.875Z"
+      }
     },
     {
       "id": "aozora-person-000038",
@@ -162,8 +244,16 @@
         "termsUrl": "https://www.ndl.go.jp/sitepolicy/terms (公共データ利用規約 第1.0版に準拠)"
       },
       "nameCheck": "人物ページの名前・生没年(1871-1908)が作家データと一致",
-      "processing": "元画像(1024x1540)から顔中心の正方形(left=170,top=60,size=680px)を切り出し、96px/192pxのwebpへ縮小。彩度を0.75倍にわずかに落とした（明るさ・コントラストは未変更）",
-      "fetchedAt": "2026-12-17T10:07:16.569Z"
+      "processing": "元画像（1024×1540px）から顔を中心に正方形（左170・上60・一辺680px）を切り出し、96px と 192px の WebP に縮小。彩度を0.75倍に下げた（明るさ・コントラストは変えていない）。丸い枠は表示時に付けている",
+      "copyrightStatus": "著作権保護期間満了（国立国会図書館が掲載画像について明示）",
+      "commercialUse": true,
+      "checkedAt": "2026-12-18T01:49:30.875Z",
+      "fetchedAt": "2026-12-18T01:49:30.875Z",
+      "audit": {
+        "status": "確認済み",
+        "note": "出典・利用条件・人物（氏名と生没年）・画像の同一性を確認",
+        "checkedAt": "2026-12-18T01:49:30.875Z"
+      }
     },
     {
       "id": "aozora-person-000025",
@@ -183,8 +273,16 @@
         "termsUrl": "https://www.ndl.go.jp/sitepolicy/terms (公共データ利用規約 第1.0版に準拠)"
       },
       "nameCheck": "人物ページの名前・生没年(1878-1923)が作家データと一致",
-      "processing": "元画像(862x1279)から顔中心の正方形(left=192,top=51,size=400px)を切り出し、96px/192pxのwebpへ縮小。彩度を0.75倍にわずかに落とした（明るさ・コントラストは未変更）",
-      "fetchedAt": "2026-12-17T10:07:16.655Z"
+      "processing": "元画像（862×1279px）から顔を中心に正方形（左192・上51・一辺400px）を切り出し、96px と 192px の WebP に縮小。彩度を0.75倍に下げた（明るさ・コントラストは変えていない）。丸い枠は表示時に付けている",
+      "copyrightStatus": "著作権保護期間満了（国立国会図書館が掲載画像について明示）",
+      "commercialUse": true,
+      "checkedAt": "2026-12-18T01:49:30.875Z",
+      "fetchedAt": "2026-12-18T01:49:30.875Z",
+      "audit": {
+        "status": "確認済み",
+        "note": "出典・利用条件・人物（氏名と生没年）・画像の同一性を確認",
+        "checkedAt": "2026-12-18T01:49:30.875Z"
+      }
     },
     {
       "id": "aozora-person-000050",
@@ -203,8 +301,16 @@
         "termsUrl": "https://www.ndl.go.jp/sitepolicy/terms (公共データ利用規約 第1.0版に準拠)"
       },
       "nameCheck": "人物ページの名前・生没年(1873-1939)が作家データと一致",
-      "processing": "元画像(822x1207)から顔中心の正方形(left=283,top=30,size=400px)を切り出し、96px/192pxのwebpへ縮小。彩度を0.75倍にわずかに落とした（明るさ・コントラストは未変更）",
-      "fetchedAt": "2026-12-17T10:07:16.736Z"
+      "processing": "元画像（822×1207px）から顔を中心に正方形（左283・上30・一辺400px）を切り出し、96px と 192px の WebP に縮小。彩度を0.75倍に下げた（明るさ・コントラストは変えていない）。丸い枠は表示時に付けている",
+      "copyrightStatus": "著作権保護期間満了（国立国会図書館が掲載画像について明示）",
+      "commercialUse": true,
+      "checkedAt": "2026-12-18T01:49:30.875Z",
+      "fetchedAt": "2026-12-18T01:49:30.875Z",
+      "audit": {
+        "status": "確認済み",
+        "note": "出典・利用条件・人物（氏名と生没年）・画像の同一性を確認",
+        "checkedAt": "2026-12-18T01:49:30.875Z"
+      }
     }
   ]
 }

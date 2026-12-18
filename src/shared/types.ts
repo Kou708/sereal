@@ -84,11 +84,35 @@ export interface Recs {
 }
 
 export interface AuthorPortrait {
-  /** /portraits/<authorId>.webp（96x96）。2倍版は /portraits/<authorId>@2x.webp（192x192） */
+  /** /portraits/<authorId>.webp（96x96）。2倍版は /portraits/<authorId>@2x.webp（192x192）。自サービス内に保存 */
   src: string;
+  /** 出典の表記（例: 国立国会図書館「近代日本人の肖像」） */
   credit: string;
+  /** ライセンス */
   license: string;
+  /** 出典元のページ（原典URL。NDL の人物ページなど） */
   sourceUrl: string;
+  /** 出典元の名称 */
+  sourceName?: string;
+  /** 取得した画像ファイルのURL */
+  imageUrl?: string;
+  /** 画像の掲載資料（NDLデジタルコレクションなど） */
+  originalMaterial?: string;
+  /** 著作権の状態 */
+  copyrightStatus?: string;
+  /** 商用利用の可否と根拠 */
+  commercialUse?: { allowed: boolean; basis: string; basisUrl: string };
+  /** SEREAL による加工内容 */
+  processing?: string;
+  /** 権利確認日（ISO 8601） */
+  checkedAt?: string;
+}
+
+/** 肖像の権利確認の結果。確認済み=出典と利用条件を確認して掲載、差し替え済み=確認の結果、画像を差し替えた、未確認=権利を確認できず頭文字の仮アイコン */
+export interface PortraitAudit {
+  status: '確認済み' | '差し替え済み' | '未確認';
+  note: string;
+  checkedAt: string;
 }
 
 export interface Author {
@@ -101,6 +125,7 @@ export interface Author {
   /** 青空文庫の作家別作品リストURL */
   aozoraUrl: string;
   portrait: AuthorPortrait | null;
+  portraitAudit?: PortraitAudit;
 }
 
 export interface AuthorIndex {

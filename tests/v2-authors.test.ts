@@ -34,6 +34,29 @@ describe('作家データ', () => {
       expect(a.portrait?.sourceUrl).toMatch(/^https:\/\/www\.ndl\.go\.jp\/portrait\/datas\/\d+$/);
     }
   });
+  it('肖像ごとに出典元・原典URL・著作権の状態・ライセンス・商用利用可否・加工内容・権利確認日を持つ', () => {
+    for (const a of au.authors.filter((x) => x.portrait)) {
+      const p = a.portrait!;
+      expect(p.sourceName, a.name).toBe('国立国会図書館「近代日本人の肖像」');
+      expect(p.imageUrl, a.name).toMatch(/^https:\/\/www\.ndl\.go\.jp\/portrait\/img\/portrait\/\d+_\d+\.jpg$/);
+      expect(p.copyrightStatus, a.name).toContain('保護期間満了');
+      expect(p.commercialUse?.allowed, a.name).toBe(true);
+      expect(p.commercialUse?.basisUrl, a.name).toBe('https://www.ndl.go.jp/portrait/about');
+      expect(p.commercialUse?.basis, a.name).toContain('商用でご利用いただく場合も同様です');
+      expect(p.processing, a.name).toContain('切り出し');
+      expect(p.checkedAt, a.name).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+      // 画像は自サービス内に保存したものを使う（外部の画像URLを直接表示しない）
+      expect(p.src.startsWith('/portraits/'), a.name).toBe(true);
+    }
+  });
+  it('全著者に権利確認の結果（確認済み・差し替え済み・未確認）があり、肖像の無い著者は未確認', () => {
+    for (const a of au.authors) {
+      expect(['確認済み', '差し替え済み', '未確認'], a.name).toContain(a.portraitAudit?.status);
+      expect(a.portraitAudit?.checkedAt, a.name).toBeTruthy();
+      if (!a.portrait) expect(a.portraitAudit?.status, a.name).toBe('未確認');
+      else expect(a.portraitAudit?.status, a.name).not.toBe('未確認');
+    }
+  });
   it('初出年は元号と整合する場合のみ', () => {
     expect(publishedYear('「新潮」1919（大正8）年5月')).toBe('1919');
     expect(publishedYear('「新潮」1919（大正9）年5月')).toBeUndefined();
