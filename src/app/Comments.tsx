@@ -122,7 +122,7 @@ export function CommentsSheet({ workId, title, floor, live = 0, onClose, opener 
     <Sheet title="読了した人のコメント" onClose={onClose} opener={opener}>
       <div className="comments" data-progress={Math.round(progress)}>
         <p className="demo-note" role="note">
-          デモ用のサンプルコメントです。実在の読者の投稿ではありません。
+          デモ用にAIで作成したサンプルコメントです。実在の読者の投稿でも、原著者の文章でもありません。
         </p>
         <p className="comments-sub">
           『{title}』 あなたの進み具合 {progress >= 100 ? '読了' : `約${Math.round(progress)}%`}

@@ -2,6 +2,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import worker from '../src/worker/index.ts';
+import { displayIndex, localBucket } from './helpers/works';
 
 const ROOT = join(__dirname, '..');
 const ORIGIN = 'https://sereal.example.test';
@@ -17,9 +18,9 @@ const ASSETS = {
   },
 };
 
-const env = { ASSETS, SITE_ORIGIN: ORIGIN, ENVIRONMENT: 'test' };
+const env = { ASSETS, SITE_ORIGIN: ORIGIN, ENVIRONMENT: 'test', WORKS: localBucket() };
 const get = (path: string, method = 'GET') => worker.fetch(new Request(`http://localhost${path}`, { method }), env);
-const ix = JSON.parse(readFileSync(join(ROOT, 'public/data/v1/index.json'), 'utf8')) as { works: { id: string; title: string; author: string }[] };
+const ix = displayIndex();
 
 describe('Worker', () => {
   it('トップは SEREAL のタイトルと共有情報を返す', async () => {
@@ -67,7 +68,7 @@ describe('Worker', () => {
     expect((await get('/api/ai', 'POST')).status).toBe(405);
   });
 
-  it('静的データはそのまま返す', async () => {
+  it('作品一覧は非公開の保管領域から返す', async () => {
     const r = await get('/data/v1/index.json');
     expect(r.status).toBe(200);
     expect(r.headers.get('content-type')).toContain('application/json');

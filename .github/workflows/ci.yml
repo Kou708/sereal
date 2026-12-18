@@ -24,6 +24,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # 作品の本文は Git に含めていない。青空文庫から取り込んで .works/ に作る（取得結果はキャッシュして再利用）
+      - uses: actions/cache@v4
+        with:
+          path: .cache/aozora
+          key: aozora-${{ hashFiles('scripts/aozora/allowlist.json') }}
+      - run: npm run import:works
       - run: npx tsc -b
       - run: npx eslint .
       - run: npx vitest run
@@ -49,6 +55,12 @@ jobs:
       - run: npm ci
       - name: 日本語フォント
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk fonts-ipafont-mincho
+      # 作品の本文は Git に含めていない。青空文庫から取り込んで .works/ に作る（取得結果はキャッシュして再利用）
+      - uses: actions/cache@v4
+        with:
+          path: .cache/aozora
+          key: aozora-${{ hashFiles('scripts/aozora/allowlist.json') }}
+      - run: npm run import:works
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: npm run build
       - run: npx playwright test --project=${{ matrix.browser }} --reporter=list

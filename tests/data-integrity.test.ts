@@ -2,14 +2,16 @@ import { createHash } from 'node:crypto';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { displayIndex, displayWork, WORKS_DIR } from './helpers/works';
+import { independentParentText } from '../scripts/aozora/parse';
 import type { Recs, Work, WorkIndex } from '../src/shared/types.ts';
 import { countChars, minutesFor, parentText } from '../src/shared/text.ts';
 
 const ROOT = join(__dirname, '..');
-const ix: WorkIndex = JSON.parse(readFileSync(join(ROOT, 'public/data/v1/index.json'), 'utf8'));
-const log = JSON.parse(readFileSync(join(ROOT, 'data/import-log.json'), 'utf8')) as { works: { id: string; parentSha256: string; firstChars: string; lastChars: string; parentChars: number; rights: string[]; fileUrl: string; cardUrl: string }[] };
-const works: Work[] = ix.works.map((s) => JSON.parse(readFileSync(join(ROOT, 'public', s.path), 'utf8')));
-const sha = (s: string) => createHash('sha256').update(s).digest('hex');
+const ix: WorkIndex = displayIndex();
+const log = JSON.parse(readFileSync(join(ROOT, 'data/import-log.json'), 'utf8')) as { works: { id: string; parentSha256: string; parentChars: number; rights: string[]; fileUrl: string; cardUrl: string }[] };
+const works: Work[] = ix.works.map((s) => displayWork(s.id));
+const sha = (s: string | Buffer) => createHash('sha256').update(s).digest('hex');
 
 describe('収録作品のデータ整合性（全件）', () => {
   it('24作品以上・8作家以上', () => {
@@ -36,9 +38,14 @@ describe('収録作品のデータ整合性（全件）', () => {
       it('親文字列が原資料から取り出した文字列（取り込み時に独立抽出と照合済み）のハッシュと一致', () => {
         expect(sha(text)).toBe(entry.parentSha256);
       });
-      it('冒頭と末尾が原資料と一致', () => {
-        expect(text.slice(0, 30)).toBe(entry.firstChars);
-        expect(text.slice(-30)).toBe(entry.lastChars);
+      it('保管した原文（取得時のバイト列）が権利情報のハッシュと一致し、親文字列は原文からの独立抽出と一致', () => {
+        const r = w.rights!;
+        expect(r.original).not.toBeNull();
+        const raw = readFileSync(join(WORKS_DIR, r.original!.storageKey));
+        expect(sha(raw)).toBe(r.original!.sha256);
+        expect(raw.length).toBe(r.original!.bytes);
+        const html = new TextDecoder(r.original!.encoding.toLowerCase() === 'shift_jis' ? 'shift_jis' : r.original!.encoding, { fatal: true }).decode(raw);
+        expect(text.replace(/[ \t]/g, '')).toBe(independentParentText(html).replace(/[ \t]/g, ''));
       });
       it('文字化け・空本文・題名の混入がない', () => {
         expect(text).not.toMatch(/\uFFFD/);

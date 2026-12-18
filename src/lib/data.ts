@@ -1,7 +1,7 @@
 import type { Recs, Work, WorkIndex } from '../shared/types';
 import type { AuthorIndex } from '../shared/types';
 
-export type LoadErrorKind = 'timeout' | 'offline' | 'server' | 'broken' | 'empty' | 'notfound';
+export type LoadErrorKind = 'timeout' | 'offline' | 'server' | 'broken' | 'empty' | 'notfound' | 'region' | 'withdrawn';
 
 export class LoadError extends Error {
   kind: LoadErrorKind;
@@ -29,6 +29,9 @@ async function getJson<T>(url: string, timeout = TIMEOUT_MS): Promise<T> {
   }
   clearTimeout(timer);
   if (res.status === 404) throw new LoadError('notfound');
+  // 配信地域外（451）・公開停止（410）は、再試行しても変わらない
+  if (res.status === 451) throw new LoadError('region');
+  if (res.status === 410) throw new LoadError('withdrawn');
   if (!res.ok) throw new LoadError('server', `HTTP ${res.status}`);
   try {
     return (await res.json()) as T;
@@ -103,4 +106,6 @@ export const ERROR_TEXT: Record<LoadErrorKind, string> = {
   broken: 'データを読み取れませんでした。',
   empty: '読める作品が見つかりませんでした。',
   notfound: 'この作品は見つかりませんでした。',
+  region: 'SEREALは現在、日本国内向けに提供しています。お住まいの地域では作品を表示できません。',
+  withdrawn: 'この作品は公開を停止しています。',
 };

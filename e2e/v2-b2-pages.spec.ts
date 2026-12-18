@@ -156,6 +156,8 @@ test.describe('v2 B2 ページ群', () => {
 
   test('アプリ内の /works リンク（sereal:navigate も）で移動できる', async ({ page }) => {
     await page.goto('/about');
+    // 画面ができて（イベントを受け取る準備ができて）から送る
+    await expect(page.getByRole('heading', { level: 1, name: 'SEREALについて' })).toBeVisible();
     await page.evaluate(() => window.dispatchEvent(new CustomEvent('sereal:navigate', { detail: { path: '/works' } })));
     await expect(page).toHaveURL(/\/works$/);
     await page.goBack();

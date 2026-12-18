@@ -1,11 +1,12 @@
 import { PageShell } from './PageShell';
+import { LegalLinks } from './LegalPages';
 import type { Author } from './types';
 import type { PageWork } from './lib';
 
 const ISSUES = 'https://github.com/Kou708/sereal/issues';
 
 /** SEREALについて。何ができるか・出典とライセンス・プライバシー・連絡先を事実だけで短く */
-export function AboutPage({ works, authors, onBack }: { works: PageWork[]; authors: Author[]; onBack: () => void }) {
+export function AboutPage({ works, authors, onBack, onNavigate }: { works: PageWork[]; authors: Author[]; onBack: () => void; onNavigate: (path: string) => void }) {
   const authorCount = authors.length > 0 ? authors.length : new Set(works.map((w) => w.author)).size;
   const credited = authors.filter((a) => a.portrait);
   return (
@@ -28,7 +29,7 @@ export function AboutPage({ works, authors, onBack }: { works: PageWork[]; autho
         <ul className="pg-list">
           <li>
             作品本文は、著作権の保護期間が満了した作品で、<a href="https://www.aozora.gr.jp/" target="_blank" rel="noopener noreferrer">青空文庫</a>
-            の公開ファイルを元にしています。入力・校正は青空文庫の作業者によるものです。底本や作業者、元ファイルへのリンク、このサイトでの加工内容は、各作品の「出典」で確認できます。
+            の公開ファイルを元にしています。入力・校正は青空文庫の作業者によるものです。底本や作業者、元ファイルへのリンク、このサイトでの加工内容は、各作品の「作品情報・出典」で確認できます。作品は日本国内向けに配信しています。
           </li>
           <li>
             青空文庫の書誌データは
@@ -86,6 +87,9 @@ export function AboutPage({ works, authors, onBack }: { works: PageWork[]; autho
           へお寄せください（別タブで開きます）。
         </p>
       </section>
+
+      <h2 className="pg-h2">規約とポリシー</h2>
+      <LegalLinks current="about" onNavigate={onNavigate} />
     </PageShell>
   );
 }

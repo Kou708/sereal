@@ -47,6 +47,8 @@ export interface Work {
   chapters: Chapter[];
   blocks: Block[];
   source: SourceInfo;
+  /** 作品ごとの権利情報（本文を含まない。data/rights/registry.json と同じ内容） */
+  rights?: RightsRecord;
 }
 
 export interface WorkSummary {
@@ -105,4 +107,121 @@ export interface AuthorIndex {
   version: number;
   generatedAt: string;
   authors: Author[];
+}
+
+/**
+ * 作品ごとの権利情報。
+ * - status が 'cleared' の作品だけが配信対象（manifest に載り、Worker が本文を返す）。
+ * - 'excluded' は確認の結果、収録しない作品。'pending' は確認が終わっていない作品。'suspended' は公開停止中。
+ */
+export type RightsStatus = 'cleared' | 'excluded' | 'pending' | 'suspended';
+
+export interface RightsCheck {
+  id: string;
+  label: string;
+  ok: boolean;
+  detail: string;
+}
+
+export interface RightsPerson {
+  personId: string;
+  name: string;
+  /** 青空文庫の役割フラグ（著者・翻訳者・編者・校訂者など） */
+  role: string;
+  born: string;
+  died: string;
+  /** 青空文庫の人物著作権フラグ（「なし」「あり」） */
+  copyrightFlag: string;
+}
+
+export interface Teihon {
+  title: string;
+  publisher: string;
+  firstEdition: string;
+  inputEdition: string;
+  proofEdition: string;
+  parentTitle: string;
+  parentPublisher: string;
+  parentFirstEdition: string;
+}
+
+export interface ProcessingEntry {
+  /** 加工した日時（ISO 8601） */
+  at: string;
+  tool: string;
+  /** 表示用データの sha256（同じなら加工結果は変わっていない） */
+  displaySha256: string;
+  steps: string[];
+}
+
+export interface RightsRecord {
+  /** SEREAL の作品ID（aozora-<青空文庫の作品ID>） */
+  id: string;
+  aozoraWorkId: number;
+  title: string;
+  /** 著作者名 */
+  author: string;
+  /** 著作者の没年月日（青空文庫の作家データ） */
+  authorDied: string;
+  persons: RightsPerson[];
+  translator: { present: boolean; names: string[] };
+  /** 原著の言語。翻訳作品・原題のある作品は対象外 */
+  originalLanguage: 'ja' | 'unknown';
+  copyright: {
+    /** 日本での著作権の状態 */
+    state: 'expired' | 'protected' | 'unknown';
+    /** 青空文庫の作品著作権フラグ（「なし」「あり」） */
+    workFlag: string;
+    detail: string;
+  };
+  commercialUse: { allowed: boolean; basis: string; basisUrl: string };
+  /** 配信可能地域（ISO 3166-1 alpha-2） */
+  regions: string[];
+  status: RightsStatus;
+  /** status の理由（除外・停止の理由、停止の日時と依頼元など） */
+  statusNote: string;
+  /** 権利確認日（ISO 8601） */
+  checkedAt: string;
+  checkedBy: string;
+  checks: RightsCheck[];
+  /** 権利確認の根拠URL */
+  evidence: { label: string; url: string }[];
+  teihon: Teihon[];
+  inputBy: string;
+  proofBy: string;
+  files: {
+    cardUrl: string;
+    xhtmlUrl: string;
+    /** 青空文庫での公開日（ファイル作成日） */
+    aozoraPublished: string;
+    /** 青空文庫での最終更新日 */
+    aozoraUpdated: string;
+    xhtmlUpdated: string;
+    xhtmlRevisions: string;
+  };
+  /** 取得した原文（改変せず非公開の保管領域に保存） */
+  original: {
+    url: string;
+    fetchedAt: string;
+    sha256: string;
+    bytes: number;
+    encoding: string;
+    storageKey: string;
+    cardSha256: string;
+    cardStorageKey: string;
+  } | null;
+  /** 表示用データ（原文とは別に保存）。title・author は本文ファイルの表記（作品一覧CSVと字体が異なることがある） */
+  display: { sha256: string; storageKey: string; title: string; author: string } | null;
+  /** 原文の加工履歴（新しいものが後） */
+  processing: ProcessingEntry[];
+  /** 本文の由来。'original' は原文のみ（AIの生成文を含まない） */
+  textOrigin: 'original';
+}
+
+/** 配信可否の一覧（非公開領域の manifest.json）。Worker はここにある cleared の作品だけを返す */
+export interface WorksManifest {
+  version: 1;
+  generatedAt: string;
+  indexKey: string;
+  works: Record<string, { status: RightsStatus; regions: string[]; displayKey: string; displaySha256: string; title: string; author: string }>;
 }

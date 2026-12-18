@@ -4,24 +4,29 @@
  *   npm run import:works            キャッシュがあれば再利用（ネットワークに出ない）
  *   npm run import:works -- --refresh   公式サイトへ条件付きGETで差分確認（低頻度で実行すること）
  *
- * 許可リスト scripts/aozora/allowlist.json の作品だけを対象に、図書カードと XHTML を取得し、
- * 権利確認・パース・照合を行って public/data/v1/ と data/ に書き出す。
+ * 許可リスト scripts/aozora/allowlist.json の作品だけを対象に、作品一覧CSV・図書カード・XHTML を取得し、
+ * 作品ごとの権利確認（scripts/aozora/rights.ts）・パース・照合を行う。
+ *  - 原文（取得したバイト列そのもの）: .works/raw/        … Git に含めない。R2 の raw/ に保管
+ *  - 表示用データ:                    .works/display/v1/ … Git に含めない。R2 の display/v1/ から Worker が配信
+ *  - 権利情報（本文なし）:            data/rights/registry.json … Git で管理
+ *  - 配信可否の一覧:                  .works/manifest.json … R2 に置き、Worker が参照
  */
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { parseAozoraXhtml, independentParentText } from './aozora/parse.ts';
 import { authorIdOf, publishedYear, readPerson } from './authors/card.ts';
 import { countChars, minutesFor, parentText } from '../src/shared/text.ts';
-import type { Block, Work, WorkIndex, WorkSummary } from '../src/shared/types.ts';
+import type { Block, RightsRecord, Work, WorkIndex, WorkSummary } from '../src/shared/types.ts';
+import { assessRights, CSV_URL, parseCsv, publishable, rowsForWork, RULE_URL, type CsvRow } from './aozora/rights.ts';
+import { DISPLAY_DIR, RAW_DIR, REGISTRY_PATH, ROOT, WORKS_DIR } from './paths.ts';
+import { writeManifest } from './works-manifest.ts';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = join(ROOT, '.cache', 'aozora');
-const OUT = join(ROOT, 'public', 'data', 'v1');
 const DATA = join(ROOT, 'data');
 const REFRESH = process.argv.includes('--refresh');
-const ALLOWED_PREFIX = 'https://www.aozora.gr.jp/cards/';
+const ALLOWED_PREFIXES = ['https://www.aozora.gr.jp/cards/', CSV_URL];
 const UA = 'SEREAL-importer (low-frequency, cached)';
 
 interface AllowItem {
@@ -45,7 +50,7 @@ const sha256 = (b: Buffer | string) => createHash('sha256').update(b).digest('he
 let lastFetch = 0;
 
 async function fetchCached(url: string): Promise<{ body: Buffer; meta: CacheMeta; fromCache: boolean }> {
-  if (!url.startsWith(ALLOWED_PREFIX)) throw new Error(`許可外のURL: ${url}`);
+  if (!ALLOWED_PREFIXES.some((p) => url.startsWith(p))) throw new Error(`許可外のURL: ${url}`);
   mkdirSync(CACHE, { recursive: true });
   const key = sha256(url).slice(0, 24);
   const bodyPath = join(CACHE, `${key}.bin`);
@@ -78,45 +83,6 @@ async function fetchCached(url: string): Promise<{ body: Buffer; meta: CacheMeta
   return { body, meta, fromCache: false };
 }
 
-/** 図書カード（UTF-8）から権利判断に必要な項目を読む */
-function readCard(html: string) {
-  const text = html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
-  const pick = (label: string, next: string) => new RegExp(`${label}：\\s*(.*?)\\s*${next}`).exec(text)?.[1]?.trim() ?? '';
-  const personPart = text.split('作家データ').slice(1).join('作家データ');
-  const roles = [...personPart.matchAll(/分類：\s*(\S+)/g)].map((m) => m[1]);
-  const died = [...personPart.matchAll(/没年：\s*(\S+)/g)].map((m) => m[1]);
-  return {
-    copyrightAlive: text.includes('著作権存続'),
-    firstPublication: pick('初出', '文字遣い種別'),
-    kana: pick('文字遣い種別', '(?:備考|作家データ)'),
-    roles,
-    died,
-  };
-}
-
-/**
- * 権利判断:
- *  - 日本: 図書カードに「著作権存続」の表示がなく、関与者が著者のみで、著者の没年から保護期間が満了していること。
- *  - 配信先(米国のCDN/GitHub): 著者が1945年以前に没している(1996年1月1日時点で日本で保護終了→URAAで回復しない)か、
- *    初出が1930年以前(米国で公有)であること。どちらも満たさない作品は保留。
- */
-function judgeRights(card: ReturnType<typeof readCard>) {
-  const reasons: string[] = [];
-  if (card.copyrightAlive) return { ok: false, reasons: ['図書カードに著作権存続の表示'] };
-  if (card.roles.length === 0 || card.roles.some((r) => r !== '著者')) return { ok: false, reasons: [`著者以外の関与者(${card.roles.join(',')})の権利未確認`] };
-  const deathYear = Math.max(...card.died.map((d) => Number(d.slice(0, 4))));
-  if (!Number.isFinite(deathYear)) return { ok: false, reasons: ['没年が確認できない'] };
-  // 日本: 没後50年（2018年12月30日の延長前に満了）または没後70年
-  const jpExpired = deathYear <= 1967 || deathYear + 70 < new Date().getFullYear();
-  if (!jpExpired) return { ok: false, reasons: [`没年${deathYear}: 日本で保護期間中`] };
-  reasons.push(`日本: 著者没年${deathYear}年、保護期間満了。図書カードに著作権存続の表示なし。関与者は著者のみ`);
-  const pubYear = Number(/(1[89]\d\d)/.exec(card.firstPublication)?.[1] ?? NaN);
-  if (deathYear <= 1945) reasons.push(`米国: 著者没年${deathYear}年のため1996年時点で日本で保護終了（URAAによる回復対象外）`);
-  else if (Number.isFinite(pubYear) && pubYear <= 1930) reasons.push(`米国: 初出${pubYear}年（1930年以前の発行）で公有`);
-  else return { ok: false, reasons: [`米国での権利状態が確認できない（没年${deathYear}、初出${card.firstPublication || '記載なし'}）`] };
-  return { ok: true, reasons };
-}
-
 function openingOf(blocks: Block[]): Block[] {
   const out: Block[] = [];
   let chars = 0;
@@ -128,42 +94,92 @@ function openingOf(blocks: Block[]): Block[] {
   return out;
 }
 
+/** 作家別作品一覧CSV（拡張版）を取得して読む。zip は unzip コマンドで展開する */
+async function loadCsv(): Promise<CsvRow[]> {
+  const zip = await fetchCached(CSV_URL);
+  const dir = join(CACHE, 'csv');
+  mkdirSync(dir, { recursive: true });
+  const zipPath = join(dir, 'list.zip');
+  writeFileSync(zipPath, zip.body);
+  const csv = execFileSync('unzip', ['-p', zipPath, 'list_person_all_extended_utf8.csv'], { maxBuffer: 64 * 1024 * 1024 }).toString('utf8');
+  console.log(`作品一覧CSV: 取得 ${zip.meta.fetchedAt}${zip.fromCache ? '（キャッシュ）' : ''} sha256=${zip.meta.sha256.slice(0, 16)}`);
+  return parseCsv(csv);
+}
+
+function readRegistry(): Map<string, RightsRecord> {
+  if (!existsSync(REGISTRY_PATH)) return new Map();
+  const list = JSON.parse(readFileSync(REGISTRY_PATH, 'utf8')) as { works: RightsRecord[] };
+  return new Map(list.works.map((r) => [r.id, r]));
+}
+
 async function main() {
   const allow: { works: AllowItem[] } = JSON.parse(readFileSync(join(ROOT, 'scripts/aozora/allowlist.json'), 'utf8'));
-  rmSync(join(OUT, 'works'), { recursive: true, force: true });
-  mkdirSync(join(OUT, 'works'), { recursive: true });
+  const now = new Date().toISOString();
+  const prevRegistry = readRegistry();
+  rmSync(DISPLAY_DIR, { recursive: true, force: true });
+  mkdirSync(join(DISPLAY_DIR, 'works'), { recursive: true });
   mkdirSync(DATA, { recursive: true });
+  const csvRows = await loadCsv();
   const summaries: WorkSummary[] = [];
+  const records: RightsRecord[] = [];
   const log: Record<string, unknown>[] = [];
   const held: Record<string, unknown>[] = [];
   for (const item of allow.works) {
     const id = `aozora-${item.workId}`;
+    const prev = prevRegistry.get(id);
     const history: string[] = [];
     try {
       const card = await fetchCached(item.cardUrl);
       const cardHtml = card.body.toString('utf8');
-      const fileName = item.xhtmlUrl.split('/').pop()!;
-      if (!cardHtml.includes(`./files/${fileName}`)) throw new Error(`図書カードに ${fileName} へのリンクがない`);
       history.push(`図書カード取得 ${card.meta.fetchedAt}${card.fromCache ? '（キャッシュ）' : ''} sha256=${card.meta.sha256.slice(0, 16)}`);
-      const info = readCard(cardHtml);
       const person = readPerson(cardHtml);
       if (!person) throw new Error('図書カードに作家データ（人物ID）がない');
       const authorId = authorIdOf(person.personId);
-      const published = publishedYear(info.firstPublication);
-      const rights = judgeRights(info);
-      if (!rights.ok) {
-        held.push({ id, title: item.title, author: item.author, reason: rights.reasons.join(' / '), cardUrl: item.cardUrl });
-        console.log(`保留 ${item.title}: ${rights.reasons.join(' / ')}`);
+      const rows = rowsForWork(csvRows, item.workId);
+      const assessed = assessRights({ id, workId: item.workId, cardUrl: item.cardUrl, xhtmlUrl: item.xhtmlUrl, cardHtml, csvRows: rows, now });
+      const record: RightsRecord = { ...assessed, original: null, display: null, processing: prev?.processing ?? [] };
+      // 運営者が公開停止にした作品は、取り込み直しても停止のまま（解除は scripts/takedown.ts --restore）
+      if (prev?.status === 'suspended') {
+        record.status = 'suspended';
+        record.statusNote = prev.statusNote;
+      }
+      if (assessed.status !== 'cleared') {
+        records.push(record);
+        held.push({ id, title: item.title, author: item.author, reason: `権利確認: ${assessed.statusNote}`, cardUrl: item.cardUrl });
+        console.log(`除外 ${item.title}: ${assessed.statusNote}`);
         continue;
       }
+      const firstPublication = rows[0]?.['初出'] ?? '';
+      const kana = rows[0]?.['文字遣い種別'] ?? '';
+      const published = publishedYear(firstPublication);
       const file = await fetchCached(item.xhtmlUrl);
       const head = file.body.subarray(0, 200).toString('latin1');
       const enc = /encoding="([^"]+)"/.exec(head)?.[1] ?? 'Shift_JIS';
       const html = new TextDecoder(enc.toLowerCase() === 'shift_jis' ? 'shift_jis' : enc, { fatal: true }).decode(file.body);
       history.push(`XHTML取得 ${file.meta.fetchedAt}${file.fromCache ? '（キャッシュ）' : ''} ${enc} sha256=${file.meta.sha256.slice(0, 16)}`);
+      // 原文は取得したバイト列のまま保管する（表示用データとは別の場所）
+      const fileName = item.xhtmlUrl.split('/').pop()!;
+      const rawKey = `raw/aozora/${item.workId}/${fileName}`;
+      const cardKey = `raw/aozora/${item.workId}/card${item.workId}.html`;
+      mkdirSync(join(RAW_DIR, 'aozora', String(item.workId)), { recursive: true });
+      writeFileSync(join(WORKS_DIR, rawKey), file.body);
+      writeFileSync(join(WORKS_DIR, cardKey), card.body);
+      record.original = {
+        url: item.xhtmlUrl,
+        fetchedAt: file.meta.fetchedAt,
+        sha256: file.meta.sha256,
+        bytes: file.body.length,
+        encoding: enc,
+        storageKey: rawKey,
+        cardSha256: card.meta.sha256,
+        cardStorageKey: cardKey,
+      };
       const parsed = parseAozoraXhtml(html);
       const blocking = parsed.issues;
       if (blocking.length) {
+        record.status = 'pending';
+        record.statusNote = '表示用データへの変換に未対応の要素がある';
+        records.push(record);
         held.push({ id, title: item.title, author: item.author, reason: `未対応要素: ${blocking.slice(0, 5).map((i) => `${i.kind}(${i.detail})`).join(', ')}${blocking.length > 5 ? ` ほか${blocking.length - 5}件` : ''}`, cardUrl: item.cardUrl });
         console.log(`保留 ${item.title}: ${blocking.length} issues`, blocking.slice(0, 3));
         continue;
@@ -171,6 +187,9 @@ async function main() {
       const parent = parentText(parsed.blocks);
       const indep = independentParentText(html).replace(/[ \t]/g, '');
       if (parent.replace(/[ \t]/g, '') !== indep) {
+        record.status = 'pending';
+        record.statusNote = '表示用データの親文字列が原文と一致しない';
+        records.push(record);
         held.push({ id, title: item.title, author: item.author, reason: '親文字列が原資料と一致しない', cardUrl: item.cardUrl });
         console.log(`保留 ${item.title}: 照合不一致`);
         continue;
@@ -180,6 +199,13 @@ async function main() {
       if (parsed.gaijiCount) history.push(`外字${parsed.gaijiCount}箇所をUnicodeへ置換`);
       if (parsed.droppedNotes.length) history.push(`入力者注（字句を変えないもの）を除去: ${[...new Set(parsed.droppedNotes)].join('、')}`);
       history.push('親文字列を独立抽出と照合: 一致');
+      const processing = [
+        'XHTMLの本文領域のみを構造化データ（段落・見出し・ルビ・傍点）へ変換',
+        '空行の連続を余白として保持し、作品冒頭と末尾の空行を除去',
+        ...(parsed.droppedNotes.length ? ['入力者注のうち字句を変えないもの（レイアウト指定・「ママ」注記）を除去'] : []),
+        ...(parsed.gaijiCount ? [`外字画像（JIS X 0213 第3・第4水準）${parsed.gaijiCount}箇所を、注記の面区点番号に対応するUnicode文字へ置換`] : []),
+        '字句の変更・現代語化・要約・改行の追加は行っていない',
+      ];
       const chars = countChars(parent);
       const work: Work = {
         id,
@@ -200,19 +226,31 @@ async function main() {
           fetchedAt: file.meta.fetchedAt,
           sha256: file.meta.sha256,
           encoding: enc,
-          firstPublication: info.firstPublication,
-          kana: info.kana,
-          processing: [
-            'XHTMLの本文領域のみを構造化データ（段落・見出し・ルビ・傍点）へ変換',
-            '空行の連続を余白として保持し、作品冒頭と末尾の空行を除去',
-            ...(parsed.droppedNotes.length ? ['入力者注のうち字句を変えないもの（レイアウト指定・「ママ」注記）を除去'] : []),
-            ...(parsed.gaijiCount ? [`外字画像（JIS X 0213 第3・第4水準）${parsed.gaijiCount}箇所を、注記の面区点番号に対応するUnicode文字へ置換`] : []),
-            '字句の変更・現代語化・要約・改行の追加は行っていない',
-          ],
+          firstPublication,
+          kana,
+          processing,
         },
       };
-      const path = `/data/v1/works/${id}.json`;
-      writeFileSync(join(ROOT, 'public', path), JSON.stringify(work));
+      // 加工結果（rights を除いた表示用データ）が前回と同じなら加工履歴は増やさない
+      const displaySha = sha256(JSON.stringify(work));
+      const last = record.processing.at(-1);
+      if (!last || last.displaySha256 !== displaySha) {
+        record.processing = [...record.processing, { at: now, tool: 'scripts/import-aozora.ts + scripts/aozora/parse.ts', displaySha256: displaySha, steps: processing }];
+      }
+      const displayKey = `display/v1/works/${id}.json`;
+      record.display = { sha256: displaySha, storageKey: displayKey, title: work.title, author: work.author };
+      const check = publishable(record);
+      if (!check.ok) {
+        record.status = record.status === 'suspended' ? 'suspended' : 'pending';
+        record.statusNote = record.statusNote || `公開に必要な情報が欠けている: ${check.missing.join('、')}`;
+      }
+      records.push(record);
+      if (record.status !== 'cleared') {
+        held.push({ id, title: item.title, author: item.author, reason: `${record.status}: ${record.statusNote}`, cardUrl: item.cardUrl });
+        console.log(`非公開 ${item.title}: ${record.status} ${record.statusNote}`);
+        continue;
+      }
+      writeFileSync(join(WORKS_DIR, displayKey), JSON.stringify({ ...work, rights: record }));
       summaries.push({
         id,
         title: work.title,
@@ -224,7 +262,7 @@ async function main() {
         hasChapters: work.chapters.length > 0,
         opening: openingOf(work.blocks),
         head: parent.replace(/^[\s\u3000]+/, '').slice(0, 140),
-        path,
+        path: `/data/v1/works/${id}.json`,
       });
       log.push({
         id,
@@ -238,11 +276,9 @@ async function main() {
         fileSha256: file.meta.sha256,
         parentSha256: sha256(parent),
         parentChars: chars,
-        firstChars: parent.slice(0, 30),
-        lastChars: parent.slice(-30),
-        firstPublication: info.firstPublication,
-        kana: info.kana,
-        rights: rights.reasons,
+        firstPublication,
+        kana,
+        rights: record.checks.map((c) => `${c.ok ? '○' : '×'} ${c.label}: ${c.detail}`),
         history,
       });
       console.log(`採用 ${work.title} / ${work.author} ${chars}字 ${work.minutes}分`);
@@ -251,11 +287,14 @@ async function main() {
       console.log(`保留 ${item.title}: ${(e as Error).message}`);
     }
   }
-  const index: WorkIndex = { version: 1, generatedAt: new Date().toISOString(), works: summaries };
-  writeFileSync(join(OUT, 'index.json'), JSON.stringify(index));
-  writeFileSync(join(DATA, 'import-log.json'), JSON.stringify({ generatedAt: index.generatedAt, source: 'https://www.aozora.gr.jp/', rule: 'https://www.aozora.gr.jp/guide/kijyunn.html', works: log }, null, 2));
+  const index: WorkIndex = { version: 1, generatedAt: now, works: summaries };
+  writeFileSync(join(DISPLAY_DIR, 'index.json'), JSON.stringify(index));
+  mkdirSync(dirname(REGISTRY_PATH), { recursive: true });
+  writeFileSync(REGISTRY_PATH, JSON.stringify({ version: 1, generatedAt: now, note: '作品ごとの権利情報。本文は含まない。status が cleared の作品だけが配信される', works: records }, null, 2) + '\n');
+  writeManifest(records);
+  writeFileSync(join(DATA, 'import-log.json'), JSON.stringify({ generatedAt: now, source: 'https://www.aozora.gr.jp/', rule: RULE_URL, works: log }, null, 2));
   writeFileSync(join(DATA, 'held.json'), JSON.stringify(held, null, 2));
-  console.log(`採用 ${summaries.length} 作品 / ${new Set(summaries.map((s) => s.author)).size} 作家、保留 ${held.length}`);
+  console.log(`採用 ${summaries.length} 作品 / ${new Set(summaries.map((s) => s.author)).size} 作家、非公開 ${held.length}`);
 }
 
 main().catch((e) => {

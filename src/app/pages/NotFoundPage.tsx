@@ -1,9 +1,35 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { LoadError, loadWork } from '../../lib/data';
 
 /** 見つからないときの画面。発見画面とさがすへ戻れる */
-export function NotFoundPage({ what, onFeed, onWorks }: { what: string; onFeed: () => void; onWorks: () => void }) {
+export function NotFoundPage({ what, onFeed, onWorks, workId }: { what: string; onFeed: () => void; onWorks: () => void; workId?: string }) {
   const h = useRef<HTMLHeadingElement>(null);
+  const [withdrawn, setWithdrawn] = useState(false);
   useEffect(() => h.current?.focus({ preventScroll: true }), []);
+  // 作品一覧に無い作品は、公開停止中かどうかを確かめる（停止中なら 410 が返る）
+  useEffect(() => {
+    if (!workId || !/^[A-Za-z0-9_-]+$/.test(workId)) return;
+    loadWork(`/data/v1/works/${workId}.json`).catch((e: unknown) => {
+      if (e instanceof LoadError && e.kind === 'withdrawn') setWithdrawn(true);
+    });
+  }, [workId]);
+  if (withdrawn) {
+    return (
+      <main className="state pg-nf">
+        <span className="pg-mark">SEREAL</span>
+        <h1 tabIndex={-1}>この作品は公開を停止しています</h1>
+        <p>権利者からの申し出などにより、この作品の本文は表示できません。</p>
+        <div className="row">
+          <a className="btn pg-btn" href="/" onClick={(e) => (e.preventDefault(), onFeed())}>
+            冒頭を読む
+          </a>
+          <a className="btn pg-btn" href="/works" onClick={(e) => (e.preventDefault(), onWorks())}>
+            さがす
+          </a>
+        </div>
+      </main>
+    );
+  }
   return (
     <main className="state pg-nf">
       <span className="pg-mark">SEREAL</span>

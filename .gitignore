@@ -20,3 +20,7 @@ SPEC.md
 .DS_Store
 .embed/
 !public/portraits/*.webp
+# 作品の本文（原文・表示用データ）は Git に含めない。R2 の非公開バケットで管理する
+/.works/
+/public/data/v1/works/
+/public/data/v1/index.json

@@ -403,3 +403,45 @@
   margin-left: 8px;
   padding: 0;
 }
+
+/* 規約・ポリシー */
+.pg-draft {
+  margin: 4px 0 16px !important;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--sub);
+  font-size: 14px;
+}
+.pg-meta {
+  color: var(--sub);
+  font-size: 13px;
+}
+.pg-dl {
+  margin: 12px 0;
+  display: grid;
+  gap: 8px;
+}
+.pg-dl > div {
+  display: grid;
+  grid-template-columns: 11em 1fr;
+  gap: 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.pg-dl dt {
+  font-weight: 600;
+}
+.pg-dl dd {
+  margin: 0;
+  color: var(--sub);
+}
+@media (max-width: 480px) {
+  .pg-dl > div {
+    grid-template-columns: 1fr;
+  }
+}
+.pg-legal-nav {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import commentsJson from '../../public/data/v1/comments-demo.json';
-import indexJson from '../../public/data/v1/index.json';
+import commentsJson from '../public/data/v1/comments-demo.json';
+import { displayIndex, displayWork } from './helpers/works';
 
-// デモ用コメントの整合性検証。作品本文は public/data/v1/works/*.json を読み込む。
+// デモ用コメントの整合性検証。作品本文は .works/display/v1/（Git に含めない。npm run import:works で生成）を読む。
 interface DemoComment {
   id: string;
   workId: string;
@@ -23,17 +23,14 @@ type WorkFile = { id: string; blocks: Blk[] };
 type IndexWork = { id: string; title: string; author: string; opening: Blk[] };
 
 const doc = commentsJson as unknown as DemoComments;
-const works = (indexJson as unknown as { works: IndexWork[] }).works;
-const workFiles = import.meta.glob('../../public/data/v1/works/*.json', {
-  eager: true,
-  import: 'default',
-}) as Record<string, WorkFile>;
+const works = displayIndex().works as unknown as IndexWork[];
+const workFiles = Object.fromEntries(works.map((w) => [w.id, displayWork(w.id) as unknown as WorkFile])) as Record<string, WorkFile>;
 
 const blockText = (b: Blk): string => (b.c ?? []).map((x) => x.s ?? x.b ?? '').join('');
 const fullText = new Map<string, string>();
 for (const f of Object.values(workFiles)) fullText.set(f.id, f.blocks.map(blockText).join(''));
 
-const NOTE = 'デモ用のサンプルコメントです。実在の読者の投稿ではありません。';
+const NOTE = 'デモ用にAIで作成したサンプルコメントです。実在の読者の投稿でも、原著者の文章でもありません。';
 
 // 作品ごとの結末・終盤語（spoiler:false のコメントには含めない）
 const ENDING_WORDS: Record<string, string[]> = {

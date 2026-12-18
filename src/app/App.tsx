@@ -15,6 +15,7 @@ import { useStore } from './useStore';
 import { WorksPage } from './pages/WorksPage';
 import { AuthorPage } from './pages/AuthorPage';
 import { AboutPage } from './pages/AboutPage';
+import { LegalLinks, LegalPage, LEGAL_TITLES, legalKeyOf, type LegalKey } from './pages/LegalPages';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { lookupOf, resolveAuthor, type PageWork } from './pages/lib';
 import type { Author } from './pages/types';
@@ -27,6 +28,7 @@ type Route =
   | { v: 'works'; fromApp: boolean }
   | { v: 'author'; id: string; fromApp: boolean }
   | { v: 'about'; fromApp: boolean }
+  | { v: 'legal'; page: LegalKey; fromApp: boolean }
   | { v: 'notfound' };
 
 interface HState {
@@ -47,6 +49,8 @@ function pageRoute(path: string, fromApp: boolean): Route | null {
   if (path === '/shelf' || path === '/shelf/') return { v: 'shelf', fromApp };
   if (path === '/works' || path === '/works/') return { v: 'works', fromApp };
   if (path === '/about' || path === '/about/') return { v: 'about', fromApp };
+  const lk = legalKeyOf(path);
+  if (lk) return { v: 'legal', page: lk, fromApp };
   const m = /^\/authors\/([^/]+)\/?$/.exec(path);
   if (m) {
     try {
@@ -219,6 +223,7 @@ export function App() {
     } else if (route.v === 'shelf') document.title = `本棚｜${BRAND}`;
     else if (route.v === 'works') document.title = `さがす｜${BRAND}`;
     else if (route.v === 'about') document.title = `SEREALについて｜${BRAND}`;
+    else if (route.v === 'legal') document.title = `${LEGAL_TITLES[route.page]}｜${BRAND}`;
     else if (route.v === 'author') document.title = authorPage ? `${authorPage.name}｜${BRAND}` : authorsLoaded ? `見つかりません｜${BRAND}` : BRAND;
     else if (route.v === 'notfound') document.title = `見つかりません｜${BRAND}`;
     else document.title = BRAND;
@@ -303,7 +308,7 @@ export function App() {
   }, []);
   const openShelf = () => navigate('/shelf');
   const pageBack = () => {
-    if ((route.v === 'shelf' || route.v === 'works' || route.v === 'author' || route.v === 'about') && route.fromApp) history.back();
+    if ((route.v === 'shelf' || route.v === 'works' || route.v === 'author' || route.v === 'about' || route.v === 'legal') && route.fromApp) history.back();
     else goFeedAt(idx);
   };
 
@@ -359,6 +364,19 @@ export function App() {
 
   const closeSheet = useCallback(() => setSheet(null), []);
 
+  // 規約・ポリシーのページは作品データなしで表示する（配信地域外や読み込み失敗のときも読める）
+  if (route.v === 'legal') {
+    return <LegalPage page={route.page} workCount={index ? index.works.length : null} onBack={pageBack} onNavigate={navigate} />;
+  }
+  if (error === 'region') {
+    return (
+      <main className="state" role="alert">
+        <h1>日本国内向けのサービスです</h1>
+        <p>{ERROR_TEXT.region}</p>
+        <LegalLinks current="about" onNavigate={navigate} />
+      </main>
+    );
+  }
   if (error) {
     return (
       <div className="state" role="alert">
@@ -419,12 +437,12 @@ export function App() {
         />
       )}
       {(route.v === 'notfound' || (route.v === 'read' && !readWork) || (route.v === 'author' && !authorPage)) && (
-        <NotFoundPage what={route.v === 'author' ? '作家' : route.v === 'notfound' ? 'ページ' : '作品'} onFeed={() => goFeedAt(idx)} onWorks={() => navigate('/works')} />
+        <NotFoundPage what={route.v === 'author' ? '作家' : route.v === 'notfound' ? 'ページ' : '作品'} workId={route.v === 'read' ? route.id : undefined} onFeed={() => goFeedAt(idx)} onWorks={() => navigate('/works')} />
       )}
       {route.v === 'shelf' && <Shelf works={works} onBack={pageBack} onOpen={openFromShelf} persistent={store.persistent} onToast={showToast} onNavigate={navigate} />}
       {route.v === 'works' && <WorksPage works={workList} lookup={lookup} onBack={pageBack} onOpen={openFromShelf} />}
       {route.v === 'author' && authorPage && <AuthorPage r={authorPage} onBack={pageBack} onOpen={openFromShelf} />}
-      {route.v === 'about' && <AboutPage works={workList} authors={authorList} onBack={pageBack} />}
+      {route.v === 'about' && <AboutPage works={workList} authors={authorList} onBack={pageBack} onNavigate={navigate} />}
       {sheet?.kind === 'settings' && <SettingsSheet onClose={closeSheet} opener={opener.current} />}
       {sheet?.kind === 'toc' && (
         <Sheet title="目次" onClose={closeSheet} opener={opener.current}>

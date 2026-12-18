@@ -25,7 +25,9 @@ export default defineConfig({
   webServer: process.env.E2E_BASE_URL
     ? undefined
     : {
-        command: `npx wrangler dev${process.env.E2E_WRANGLER_CONFIG ? ` -c ${process.env.E2E_WRANGLER_CONFIG}` : ''} --port ${PORT} --ip 127.0.0.1 --log-level warn`,
+        // 作品データ（.works/、npm run import:works で生成）をローカルの R2 に入れてから起動する。
+        // ENVIRONMENT=test のときだけ、試験用ヘッダーで国を指定できる（既定は JP）
+        command: `npm run works:seed && npx wrangler dev${process.env.E2E_WRANGLER_CONFIG ? ` -c ${process.env.E2E_WRANGLER_CONFIG}` : ''} --port ${PORT} --ip 127.0.0.1 --log-level warn --var ENVIRONMENT:test`,
         url: `${BASE}/api/health`,
         reuseExistingServer: !process.env.CI,
         timeout: 120_000,

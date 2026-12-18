@@ -1,30 +1,25 @@
 /**
  * SEREAL Worker
  * - HTMLルート（/、/shelf、/read/:id）に、JavaScript実行前から作品別のメタ情報とスケルトンを入れて返す
- * - 静的アセット（本文JSON、推薦データ、OG画像）は ASSETS から配信
+ * - 作品の本文（作品一覧・全文）は非公開の R2 から、権利確認済み・配信地域内のリクエストにだけ返す（works.ts）
+ * - 静的アセット（推薦データ、作家データ、OG画像）は ASSETS から配信
  * - 一般公開の推論APIは持たない。/api/* は health 以外 404
  */
 import type { Block } from '../shared/types';
 import { parentText } from '../shared/text';
+import { availability, countryOf, loadManifest, publishedIndex, serveWorksData, WITHDRAWN_MESSAGE, type WorksEnv } from './works';
 /** 静的アセットのバインディング（Fetcher の必要部分だけ） */
 export interface AssetFetcher {
   fetch(req: Request): Promise<Response>;
 }
 
-export interface Env {
+export interface Env extends WorksEnv {
   ASSETS: AssetFetcher;
   /** 公開先の絶対URL（例: https://sereal.example.workers.dev）。未設定ならリクエストのオリジン */
   SITE_ORIGIN?: string;
   ENVIRONMENT?: string;
   /** デプロイしたコミット（wrangler deploy --var COMMIT:<sha>）。本番とコミットの対応確認用 */
   COMMIT?: string;
-}
-
-interface Meta {
-  id: string;
-  title: string;
-  author: string;
-  lead: string;
 }
 
 /** 共有プレビュー用に冒頭の文を切り出す（親文字のみ。80字を超えたら省略） */
@@ -40,6 +35,15 @@ export function leadOf(blocks: Block[]): string {
 
 const BRAND = 'SEREAL';
 
+/** 規約・ポリシーなどのページ（本文は SPA 側。ここではタイトルとメタ情報だけ） */
+export const LEGAL_PAGES: Record<string, { title: string; desc: string }> = {
+  '/terms': { title: '利用規約', desc: 'SEREALの利用規約' },
+  '/privacy': { title: 'プライバシーポリシー', desc: 'SEREALで扱う情報と、その扱い方' },
+  '/copyright': { title: '著作権と出典', desc: '収録作品の権利確認の方法、出典とクレジット、AIを使った機能との区別' },
+  '/contact': { title: 'お問い合わせ・権利者の方へ', desc: '作品の権利や表示についてのお問い合わせ' },
+  '/legal/commerce': { title: '特定商取引法に基づく表記', desc: '有料サービスを始めるときに記載します' },
+};
+
 const SECURITY_HEADERS: Record<string, string> = {
   'content-security-policy':
     "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'",
@@ -49,7 +53,6 @@ const SECURITY_HEADERS: Record<string, string> = {
   'x-frame-options': 'DENY',
 };
 
-let metaCache: { at: number; map: Map<string, Meta> } | null = null;
 let authorsCache: { at: number; list: AuthorMeta[] | null } | null = null;
 
 interface AuthorMeta {
@@ -113,14 +116,11 @@ async function serviceWorker(env: Env, origin: string): Promise<Response> {
   });
 }
 
-async function worksMeta(env: Env, origin: string): Promise<Map<string, Meta>> {
-  if (metaCache && Date.now() - metaCache.at < 60_000) return metaCache.map;
-  const res = await env.ASSETS.fetch(new Request(`${origin}/data/v1/index.json`));
-  if (!res.ok) throw new Error(`index ${res.status}`);
-  const ix = (await res.json()) as { works: (Omit<Meta, 'lead'> & { opening: Block[] })[] };
-  const map = new Map(ix.works.map((w) => [w.id, { id: w.id, title: w.title, author: w.author, lead: leadOf(w.opening) }]));
-  metaCache = { at: Date.now(), map };
-  return map;
+/** 共有プレビュー用の冒頭（配信地域内のリクエストにだけ使う） */
+async function leadFor(req: Request, env: Env, id: string): Promise<string> {
+  const ix = await publishedIndex(req, env);
+  const w = ix?.works.find((x) => x.id === id);
+  return w ? leadOf(w.opening) : '';
 }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -184,6 +184,9 @@ export default {
       return new Response('Method Not Allowed', { status: 405, headers: { allow: 'GET, HEAD', ...SECURITY_HEADERS } });
     }
 
+    const data = await serveWorksData(req, env, path, SECURITY_HEADERS);
+    if (data) return data;
+
     if (path === '/api/health') return json({ ok: true, service: 'sereal', env: env.ENVIRONMENT ?? 'unknown', commit: env.COMMIT ?? 'unknown' });
     if (path.startsWith('/api/')) return json({ error: 'not_found' }, 404);
 
@@ -205,8 +208,11 @@ export default {
       return new Response(buildRobots(site), { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=3600', ...SECURITY_HEADERS } });
     }
     if (path === '/sitemap.xml') {
-      const [works, authors] = await Promise.all([worksMeta(env, reqOrigin), authorsMeta(env, reqOrigin)]);
-      return new Response(buildSitemap(site, [...works.keys()], (authors ?? []).map((a) => a.id)), {
+      const [m, authors] = await Promise.all([loadManifest(env), authorsMeta(env, reqOrigin)]);
+      const ids = Object.entries(m?.works ?? {})
+        .filter(([, w]) => w.status === 'cleared')
+        .map(([id]) => id);
+      return new Response(buildSitemap(site, ids, (authors ?? []).map((a) => a.id)), {
         headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600', ...SECURITY_HEADERS },
       });
     }
@@ -222,6 +228,14 @@ export default {
       return html(env, reqOrigin, {
         title: t,
         meta: metaTags({ title: t, desc: 'SEREALの出典・ライセンス・プライバシーについて。', url: `${site}/about`, image: `${site}/og/default.png`, type: 'website', imageAlt: BRAND }),
+      });
+    }
+    const legal = LEGAL_PAGES[path.replace(/\/$/, '') || '/'];
+    if (legal) {
+      const t = `${legal.title}｜${BRAND}`;
+      return html(env, reqOrigin, {
+        title: t,
+        meta: metaTags({ title: t, desc: legal.desc, url: `${site}${path.replace(/\/$/, '')}`, image: `${site}/og/default.png`, type: 'website', imageAlt: BRAND }),
       });
     }
     const am = /^\/authors\/([^/]+)\/?$/.exec(path);
@@ -250,17 +264,18 @@ export default {
         }),
       });
     }
-    const m = /^\/read\/([^/]+)\/?$/.exec(path);
-    if (m) {
+    const rm = /^\/read\/([^/]+)\/?$/.exec(path);
+    if (rm) {
       let id: string;
       try {
-        id = decodeURIComponent(m[1]);
+        id = decodeURIComponent(rm[1]);
       } catch {
         id = '';
       }
-      const map = await worksMeta(env, reqOrigin);
-      const w = map.get(id);
-      if (!w) {
+      const m = await loadManifest(env);
+      const entry = m?.works[id];
+      const a = availability(m, id, countryOf(req, env), env);
+      if (!entry || a === 'notfound') {
         return html(env, reqOrigin, {
           title: `見つかりません｜${BRAND}`,
           meta: '<meta name="robots" content="noindex" />',
@@ -268,16 +283,26 @@ export default {
           status: 404,
         });
       }
-      const title = `${w.title} — ${w.author}`;
+      if (a === 'withdrawn') {
+        return html(env, reqOrigin, {
+          title: `公開停止中｜${BRAND}`,
+          meta: `<meta name="robots" content="noindex" />\n    <meta name="description" content="${esc(WITHDRAWN_MESSAGE)}" />`,
+          skeleton: READ_SKELETON,
+          status: 410,
+        });
+      }
+      const title = `${entry.title} — ${entry.author}`;
+      // 本文の冒頭は配信地域内のリクエストにだけ入れる（地域外・取得できないときは題名と著者だけ）
+      const lead = a === 'ok' ? await leadFor(req, env, id) : '';
       return html(env, reqOrigin, {
         title: `${title}｜${BRAND}`,
         meta: metaTags({
           title,
-          desc: w.lead || `${w.author}「${w.title}」を冒頭から読む`,
-          url: `${site}/read/${encodeURIComponent(w.id)}`,
-          image: `${site}/og/${encodeURIComponent(w.id)}.png`,
+          desc: lead || `${entry.author}「${entry.title}」を冒頭から読む`,
+          url: `${site}/read/${encodeURIComponent(id)}`,
+          image: `${site}/og/${encodeURIComponent(id)}.png`,
           type: 'article',
-          imageAlt: `${w.title}　${w.author}`,
+          imageAlt: `${entry.title}　${entry.author}`,
         }),
         skeleton: READ_SKELETON,
       });

@@ -7,6 +7,7 @@
  * - /assets/*（ファイル名にハッシュ）: キャッシュ優先。
  * - 作品の全文 JSON: ネットワーク優先で、開いたものだけ works キャッシュ（版をまたいで保持）に入れ、オフライン時に使う。
  *   初回に全作品を取得しない。保存した作品は、ページから { type: 'cache-works', ids } を送ると取得してキャッシュする。
+ * - 作品一覧・全文が 410（公開停止）・451（配信地域外）・404 を返したら、キャッシュからも消す。
  * - /api/* と、上記以外はキャッシュしない（Service Worker は介入しない）。
  */
 const VERSION = '__SW_VERSION__';
@@ -62,6 +63,11 @@ async function networkFirst(req, cacheName, timeoutMs) {
     const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : 0;
     try {
       const res = await fetch(req, ctrl ? { signal: ctrl.signal } : undefined);
+      // 公開停止（410）・配信地域外（451）・削除（404）になったものは、手元の控えも消す
+      if (res.status === 410 || res.status === 451 || res.status === 404) {
+        await cache.delete(req);
+        return res;
+      }
       return await putIfOk(cache, req, res);
     } finally {
       if (timer) clearTimeout(timer);

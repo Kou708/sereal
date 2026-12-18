@@ -8,6 +8,7 @@ import { useStore } from './useStore';
 import { IconBack, IconBookmark, IconComment, IconQuote, IconShare, IconToc, IconType } from './Icons';
 import { addHighlight, rangeOf, removeHighlight, spanFromSelection, type SelectionSpan } from '../lib/highlights';
 import { CommentsSheet } from './Comments';
+import { WorkInfo } from './WorkInfo';
 import { READ_CHARS_PER_MINUTE } from '../shared/text';
 
 export interface ReaderProps {
@@ -309,7 +310,6 @@ export function Reader(props: ReaderProps) {
   const toggleSave = () => (saved ? store.unsave(summary.id) : store.save(summary.id));
   const related = useRelated(summary.id, summary.author, (summary as WorkLike).authorId, !!work);
 
-  const src = work?.source;
   const revealAfter = props.startAnchor?.pid ?? null;
   const bodyEl = useMemo(() => <Body blocks={blocks} revealAfter={revealAfter} />, [blocks, revealAfter]);
 
@@ -375,40 +375,7 @@ export function Reader(props: ReaderProps) {
               </button>
               {related.near.length > 0 && <RelatedList title="この書き出しに近い作品" items={related.near} testId="near" />}
               {related.same.length > 0 && <RelatedList title="同じ作家の作品" items={related.same} testId="same-author" />}
-              {src && (
-                <details className="source">
-                  <summary>出典</summary>
-                  <p>
-                    {work.title}　{work.author}
-                    <br />
-                    初出：{src.firstPublication || '記載なし'}
-                  </p>
-                  <div className="bib">{src.bibliography.join('\n')}</div>
-                  <p>
-                    本文は
-                    <a href={src.cardUrl} target="_blank" rel="noopener noreferrer">
-                      青空文庫の図書カード
-                    </a>
-                    からリンクされた
-                    <a href={src.fileUrl} target="_blank" rel="noopener noreferrer">
-                      XHTMLファイル
-                    </a>
-                    を元にしています（取得 {src.fetchedAt.slice(0, 10)}
-                    ）。書誌データは青空文庫により
-                    <a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener noreferrer">
-                      クリエイティブ・コモンズ 表示 4.0
-                    </a>
-                    で提供されています。
-                  </p>
-                  <p>このサイトでの加工：</p>
-                  <ul>
-                    {src.processing.map((p) => (
-                      <li key={p}>{p}</li>
-                    ))}
-                  </ul>
-                  {src.notationNotes.length > 0 && <div className="bib">{src.notationNotes.join('\n')}</div>}
-                </details>
-              )}
+              {work && <WorkInfo work={work} />}
             </footer>
           )}
         </article>

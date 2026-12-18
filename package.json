@@ -20,7 +20,10 @@
     "check": "tsc -b && eslint . && vitest run",
     "build:embedded": "npm run build && tsx scripts/embed-assets.ts",
     "deploy:embedded": "npm run build:embedded && wrangler deploy -c wrangler.embed.jsonc --var COMMIT:$(git rev-parse HEAD)",
-    "deploy:embedded:preview": "npm run build:embedded && wrangler deploy -c wrangler.embed.jsonc --env preview --var COMMIT:$(git rev-parse HEAD)"
+    "deploy:embedded:preview": "npm run build:embedded && wrangler deploy -c wrangler.embed.jsonc --env preview --var COMMIT:$(git rev-parse HEAD)",
+    "works:seed": "tsx scripts/works-store.ts seed",
+    "works:upload": "tsx scripts/works-store.ts upload",
+    "takedown": "tsx scripts/takedown.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

@@ -2,6 +2,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import worker from '../src/worker/index.ts';
+import { localBucket } from './helpers/works';
 
 // authors.json が無い（未生成）場合でも壊れない
 const ROOT = join(__dirname, '..');
@@ -16,6 +17,8 @@ const env = {
     },
   },
   SITE_ORIGIN: 'https://sereal.example.test',
+  ENVIRONMENT: 'test',
+  WORKS: localBucket(),
 };
 
 describe('authors.json が無い場合', () => {

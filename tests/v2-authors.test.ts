@@ -1,11 +1,12 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { displayIndex } from './helpers/works';
 import type { AuthorIndex, WorkIndex } from '../src/shared/types.ts';
 import { publishedYear } from '../scripts/authors/card.ts';
 
 const ROOT = join(__dirname, '..');
-const ix: WorkIndex = JSON.parse(readFileSync(join(ROOT, 'public/data/v1/index.json'), 'utf8'));
+const ix: WorkIndex = displayIndex();
 const au: AuthorIndex = JSON.parse(readFileSync(join(ROOT, 'public/data/v1/authors.json'), 'utf8'));
 
 describe('作家データ', () => {

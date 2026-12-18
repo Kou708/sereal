@@ -1419,3 +1419,31 @@ a.by:hover .by-name {
 .swatch-night {
   background: #17181a;
 }
+
+/* 作品情報・出典 */
+.source .info {
+  margin: 4px 0 12px;
+  display: grid;
+  gap: 6px;
+}
+.source .info > div {
+  display: grid;
+  grid-template-columns: 7.5em 1fr;
+  gap: 0 10px;
+}
+.source .info dt {
+  color: var(--ink);
+}
+.source .info dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 360px) {
+  .source .info > div {
+    grid-template-columns: 1fr;
+  }
+}
+.state .pg-legal-nav {
+  margin-top: 16px;
+  text-align: left;
+}

@@ -113,7 +113,7 @@ test.describe('v2-B1 読了した人のコメント（デモ）', () => {
     expect(fetched).toBe(false);
     await page.getByRole('button', { name: '読了した人のコメント' }).click();
     const sheet = page.getByRole('dialog', { name: '読了した人のコメント' });
-    await expect(sheet).toContainText('デモ用のサンプルコメントです。実在の読者の投稿ではありません。');
+    await expect(sheet).toContainText('デモ用にAIで作成したサンプルコメントです。実在の読者の投稿でも、原著者の文章でもありません。');
     await expect(sheet.locator('[data-comment="t1"]')).toContainText('書き出しの印象');
     await shot(page, info, 'v2-b1-comments-unread');
     // 未読部分に触れる本文は DOM にも出さない

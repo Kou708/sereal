@@ -1,6 +1,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { localBucket } from './helpers/works';
 import worker, { buildRobots, buildSitemap } from '../src/worker/index.ts';
 
 const ROOT = join(__dirname, '..');
@@ -21,6 +22,8 @@ function makeEnv(authors: unknown | null, commit?: string) {
       },
     },
     SITE_ORIGIN: ORIGIN,
+    ENVIRONMENT: 'test',
+    WORKS: localBucket(),
     COMMIT: commit,
   };
 }

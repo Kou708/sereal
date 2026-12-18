@@ -1,0 +1,5165 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-18T01:15:33.856Z",
+  "note": "作品ごとの権利情報。本文は含まない。status が cleared の作品だけが配信される",
+  "works": [
+    {
+      "id": "aozora-427",
+      "aozoraWorkId": 427,
+      "title": "桜の樹の下には",
+      "author": "梶井基次郎",
+      "authorDied": "1932-03-24",
+      "persons": [
+        {
+          "personId": "000074",
+          "name": "梶井基次郎",
+          "role": "著者",
+          "born": "1901-02-17",
+          "died": "1932-03-24",
+          "copyrightFlag": "なし"
+        }
+      ],
+      "translator": {
+        "present": false,
+        "names": []
+      },
+      "originalLanguage": "ja",
+      "copyright": {
+        "state": "expired",
+        "workFlag": "なし",
+        "detail": "青空文庫の作品著作権フラグ・人物著作権フラグがともに「なし」。著者の没年（1932年）からも日本での保護期間の満了を確認"
+      },
+      "commercialUse": {
+        "allowed": true,
+        "basis": "青空文庫収録ファイルの取り扱い規準「著作権の切れている作品」: ファイルは有償・無償であるかを問わず、自由に複製・再配布・共有できる",
+        "basisUrl": "https://www.aozora.gr.jp/guide/kijyunn.html"
+      },
+      "regions": [
+        "JP"
+      ],
+      "status": "cleared",
+      "statusNote": "",
+      "checkedAt": "2026-12-18T01:15:33.856Z",
+      "checkedBy": "scripts/import-aozora.ts（青空文庫の作品一覧CSVと図書カードによる自動確認）",
+      "checks": [
+        {
+          "id": "csv-row",
+          "label": "青空文庫の作品一覧に作品の行がある",
+          "ok": true,
+          "detail": "1行（人物ごと）"
+        },
+        {
+          "id": "work-flag",
+          "label": "作品著作権フラグが「なし」",
+          "ok": true,
+          "detail": "作品著作権フラグ: なし"
+        },
+        {
+          "id": "person-flag",
+          "label": "関係する全人物の人物著作権フラグが「なし」",
+          "ok": true,
+          "detail": "梶井基次郎（著者）: なし"
+        },
+        {
+          "id": "card-notice",
+          "label": "図書カードに著作権存続の表示がない",
+          "ok": true,
+          "detail": "表示なし"
+        },
+        {
+          "id": "card-link",
+          "label": "図書カードと作品一覧が同じXHTMLファイルを指す",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000074/files/427_19793.html"
+        },
+        {
+          "id": "card-url",
+          "label": "作品一覧の図書カードURLが一致",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000074/card427.html"
+        },
+        {
+          "id": "single-author",
+          "label": "著者が1人で、著者以外の関与者がいない（共同著作物でない）",
+          "ok": true,
+          "detail": "梶井基次郎（著者）"
+        },
+        {
+          "id": "no-translator",
+          "label": "翻訳者がいない（翻訳作品でない）",
+          "ok": true,
+          "detail": "翻訳者なし"
+        },
+        {
+          "id": "original-ja",
+          "label": "日本語の原著（原題の記載がなく、日本語の文字遣い種別）",
+          "ok": true,
+          "detail": "原題: なし、文字遣い種別: 新字新仮名"
+        },
+        {
+          "id": "jp-term",
+          "label": "日本での保護期間が満了（没年による補助確認）",
+          "ok": true,
+          "detail": "著者の没年 1932年"
+        },
+        {
+          "id": "bibliography",
+          "label": "底本と入力者の記載がある",
+          "ok": true,
+          "detail": "底本1件、入力: j.utiyama、校正: もりみつじゅんじ"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "図書カード",
+          "url": "https://www.aozora.gr.jp/cards/000074/card427.html"
+        },
+        {
+          "label": "作家別作品一覧CSV（拡張版）",
+          "url": "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip"
+        },
+        {
+          "label": "青空文庫収録ファイルの取り扱い規準",
+          "url": "https://www.aozora.gr.jp/guide/kijyunn.html"
+        }
+      ],
+      "teihon": [
+        {
+          "title": "檸檬・ある心の風景　他二十編",
+          "publisher": "旺文社文庫、旺文社",
+          "firstEdition": "1972（昭和47）年12月10日",
+          "inputEdition": "1974（昭和49）年第4刷",
+          "proofEdition": "1974（昭和49）年第4刷",
+          "parentTitle": "",
+          "parentPublisher": "",
+          "parentFirstEdition": ""
+        }
+      ],
+      "inputBy": "j.utiyama",
+      "proofBy": "もりみつじゅんじ",
+      "files": {
+        "cardUrl": "https://www.aozora.gr.jp/cards/000074/card427.html",
+        "xhtmlUrl": "https://www.aozora.gr.jp/cards/000074/files/427_19793.html",
+        "aozoraPublished": "1998-10-10",
+        "aozoraUpdated": "2016-07-05",
+        "xhtmlUpdated": "2016-07-05",
+        "xhtmlRevisions": "4"
+      },
+      "textOrigin": "original",
+      "original": {
+        "url": "https://www.aozora.gr.jp/cards/000074/files/427_19793.html",
+        "fetchedAt": "2026-12-17T05:17:17.334Z",
+        "sha256": "d6a1d71c1f9fa348fab774b51e1b0e7f1a30493642401b221dbdad80fde3c571",
+        "bytes": 7518,
+        "encoding": "Shift_JIS",
+        "storageKey": "raw/aozora/427/427_19793.html",
+        "cardSha256": "fe2e237899350df9b850e7adb1f5f2ad983503399746cdb695d85d6a8e7fe968",
+        "cardStorageKey": "raw/aozora/427/card427.html"
+      },
+      "display": {
+        "sha256": "d485c366f9d05ffc433dcaf60761f36e7116a64b1e9204a60f6f4529bd70699a",
+        "storageKey": "display/v1/works/aozora-427.json",
+        "title": "桜の樹の下には",
+        "author": "梶井基次郎"
+      },
+      "processing": [
+        {
+          "at": "2026-12-18T01:12:55.735Z",
+          "tool": "scripts/import-aozora.ts + scripts/aozora/parse.ts",
+          "displaySha256": "d485c366f9d05ffc433dcaf60761f36e7116a64b1e9204a60f6f4529bd70699a",
+          "steps": [
+            "XHTMLの本文領域のみを構造化データ（段落・見出し・ルビ・傍点）へ変換",
+            "空行の連続を余白として保持し、作品冒頭と末尾の空行を除去",
+            "字句の変更・現代語化・要約・改行の追加は行っていない"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aozora-43017",
+      "aozoraWorkId": 43017,
+      "title": "蜜柑",
+      "author": "芥川竜之介",
+      "authorDied": "1927-07-24",
+      "persons": [
+        {
+          "personId": "000879",
+          "name": "芥川竜之介",
+          "role": "著者",
+          "born": "1892-03-01",
+          "died": "1927-07-24",
+          "copyrightFlag": "なし"
+        }
+      ],
+      "translator": {
+        "present": false,
+        "names": []
+      },
+      "originalLanguage": "ja",
+      "copyright": {
+        "state": "expired",
+        "workFlag": "なし",
+        "detail": "青空文庫の作品著作権フラグ・人物著作権フラグがともに「なし」。著者の没年（1927年）からも日本での保護期間の満了を確認"
+      },
+      "commercialUse": {
+        "allowed": true,
+        "basis": "青空文庫収録ファイルの取り扱い規準「著作権の切れている作品」: ファイルは有償・無償であるかを問わず、自由に複製・再配布・共有できる",
+        "basisUrl": "https://www.aozora.gr.jp/guide/kijyunn.html"
+      },
+      "regions": [
+        "JP"
+      ],
+      "status": "cleared",
+      "statusNote": "",
+      "checkedAt": "2026-12-18T01:15:33.856Z",
+      "checkedBy": "scripts/import-aozora.ts（青空文庫の作品一覧CSVと図書カードによる自動確認）",
+      "checks": [
+        {
+          "id": "csv-row",
+          "label": "青空文庫の作品一覧に作品の行がある",
+          "ok": true,
+          "detail": "1行（人物ごと）"
+        },
+        {
+          "id": "work-flag",
+          "label": "作品著作権フラグが「なし」",
+          "ok": true,
+          "detail": "作品著作権フラグ: なし"
+        },
+        {
+          "id": "person-flag",
+          "label": "関係する全人物の人物著作権フラグが「なし」",
+          "ok": true,
+          "detail": "芥川竜之介（著者）: なし"
+        },
+        {
+          "id": "card-notice",
+          "label": "図書カードに著作権存続の表示がない",
+          "ok": true,
+          "detail": "表示なし"
+        },
+        {
+          "id": "card-link",
+          "label": "図書カードと作品一覧が同じXHTMLファイルを指す",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000879/files/43017_17431.html"
+        },
+        {
+          "id": "card-url",
+          "label": "作品一覧の図書カードURLが一致",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000879/card43017.html"
+        },
+        {
+          "id": "single-author",
+          "label": "著者が1人で、著者以外の関与者がいない（共同著作物でない）",
+          "ok": true,
+          "detail": "芥川竜之介（著者）"
+        },
+        {
+          "id": "no-translator",
+          "label": "翻訳者がいない（翻訳作品でない）",
+          "ok": true,
+          "detail": "翻訳者なし"
+        },
+        {
+          "id": "original-ja",
+          "label": "日本語の原著（原題の記載がなく、日本語の文字遣い種別）",
+          "ok": true,
+          "detail": "原題: なし、文字遣い種別: 新字新仮名"
+        },
+        {
+          "id": "jp-term",
+          "label": "日本での保護期間が満了（没年による補助確認）",
+          "ok": true,
+          "detail": "著者の没年 1927年"
+        },
+        {
+          "id": "bibliography",
+          "label": "底本と入力者の記載がある",
+          "ok": true,
+          "detail": "底本1件、入力: 蒋龍、校正: noriko saito"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "図書カード",
+          "url": "https://www.aozora.gr.jp/cards/000879/card43017.html"
+        },
+        {
+          "label": "作家別作品一覧CSV（拡張版）",
+          "url": "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip"
+        },
+        {
+          "label": "青空文庫収録ファイルの取り扱い規準",
+          "url": "https://www.aozora.gr.jp/guide/kijyunn.html"
+        }
+      ],
+      "teihon": [
+        {
+          "title": "蜘蛛の糸・杜子春",
+          "publisher": "新潮文庫、新潮社",
+          "firstEdition": "1968（昭和43）年11月15日",
+          "inputEdition": "1989（平成元）年5月30日46刷",
+          "proofEdition": "2004（平成16）年6月5日67刷",
+          "parentTitle": "",
+          "parentPublisher": "",
+          "parentFirstEdition": ""
+        }
+      ],
+      "inputBy": "蒋龍",
+      "proofBy": "noriko saito",
+      "files": {
+        "cardUrl": "https://www.aozora.gr.jp/cards/000879/card43017.html",
+        "xhtmlUrl": "https://www.aozora.gr.jp/cards/000879/files/43017_17431.html",
+        "aozoraPublished": "2005-02-08",
+        "aozoraUpdated": "2014-09-18",
+        "xhtmlUpdated": "2005-01-07",
+        "xhtmlRevisions": "0"
+      },
+      "textOrigin": "original",
+      "original": {
+        "url": "https://www.aozora.gr.jp/cards/000879/files/43017_17431.html",
+        "fetchedAt": "2026-12-17T05:16:35.332Z",
+        "sha256": "d4d29aa380f56bade3be5361b25b6178c5dd4497ce18a1dbd1b34c8d7900e95f",
+        "bytes": 14769,
+        "encoding": "Shift_JIS",
+        "storageKey": "raw/aozora/43017/43017_17431.html",
+        "cardSha256": "d1647e54bdec24abb9b28935b147bb4ac4b17794cd01b9ae53aa18b05085d3af",
+        "cardStorageKey": "raw/aozora/43017/card43017.html"
+      },
+      "display": {
+        "sha256": "431acfe6f528451f1918258bd18534f9fa42f5eee16f508635983e7912dd85c3",
+        "storageKey": "display/v1/works/aozora-43017.json",
+        "title": "蜜柑",
+        "author": "芥川龍之介"
+      },
+      "processing": [
+        {
+          "at": "2026-12-18T01:12:55.735Z",
+          "tool": "scripts/import-aozora.ts + scripts/aozora/parse.ts",
+          "displaySha256": "431acfe6f528451f1918258bd18534f9fa42f5eee16f508635983e7912dd85c3",
+          "steps": [
+            "XHTMLの本文領域のみを構造化データ（段落・見出し・ルビ・傍点）へ変換",
+            "空行の連続を余白として保持し、作品冒頭と末尾の空行を除去",
+            "字句の変更・現代語化・要約・改行の追加は行っていない"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aozora-637",
+      "aozoraWorkId": 637,
+      "title": "手袋を買いに",
+      "author": "新美南吉",
+      "authorDied": "1943-03-22",
+      "persons": [
+        {
+          "personId": "000121",
+          "name": "新美南吉",
+          "role": "著者",
+          "born": "1913-07-30",
+          "died": "1943-03-22",
+          "copyrightFlag": "なし"
+        }
+      ],
+      "translator": {
+        "present": false,
+        "names": []
+      },
+      "originalLanguage": "ja",
+      "copyright": {
+        "state": "expired",
+        "workFlag": "なし",
+        "detail": "青空文庫の作品著作権フラグ・人物著作権フラグがともに「なし」。著者の没年（1943年）からも日本での保護期間の満了を確認"
+      },
+      "commercialUse": {
+        "allowed": true,
+        "basis": "青空文庫収録ファイルの取り扱い規準「著作権の切れている作品」: ファイルは有償・無償であるかを問わず、自由に複製・再配布・共有できる",
+        "basisUrl": "https://www.aozora.gr.jp/guide/kijyunn.html"
+      },
+      "regions": [
+        "JP"
+      ],
+      "status": "cleared",
+      "statusNote": "",
+      "checkedAt": "2026-12-18T01:15:33.856Z",
+      "checkedBy": "scripts/import-aozora.ts（青空文庫の作品一覧CSVと図書カードによる自動確認）",
+      "checks": [
+        {
+          "id": "csv-row",
+          "label": "青空文庫の作品一覧に作品の行がある",
+          "ok": true,
+          "detail": "1行（人物ごと）"
+        },
+        {
+          "id": "work-flag",
+          "label": "作品著作権フラグが「なし」",
+          "ok": true,
+          "detail": "作品著作権フラグ: なし"
+        },
+        {
+          "id": "person-flag",
+          "label": "関係する全人物の人物著作権フラグが「なし」",
+          "ok": true,
+          "detail": "新美南吉（著者）: なし"
+        },
+        {
+          "id": "card-notice",
+          "label": "図書カードに著作権存続の表示がない",
+          "ok": true,
+          "detail": "表示なし"
+        },
+        {
+          "id": "card-link",
+          "label": "図書カードと作品一覧が同じXHTMLファイルを指す",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000121/files/637_13341.html"
+        },
+        {
+          "id": "card-url",
+          "label": "作品一覧の図書カードURLが一致",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000121/card637.html"
+        },
+        {
+          "id": "single-author",
+          "label": "著者が1人で、著者以外の関与者がいない（共同著作物でない）",
+          "ok": true,
+          "detail": "新美南吉（著者）"
+        },
+        {
+          "id": "no-translator",
+          "label": "翻訳者がいない（翻訳作品でない）",
+          "ok": true,
+          "detail": "翻訳者なし"
+        },
+        {
+          "id": "original-ja",
+          "label": "日本語の原著（原題の記載がなく、日本語の文字遣い種別）",
+          "ok": true,
+          "detail": "原題: なし、文字遣い種別: 新字新仮名"
+        },
+        {
+          "id": "jp-term",
+          "label": "日本での保護期間が満了（没年による補助確認）",
+          "ok": true,
+          "detail": "著者の没年 1943年"
+        },
+        {
+          "id": "bibliography",
+          "label": "底本と入力者の記載がある",
+          "ok": true,
+          "detail": "底本1件、入力: 大野晋、校正: 伊藤祥"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "図書カード",
+          "url": "https://www.aozora.gr.jp/cards/000121/card637.html"
+        },
+        {
+          "label": "作家別作品一覧CSV（拡張版）",
+          "url": "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip"
+        },
+        {
+          "label": "青空文庫収録ファイルの取り扱い規準",
+          "url": "https://www.aozora.gr.jp/guide/kijyunn.html"
+        }
+      ],
+      "teihon": [
+        {
+          "title": "新美南吉童話集",
+          "publisher": "岩波文庫、岩波書店",
+          "firstEdition": "1996（平成8）年7月16日",
+          "inputEdition": "1997（平成9）年7月15日第2刷",
+          "proofEdition": "",
+          "parentTitle": "",
+          "parentPublisher": "",
+          "parentFirstEdition": ""
+        }
+      ],
+      "inputBy": "大野晋",
+      "proofBy": "伊藤祥",
+      "files": {
+        "cardUrl": "https://www.aozora.gr.jp/cards/000121/card637.html",
+        "xhtmlUrl": "https://www.aozora.gr.jp/cards/000121/files/637_13341.html",
+        "aozoraPublished": "1999-03-02",
+        "aozoraUpdated": "2014-09-17",
+        "xhtmlUpdated": "2011-04-27",
+        "xhtmlRevisions": "1"
+      },
+      "textOrigin": "original",
+      "original": {
+        "url": "https://www.aozora.gr.jp/cards/000121/files/637_13341.html",
+        "fetchedAt": "2026-12-17T05:16:38.318Z",
+        "sha256": "73d4ba057c8a2beb5a32623c3cad7c7f60d06bcb086c74b11a7a85290b71943e",
+        "bytes": 13207,
+        "encoding": "Shift_JIS",
+        "storageKey": "raw/aozora/637/637_13341.html",
+        "cardSha256": "2dacf62f963520de645587f0c8d5959e6917cb2e860e64a37fb067f3e98afd18",
+        "cardStorageKey": "raw/aozora/637/card637.html"
+      },
+      "display": {
+        "sha256": "19a59d670a1a789247a514f71180a77053ed9879c1825ba42f10261a5c04b46d",
+        "storageKey": "display/v1/works/aozora-637.json",
+        "title": "手袋を買いに",
+        "author": "新美南吉"
+      },
+      "processing": [
+        {
+          "at": "2026-12-18T01:12:55.735Z",
+          "tool": "scripts/import-aozora.ts + scripts/aozora/parse.ts",
+          "displaySha256": "19a59d670a1a789247a514f71180a77053ed9879c1825ba42f10261a5c04b46d",
+          "steps": [
+            "XHTMLの本文領域のみを構造化データ（段落・見出し・ルビ・傍点）へ変換",
+            "空行の連続を余白として保持し、作品冒頭と末尾の空行を除去",
+            "字句の変更・現代語化・要約・改行の追加は行っていない"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aozora-799",
+      "aozoraWorkId": 799,
+      "title": "夢十夜",
+      "author": "夏目漱石",
+      "authorDied": "1916-12-09",
+      "persons": [
+        {
+          "personId": "000148",
+          "name": "夏目漱石",
+          "role": "著者",
+          "born": "1867-02-09",
+          "died": "1916-12-09",
+          "copyrightFlag": "なし"
+        }
+      ],
+      "translator": {
+        "present": false,
+        "names": []
+      },
+      "originalLanguage": "ja",
+      "copyright": {
+        "state": "expired",
+        "workFlag": "なし",
+        "detail": "青空文庫の作品著作権フラグ・人物著作権フラグがともに「なし」。著者の没年（1916年）からも日本での保護期間の満了を確認"
+      },
+      "commercialUse": {
+        "allowed": true,
+        "basis": "青空文庫収録ファイルの取り扱い規準「著作権の切れている作品」: ファイルは有償・無償であるかを問わず、自由に複製・再配布・共有できる",
+        "basisUrl": "https://www.aozora.gr.jp/guide/kijyunn.html"
+      },
+      "regions": [
+        "JP"
+      ],
+      "status": "cleared",
+      "statusNote": "",
+      "checkedAt": "2026-12-18T01:15:33.856Z",
+      "checkedBy": "scripts/import-aozora.ts（青空文庫の作品一覧CSVと図書カードによる自動確認）",
+      "checks": [
+        {
+          "id": "csv-row",
+          "label": "青空文庫の作品一覧に作品の行がある",
+          "ok": true,
+          "detail": "1行（人物ごと）"
+        },
+        {
+          "id": "work-flag",
+          "label": "作品著作権フラグが「なし」",
+          "ok": true,
+          "detail": "作品著作権フラグ: なし"
+        },
+        {
+          "id": "person-flag",
+          "label": "関係する全人物の人物著作権フラグが「なし」",
+          "ok": true,
+          "detail": "夏目漱石（著者）: なし"
+        },
+        {
+          "id": "card-notice",
+          "label": "図書カードに著作権存続の表示がない",
+          "ok": true,
+          "detail": "表示なし"
+        },
+        {
+          "id": "card-link",
+          "label": "図書カードと作品一覧が同じXHTMLファイルを指す",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000148/files/799_14972.html"
+        },
+        {
+          "id": "card-url",
+          "label": "作品一覧の図書カードURLが一致",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000148/card799.html"
+        },
+        {
+          "id": "single-author",
+          "label": "著者が1人で、著者以外の関与者がいない（共同著作物でない）",
+          "ok": true,
+          "detail": "夏目漱石（著者）"
+        },
+        {
+          "id": "no-translator",
+          "label": "翻訳者がいない（翻訳作品でない）",
+          "ok": true,
+          "detail": "翻訳者なし"
+        },
+        {
+          "id": "original-ja",
+          "label": "日本語の原著（原題の記載がなく、日本語の文字遣い種別）",
+          "ok": true,
+          "detail": "原題: なし、文字遣い種別: 新字新仮名"
+        },
+        {
+          "id": "jp-term",
+          "label": "日本での保護期間が満了（没年による補助確認）",
+          "ok": true,
+          "detail": "著者の没年 1916年"
+        },
+        {
+          "id": "bibliography",
+          "label": "底本と入力者の記載がある",
+          "ok": true,
+          "detail": "底本1件、入力: 野口英司、校正: 記載なし"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "図書カード",
+          "url": "https://www.aozora.gr.jp/cards/000148/card799.html"
+        },
+        {
+          "label": "作家別作品一覧CSV（拡張版）",
+          "url": "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip"
+        },
+        {
+          "label": "青空文庫収録ファイルの取り扱い規準",
+          "url": "https://www.aozora.gr.jp/guide/kijyunn.html"
+        }
+      ],
+      "teihon": [
+        {
+          "title": "夏目漱石全集10",
+          "publisher": "ちくま文庫、筑摩書房",
+          "firstEdition": "1988（昭和63）年7月26日",
+          "inputEdition": "1996（平成8）年7月15日第5刷",
+          "proofEdition": "",
+          "parentTitle": "筑摩全集類聚版夏目漱石全集",
+          "parentPublisher": "筑摩書房",
+          "parentFirstEdition": "1971（昭和46）年4月～1972（昭和47）年1月"
+        }
+      ],
+      "inputBy": "野口英司",
+      "proofBy": "",
+      "files": {
+        "cardUrl": "https://www.aozora.gr.jp/cards/000148/card799.html",
+        "xhtmlUrl": "https://www.aozora.gr.jp/cards/000148/files/799_14972.html",
+        "aozoraPublished": "1997-12-16",
+        "aozoraUpdated": "2014-09-17",
+        "xhtmlUpdated": "2013-07-17",
+        "xhtmlRevisions": "2"
+      },
+      "textOrigin": "original",
+      "original": {
+        "url": "https://www.aozora.gr.jp/cards/000148/files/799_14972.html",
+        "fetchedAt": "2026-12-17T05:16:47.465Z",
+        "sha256": "d92a8aa62607a8269324f95a7ba8fe6ff71cd56de25b42af566679832109ff04",
+        "bytes": 79144,
+        "encoding": "Shift_JIS",
+        "storageKey": "raw/aozora/799/799_14972.html",
+        "cardSha256": "6b62b5acd806fcbd2a3024232342484d63c20e530f4c46b0f836bd958edd85af",
+        "cardStorageKey": "raw/aozora/799/card799.html"
+      },
+      "display": {
+        "sha256": "601b21ee1e5cc7efa5fbb30a8ebb9f57de190f070fb8ffe0824a4fc877822908",
+        "storageKey": "display/v1/works/aozora-799.json",
+        "title": "夢十夜",
+        "author": "夏目漱石"
+      },
+      "processing": [
+        {
+          "at": "2026-12-18T01:13:11.746Z",
+          "tool": "scripts/import-aozora.ts + scripts/aozora/parse.ts",
+          "displaySha256": "601b21ee1e5cc7efa5fbb30a8ebb9f57de190f070fb8ffe0824a4fc877822908",
+          "steps": [
+            "XHTMLの本文領域のみを構造化データ（段落・見出し・ルビ・傍点）へ変換",
+            "空行の連続を余白として保持し、作品冒頭と末尾の空行を除去",
+            "外字画像（JIS X 0213 第3・第4水準）3箇所を、注記の面区点番号に対応するUnicode文字へ置換",
+            "字句の変更・現代語化・要約・改行の追加は行っていない"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aozora-43754",
+      "aozoraWorkId": 43754,
+      "title": "注文の多い料理店",
+      "author": "宮沢賢治",
+      "authorDied": "1933-09-21",
+      "persons": [
+        {
+          "personId": "000081",
+          "name": "宮沢賢治",
+          "role": "著者",
+          "born": "1896-08-27",
+          "died": "1933-09-21",
+          "copyrightFlag": "なし"
+        }
+      ],
+      "translator": {
+        "present": false,
+        "names": []
+      },
+      "originalLanguage": "ja",
+      "copyright": {
+        "state": "expired",
+        "workFlag": "なし",
+        "detail": "青空文庫の作品著作権フラグ・人物著作権フラグがともに「なし」。著者の没年（1933年）からも日本での保護期間の満了を確認"
+      },
+      "commercialUse": {
+        "allowed": true,
+        "basis": "青空文庫収録ファイルの取り扱い規準「著作権の切れている作品」: ファイルは有償・無償であるかを問わず、自由に複製・再配布・共有できる",
+        "basisUrl": "https://www.aozora.gr.jp/guide/kijyunn.html"
+      },
+      "regions": [
+        "JP"
+      ],
+      "status": "cleared",
+      "statusNote": "",
+      "checkedAt": "2026-12-18T01:15:33.856Z",
+      "checkedBy": "scripts/import-aozora.ts（青空文庫の作品一覧CSVと図書カードによる自動確認）",
+      "checks": [
+        {
+          "id": "csv-row",
+          "label": "青空文庫の作品一覧に作品の行がある",
+          "ok": true,
+          "detail": "1行（人物ごと）"
+        },
+        {
+          "id": "work-flag",
+          "label": "作品著作権フラグが「なし」",
+          "ok": true,
+          "detail": "作品著作権フラグ: なし"
+        },
+        {
+          "id": "person-flag",
+          "label": "関係する全人物の人物著作権フラグが「なし」",
+          "ok": true,
+          "detail": "宮沢賢治（著者）: なし"
+        },
+        {
+          "id": "card-notice",
+          "label": "図書カードに著作権存続の表示がない",
+          "ok": true,
+          "detail": "表示なし"
+        },
+        {
+          "id": "card-link",
+          "label": "図書カードと作品一覧が同じXHTMLファイルを指す",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000081/files/43754_17659.html"
+        },
+        {
+          "id": "card-url",
+          "label": "作品一覧の図書カードURLが一致",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000081/card43754.html"
+        },
+        {
+          "id": "single-author",
+          "label": "著者が1人で、著者以外の関与者がいない（共同著作物でない）",
+          "ok": true,
+          "detail": "宮沢賢治（著者）"
+        },
+        {
+          "id": "no-translator",
+          "label": "翻訳者がいない（翻訳作品でない）",
+          "ok": true,
+          "detail": "翻訳者なし"
+        },
+        {
+          "id": "original-ja",
+          "label": "日本語の原著（原題の記載がなく、日本語の文字遣い種別）",
+          "ok": true,
+          "detail": "原題: なし、文字遣い種別: 新字新仮名"
+        },
+        {
+          "id": "jp-term",
+          "label": "日本での保護期間が満了（没年による補助確認）",
+          "ok": true,
+          "detail": "著者の没年 1933年"
+        },
+        {
+          "id": "bibliography",
+          "label": "底本と入力者の記載がある",
+          "ok": true,
+          "detail": "底本1件、入力: 土屋隆、校正: noriko saito"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "図書カード",
+          "url": "https://www.aozora.gr.jp/cards/000081/card43754.html"
+        },
+        {
+          "label": "作家別作品一覧CSV（拡張版）",
+          "url": "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip"
+        },
+        {
+          "label": "青空文庫収録ファイルの取り扱い規準",
+          "url": "https://www.aozora.gr.jp/guide/kijyunn.html"
+        }
+      ],
+      "teihon": [
+        {
+          "title": "注文の多い料理店",
+          "publisher": "新潮文庫、新潮社",
+          "firstEdition": "1990（平成2）年5月25日",
+          "inputEdition": "1997（平成9）年5月10日17刷",
+          "proofEdition": "2004（平成16）年5月20日第29刷",
+          "parentTitle": "",
+          "parentPublisher": "",
+          "parentFirstEdition": ""
+        }
+      ],
+      "inputBy": "土屋隆",
+      "proofBy": "noriko saito",
+      "files": {
+        "cardUrl": "https://www.aozora.gr.jp/cards/000081/card43754.html",
+        "xhtmlUrl": "https://www.aozora.gr.jp/cards/000081/files/43754_17659.html",
+        "aozoraPublished": "2005-02-26",
+        "aozoraUpdated": "2014-09-18",
+        "xhtmlUpdated": "2005-01-26",
+        "xhtmlRevisions": "0"
+      },
+      "textOrigin": "original",
+      "original": {
+        "url": "https://www.aozora.gr.jp/cards/000081/files/43754_17659.html",
+        "fetchedAt": "2026-12-17T05:17:50.693Z",
+        "sha256": "bdcd423d8e0702fa49d9e9a14d9d2e7970e4e4dec87692ad1fab4e41d8ed88a7",
+        "bytes": 20682,
+        "encoding": "Shift_JIS",
+        "storageKey": "raw/aozora/43754/43754_17659.html",
+        "cardSha256": "85a28fdfd660e398d151e3064d9c247541cc066ec74bf68a95790735218ee368",
+        "cardStorageKey": "raw/aozora/43754/card43754.html"
+      },
+      "display": {
+        "sha256": "4205fdf445501472acfeba07735fdd78437f8f97eaf695af7b32bf7db1e7bcc5",
+        "storageKey": "display/v1/works/aozora-43754.json",
+        "title": "注文の多い料理店",
+        "author": "宮沢賢治"
+      },
+      "processing": [
+        {
+          "at": "2026-12-18T01:12:55.735Z",
+          "tool": "scripts/import-aozora.ts + scripts/aozora/parse.ts",
+          "displaySha256": "4205fdf445501472acfeba07735fdd78437f8f97eaf695af7b32bf7db1e7bcc5",
+          "steps": [
+            "XHTMLの本文領域のみを構造化データ（段落・見出し・ルビ・傍点）へ変換",
+            "空行の連続を余白として保持し、作品冒頭と末尾の空行を除去",
+            "字句の変更・現代語化・要約・改行の追加は行っていない"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aozora-624",
+      "aozoraWorkId": 624,
+      "title": "山月記",
+      "author": "中島敦",
+      "authorDied": "1942-12-04",
+      "persons": [
+        {
+          "personId": "000119",
+          "name": "中島敦",
+          "role": "著者",
+          "born": "1909-05-05",
+          "died": "1942-12-04",
+          "copyrightFlag": "なし"
+        }
+      ],
+      "translator": {
+        "present": false,
+        "names": []
+      },
+      "originalLanguage": "ja",
+      "copyright": {
+        "state": "expired",
+        "workFlag": "なし",
+        "detail": "青空文庫の作品著作権フラグ・人物著作権フラグがともに「なし」。著者の没年（1942年）からも日本での保護期間の満了を確認"
+      },
+      "commercialUse": {
+        "allowed": true,
+        "basis": "青空文庫収録ファイルの取り扱い規準「著作権の切れている作品」: ファイルは有償・無償であるかを問わず、自由に複製・再配布・共有できる",
+        "basisUrl": "https://www.aozora.gr.jp/guide/kijyunn.html"
+      },
+      "regions": [
+        "JP"
+      ],
+      "status": "cleared",
+      "statusNote": "",
+      "checkedAt": "2026-12-18T01:15:33.856Z",
+      "checkedBy": "scripts/import-aozora.ts（青空文庫の作品一覧CSVと図書カードによる自動確認）",
+      "checks": [
+        {
+          "id": "csv-row",
+          "label": "青空文庫の作品一覧に作品の行がある",
+          "ok": true,
+          "detail": "1行（人物ごと）"
+        },
+        {
+          "id": "work-flag",
+          "label": "作品著作権フラグが「なし」",
+          "ok": true,
+          "detail": "作品著作権フラグ: なし"
+        },
+        {
+          "id": "person-flag",
+          "label": "関係する全人物の人物著作権フラグが「なし」",
+          "ok": true,
+          "detail": "中島敦（著者）: なし"
+        },
+        {
+          "id": "card-notice",
+          "label": "図書カードに著作権存続の表示がない",
+          "ok": true,
+          "detail": "表示なし"
+        },
+        {
+          "id": "card-link",
+          "label": "図書カードと作品一覧が同じXHTMLファイルを指す",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000119/files/624_14544.html"
+        },
+        {
+          "id": "card-url",
+          "label": "作品一覧の図書カードURLが一致",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000119/card624.html"
+        },
+        {
+          "id": "single-author",
+          "label": "著者が1人で、著者以外の関与者がいない（共同著作物でない）",
+          "ok": true,
+          "detail": "中島敦（著者）"
+        },
+        {
+          "id": "no-translator",
+          "label": "翻訳者がいない（翻訳作品でない）",
+          "ok": true,
+          "detail": "翻訳者なし"
+        },
+        {
+          "id": "original-ja",
+          "label": "日本語の原著（原題の記載がなく、日本語の文字遣い種別）",
+          "ok": true,
+          "detail": "原題: なし、文字遣い種別: 新字新仮名"
+        },
+        {
+          "id": "jp-term",
+          "label": "日本での保護期間が満了（没年による補助確認）",
+          "ok": true,
+          "detail": "著者の没年 1942年"
+        },
+        {
+          "id": "bibliography",
+          "label": "底本と入力者の記載がある",
+          "ok": true,
+          "detail": "底本1件、入力: 平松大樹、校正: 林めぐみ"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "図書カード",
+          "url": "https://www.aozora.gr.jp/cards/000119/card624.html"
+        },
+        {
+          "label": "作家別作品一覧CSV（拡張版）",
+          "url": "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip"
+        },
+        {
+          "label": "青空文庫収録ファイルの取り扱い規準",
+          "url": "https://www.aozora.gr.jp/guide/kijyunn.html"
+        }
+      ],
+      "teihon": [
+        {
+          "title": "李陵・山月記",
+          "publisher": "新潮文庫、新潮社",
+          "firstEdition": "1969（昭和44）年9月20日、1989（平成元）年6月10日第43刷改版",
+          "inputEdition": "",
+          "proofEdition": "1994（平成6）年5月15日第50刷",
+          "parentTitle": "",
+          "parentPublisher": "",
+          "parentFirstEdition": ""
+        }
+      ],
+      "inputBy": "平松大樹",
+      "proofBy": "林めぐみ",
+      "files": {
+        "cardUrl": "https://www.aozora.gr.jp/cards/000119/card624.html",
+        "xhtmlUrl": "https://www.aozora.gr.jp/cards/000119/files/624_14544.html",
+        "aozoraPublished": "1998-11-13",
+        "aozoraUpdated": "2014-09-17",
+        "xhtmlUpdated": "2010-11-02",
+        "xhtmlRevisions": "3"
+      },
+      "textOrigin": "original",
+      "original": {
+        "url": "https://www.aozora.gr.jp/cards/000119/files/624_14544.html",
+        "fetchedAt": "2026-12-17T05:16:50.342Z",
+        "sha256": "86901f5550522fb76986ced682eb9e6b32908627b367a000ba52e71639ebc552",
+        "bytes": 30391,
+        "encoding": "Shift_JIS",
+        "storageKey": "raw/aozora/624/624_14544.html",
+        "cardSha256": "6b5f3f0782009196bfda83dd2732b944e26062c9e457017446276deb80887b49",
+        "cardStorageKey": "raw/aozora/624/card624.html"
+      },
+      "display": {
+        "sha256": "48f65926de1a79adfef06ca1488780323033053a91822cf037d52e3af1ad5a74",
+        "storageKey": "display/v1/works/aozora-624.json",
+        "title": "山月記",
+        "author": "中島敦"
+      },
+      "processing": [
+        {
+          "at": "2026-12-18T01:12:55.735Z",
+          "tool": "scripts/import-aozora.ts + scripts/aozora/parse.ts",
+          "displaySha256": "48f65926de1a79adfef06ca1488780323033053a91822cf037d52e3af1ad5a74",
+          "steps": [
+            "XHTMLの本文領域のみを構造化データ（段落・見出し・ルビ・傍点）へ変換",
+            "空行の連続を余白として保持し、作品冒頭と末尾の空行を除去",
+            "外字画像（JIS X 0213 第3・第4水準）22箇所を、注記の面区点番号に対応するUnicode文字へ置換",
+            "字句の変更・現代語化・要約・改行の追加は行っていない"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aozora-2381",
+      "aozoraWorkId": 2381,
+      "title": "瓶詰地獄",
+      "author": "夢野久作",
+      "authorDied": "1936-03-11",
+      "persons": [
+        {
+          "personId": "000096",
+          "name": "夢野久作",
+          "role": "著者",
+          "born": "1889-01-04",
+          "died": "1936-03-11",
+          "copyrightFlag": "なし"
+        }
+      ],
+      "translator": {
+        "present": false,
+        "names": []
+      },
+      "originalLanguage": "ja",
+      "copyright": {
+        "state": "expired",
+        "workFlag": "なし",
+        "detail": "青空文庫の作品著作権フラグ・人物著作権フラグがともに「なし」。著者の没年（1936年）からも日本での保護期間の満了を確認"
+      },
+      "commercialUse": {
+        "allowed": true,
+        "basis": "青空文庫収録ファイルの取り扱い規準「著作権の切れている作品」: ファイルは有償・無償であるかを問わず、自由に複製・再配布・共有できる",
+        "basisUrl": "https://www.aozora.gr.jp/guide/kijyunn.html"
+      },
+      "regions": [
+        "JP"
+      ],
+      "status": "cleared",
+      "statusNote": "",
+      "checkedAt": "2026-12-18T01:15:33.856Z",
+      "checkedBy": "scripts/import-aozora.ts（青空文庫の作品一覧CSVと図書カードによる自動確認）",
+      "checks": [
+        {
+          "id": "csv-row",
+          "label": "青空文庫の作品一覧に作品の行がある",
+          "ok": true,
+          "detail": "1行（人物ごと）"
+        },
+        {
+          "id": "work-flag",
+          "label": "作品著作権フラグが「なし」",
+          "ok": true,
+          "detail": "作品著作権フラグ: なし"
+        },
+        {
+          "id": "person-flag",
+          "label": "関係する全人物の人物著作権フラグが「なし」",
+          "ok": true,
+          "detail": "夢野久作（著者）: なし"
+        },
+        {
+          "id": "card-notice",
+          "label": "図書カードに著作権存続の表示がない",
+          "ok": true,
+          "detail": "表示なし"
+        },
+        {
+          "id": "card-link",
+          "label": "図書カードと作品一覧が同じXHTMLファイルを指す",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000096/files/2381_13352.html"
+        },
+        {
+          "id": "card-url",
+          "label": "作品一覧の図書カードURLが一致",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000096/card2381.html"
+        },
+        {
+          "id": "single-author",
+          "label": "著者が1人で、著者以外の関与者がいない（共同著作物でない）",
+          "ok": true,
+          "detail": "夢野久作（著者）"
+        },
+        {
+          "id": "no-translator",
+          "label": "翻訳者がいない（翻訳作品でない）",
+          "ok": true,
+          "detail": "翻訳者なし"
+        },
+        {
+          "id": "original-ja",
+          "label": "日本語の原著（原題の記載がなく、日本語の文字遣い種別）",
+          "ok": true,
+          "detail": "原題: なし、文字遣い種別: 新字新仮名"
+        },
+        {
+          "id": "jp-term",
+          "label": "日本での保護期間が満了（没年による補助確認）",
+          "ok": true,
+          "detail": "著者の没年 1936年"
+        },
+        {
+          "id": "bibliography",
+          "label": "底本と入力者の記載がある",
+          "ok": true,
+          "detail": "底本1件、入力: 林裕司、校正: 浜野智"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "図書カード",
+          "url": "https://www.aozora.gr.jp/cards/000096/card2381.html"
+        },
+        {
+          "label": "作家別作品一覧CSV（拡張版）",
+          "url": "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip"
+        },
+        {
+          "label": "青空文庫収録ファイルの取り扱い規準",
+          "url": "https://www.aozora.gr.jp/guide/kijyunn.html"
+        }
+      ],
+      "teihon": [
+        {
+          "title": "夢野久作怪奇幻想傑作選　あやかしの鼓",
+          "publisher": "角川ホラー文庫、角川書店",
+          "firstEdition": "1998（平成10）年4月10日",
+          "inputEdition": "",
+          "proofEdition": "",
+          "parentTitle": "",
+          "parentPublisher": "",
+          "parentFirstEdition": ""
+        }
+      ],
+      "inputBy": "林裕司",
+      "proofBy": "浜野智",
+      "files": {
+        "cardUrl": "https://www.aozora.gr.jp/cards/000096/card2381.html",
+        "xhtmlUrl": "https://www.aozora.gr.jp/cards/000096/files/2381_13352.html",
+        "aozoraPublished": "1998-11-10",
+        "aozoraUpdated": "2019-04-21",
+        "xhtmlUpdated": "2019-04-21",
+        "xhtmlRevisions": "2"
+      },
+      "textOrigin": "original",
+      "original": {
+        "url": "https://www.aozora.gr.jp/cards/000096/files/2381_13352.html",
+        "fetchedAt": "2026-12-17T05:16:41.339Z",
+        "sha256": "40131af4befaf98e729089f8103805f0001d9c5685977ea198642444d2b3b62d",
+        "bytes": 30487,
+        "encoding": "Shift_JIS",
+        "storageKey": "raw/aozora/2381/2381_13352.html",
+        "cardSha256": "7276824e83ccb353e91e469836ae21c670ce08d816a3b6616953f46cf914faa3",
+        "cardStorageKey": "raw/aozora/2381/card2381.html"
+      },
+      "display": {
+        "sha256": "b94290c8247797a80aa644524bc6a3da291f9db823585cffc1b1e702fe9d8d95",
+        "storageKey": "display/v1/works/aozora-2381.json",
+        "title": "瓶詰地獄",
+        "author": "夢野久作"
+      },
+      "processing": [
+        {
+          "at": "2026-12-18T01:12:55.735Z",
+          "tool": "scripts/import-aozora.ts + scripts/aozora/parse.ts",
+          "displaySha256": "b94290c8247797a80aa644524bc6a3da291f9db823585cffc1b1e702fe9d8d95",
+          "steps": [
+            "XHTMLの本文領域のみを構造化データ（段落・見出し・ルビ・傍点）へ変換",
+            "空行の連続を余白として保持し、作品冒頭と末尾の空行を除去",
+            "入力者注のうち字句を変えないもの（レイアウト指定・「ママ」注記）を除去",
+            "外字画像（JIS X 0213 第3・第4水準）9箇所を、注記の面区点番号に対応するUnicode文字へ置換",
+            "字句の変更・現代語化・要約・改行の追加は行っていない"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aozora-45245",
+      "aozoraWorkId": 45245,
+      "title": "高瀬舟",
+      "author": "森鴎外",
+      "authorDied": "1922-07-09",
+      "persons": [
+        {
+          "personId": "000129",
+          "name": "森鴎外",
+          "role": "著者",
+          "born": "1862-02-17",
+          "died": "1922-07-09",
+          "copyrightFlag": "なし"
+        }
+      ],
+      "translator": {
+        "present": false,
+        "names": []
+      },
+      "originalLanguage": "ja",
+      "copyright": {
+        "state": "expired",
+        "workFlag": "なし",
+        "detail": "青空文庫の作品著作権フラグ・人物著作権フラグがともに「なし」。著者の没年（1922年）からも日本での保護期間の満了を確認"
+      },
+      "commercialUse": {
+        "allowed": true,
+        "basis": "青空文庫収録ファイルの取り扱い規準「著作権の切れている作品」: ファイルは有償・無償であるかを問わず、自由に複製・再配布・共有できる",
+        "basisUrl": "https://www.aozora.gr.jp/guide/kijyunn.html"
+      },
+      "regions": [
+        "JP"
+      ],
+      "status": "cleared",
+      "statusNote": "",
+      "checkedAt": "2026-12-18T01:15:33.856Z",
+      "checkedBy": "scripts/import-aozora.ts（青空文庫の作品一覧CSVと図書カードによる自動確認）",
+      "checks": [
+        {
+          "id": "csv-row",
+          "label": "青空文庫の作品一覧に作品の行がある",
+          "ok": true,
+          "detail": "1行（人物ごと）"
+        },
+        {
+          "id": "work-flag",
+          "label": "作品著作権フラグが「なし」",
+          "ok": true,
+          "detail": "作品著作権フラグ: なし"
+        },
+        {
+          "id": "person-flag",
+          "label": "関係する全人物の人物著作権フラグが「なし」",
+          "ok": true,
+          "detail": "森鴎外（著者）: なし"
+        },
+        {
+          "id": "card-notice",
+          "label": "図書カードに著作権存続の表示がない",
+          "ok": true,
+          "detail": "表示なし"
+        },
+        {
+          "id": "card-link",
+          "label": "図書カードと作品一覧が同じXHTMLファイルを指す",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000129/files/45245_22007.html"
+        },
+        {
+          "id": "card-url",
+          "label": "作品一覧の図書カードURLが一致",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000129/card45245.html"
+        },
+        {
+          "id": "single-author",
+          "label": "著者が1人で、著者以外の関与者がいない（共同著作物でない）",
+          "ok": true,
+          "detail": "森鴎外（著者）"
+        },
+        {
+          "id": "no-translator",
+          "label": "翻訳者がいない（翻訳作品でない）",
+          "ok": true,
+          "detail": "翻訳者なし"
+        },
+        {
+          "id": "original-ja",
+          "label": "日本語の原著（原題の記載がなく、日本語の文字遣い種別）",
+          "ok": true,
+          "detail": "原題: なし、文字遣い種別: 新字新仮名"
+        },
+        {
+          "id": "jp-term",
+          "label": "日本での保護期間が満了（没年による補助確認）",
+          "ok": true,
+          "detail": "著者の没年 1922年"
+        },
+        {
+          "id": "bibliography",
+          "label": "底本と入力者の記載がある",
+          "ok": true,
+          "detail": "底本1件、入力: kompass、校正: 土屋隆"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "図書カード",
+          "url": "https://www.aozora.gr.jp/cards/000129/card45245.html"
+        },
+        {
+          "label": "作家別作品一覧CSV（拡張版）",
+          "url": "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip"
+        },
+        {
+          "label": "青空文庫収録ファイルの取り扱い規準",
+          "url": "https://www.aozora.gr.jp/guide/kijyunn.html"
+        }
+      ],
+      "teihon": [
+        {
+          "title": "山椒大夫・高瀬舟他四篇",
+          "publisher": "岩波文庫、岩波書店",
+          "firstEdition": "1938（昭和13）年7月1日",
+          "inputEdition": "1967（昭和42）年6月16日第34刷改版、1991（平成3）年12月5日第66刷",
+          "proofEdition": "1967（昭和42）年6月16日第34刷改版、1995（平成7）年12月5日第74刷",
+          "parentTitle": "",
+          "parentPublisher": "",
+          "parentFirstEdition": ""
+        }
+      ],
+      "inputBy": "kompass",
+      "proofBy": "土屋隆",
+      "files": {
+        "cardUrl": "https://www.aozora.gr.jp/cards/000129/card45245.html",
+        "xhtmlUrl": "https://www.aozora.gr.jp/cards/000129/files/45245_22007.html",
+        "aozoraPublished": "2006-04-20",
+        "aozoraUpdated": "2014-09-18",
+        "xhtmlUpdated": "2011-04-27",
+        "xhtmlRevisions": "1"
+      },
+      "textOrigin": "original",
+      "original": {
+        "url": "https://www.aozora.gr.jp/cards/000129/files/45245_22007.html",
+        "fetchedAt": "2026-12-17T05:17:26.360Z",
+        "sha256": "20b6db066b5589d7c218733cbc992896213188de1c6affd6a69651416df158a1",
+        "bytes": 27310,
+        "encoding": "Shift_JIS",
+        "storageKey": "raw/aozora/45245/45245_22007.html",
+        "cardSha256": "c8a46e384b2bdde1ad8b803e9085d0b0f0c1ad9ffa2dfd71b9a7acc39e73ebff",
+        "cardStorageKey": "raw/aozora/45245/card45245.html"
+      },
+      "display": {
+        "sha256": "741a07af65656884a2e084bfa39064e97a695d88d1cadbb3441bc5b4f886f8c9",
+        "storageKey": "display/v1/works/aozora-45245.json",
+        "title": "高瀬舟",
+        "author": "森鴎外"
+      },
+      "processing": [
+        {
+          "at": "2026-12-18T01:12:55.735Z",
+          "tool": "scripts/import-aozora.ts + scripts/aozora/parse.ts",
+          "displaySha256": "741a07af65656884a2e084bfa39064e97a695d88d1cadbb3441bc5b4f886f8c9",
+          "steps": [
+            "XHTMLの本文領域のみを構造化データ（段落・見出し・ルビ・傍点）へ変換",
+            "空行の連続を余白として保持し、作品冒頭と末尾の空行を除去",
+            "字句の変更・現代語化・要約・改行の追加は行っていない"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aozora-42",
+      "aozoraWorkId": 42,
+      "title": "鼻",
+      "author": "芥川竜之介",
+      "authorDied": "1927-07-24",
+      "persons": [
+        {
+          "personId": "000879",
+          "name": "芥川竜之介",
+          "role": "著者",
+          "born": "1892-03-01",
+          "died": "1927-07-24",
+          "copyrightFlag": "なし"
+        }
+      ],
+      "translator": {
+        "present": false,
+        "names": []
+      },
+      "originalLanguage": "ja",
+      "copyright": {
+        "state": "expired",
+        "workFlag": "なし",
+        "detail": "青空文庫の作品著作権フラグ・人物著作権フラグがともに「なし」。著者の没年（1927年）からも日本での保護期間の満了を確認"
+      },
+      "commercialUse": {
+        "allowed": true,
+        "basis": "青空文庫収録ファイルの取り扱い規準「著作権の切れている作品」: ファイルは有償・無償であるかを問わず、自由に複製・再配布・共有できる",
+        "basisUrl": "https://www.aozora.gr.jp/guide/kijyunn.html"
+      },
+      "regions": [
+        "JP"
+      ],
+      "status": "cleared",
+      "statusNote": "",
+      "checkedAt": "2026-12-18T01:15:33.856Z",
+      "checkedBy": "scripts/import-aozora.ts（青空文庫の作品一覧CSVと図書カードによる自動確認）",
+      "checks": [
+        {
+          "id": "csv-row",
+          "label": "青空文庫の作品一覧に作品の行がある",
+          "ok": true,
+          "detail": "1行（人物ごと）"
+        },
+        {
+          "id": "work-flag",
+          "label": "作品著作権フラグが「なし」",
+          "ok": true,
+          "detail": "作品著作権フラグ: なし"
+        },
+        {
+          "id": "person-flag",
+          "label": "関係する全人物の人物著作権フラグが「なし」",
+          "ok": true,
+          "detail": "芥川竜之介（著者）: なし"
+        },
+        {
+          "id": "card-notice",
+          "label": "図書カードに著作権存続の表示がない",
+          "ok": true,
+          "detail": "表示なし"
+        },
+        {
+          "id": "card-link",
+          "label": "図書カードと作品一覧が同じXHTMLファイルを指す",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000879/files/42_15228.html"
+        },
+        {
+          "id": "card-url",
+          "label": "作品一覧の図書カードURLが一致",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000879/card42.html"
+        },
+        {
+          "id": "single-author",
+          "label": "著者が1人で、著者以外の関与者がいない（共同著作物でない）",
+          "ok": true,
+          "detail": "芥川竜之介（著者）"
+        },
+        {
+          "id": "no-translator",
+          "label": "翻訳者がいない（翻訳作品でない）",
+          "ok": true,
+          "detail": "翻訳者なし"
+        },
+        {
+          "id": "original-ja",
+          "label": "日本語の原著（原題の記載がなく、日本語の文字遣い種別）",
+          "ok": true,
+          "detail": "原題: なし、文字遣い種別: 新字新仮名"
+        },
+        {
+          "id": "jp-term",
+          "label": "日本での保護期間が満了（没年による補助確認）",
+          "ok": true,
+          "detail": "著者の没年 1927年"
+        },
+        {
+          "id": "bibliography",
+          "label": "底本と入力者の記載がある",
+          "ok": true,
+          "detail": "底本1件、入力: 野口英司、平山誠、校正: もりみつじゅんじ"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "図書カード",
+          "url": "https://www.aozora.gr.jp/cards/000879/card42.html"
+        },
+        {
+          "label": "作家別作品一覧CSV（拡張版）",
+          "url": "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip"
+        },
+        {
+          "label": "青空文庫収録ファイルの取り扱い規準",
+          "url": "https://www.aozora.gr.jp/guide/kijyunn.html"
+        }
+      ],
+      "teihon": [
+        {
+          "title": "芥川龍之介全集1",
+          "publisher": "ちくま文庫、筑摩書房",
+          "firstEdition": "1986（昭和61）年9月24日",
+          "inputEdition": "1997（平成9）年4月15日第14刷",
+          "proofEdition": "",
+          "parentTitle": "筑摩全集類聚版芥川龍之介全集",
+          "parentPublisher": "筑摩書房",
+          "parentFirstEdition": "1971（昭和46）年3月～1971（昭和46）年11月"
+        }
+      ],
+      "inputBy": "野口英司、平山誠",
+      "proofBy": "もりみつじゅんじ",
+      "files": {
+        "cardUrl": "https://www.aozora.gr.jp/cards/000879/card42.html",
+        "xhtmlUrl": "https://www.aozora.gr.jp/cards/000879/files/42_15228.html",
+        "aozoraPublished": "1997-11-04",
+        "aozoraUpdated": "2014-09-17",
+        "xhtmlUpdated": "2011-05-21",
+        "xhtmlRevisions": "1"
+      },
+      "textOrigin": "original",
+      "original": {
+        "url": "https://www.aozora.gr.jp/cards/000879/files/42_15228.html",
+        "fetchedAt": "2026-12-17T05:16:59.344Z",
+        "sha256": "646d4948414bc1d231375208421342657b82206f71979eac541f1e8f8b561174",
+        "bytes": 22756,
+        "encoding": "Shift_JIS",
+        "storageKey": "raw/aozora/42/42_15228.html",
+        "cardSha256": "6bda5c85096cdc9b812250616442006e6efe0b4f9931fd36c5726fa7ef6d1f86",
+        "cardStorageKey": "raw/aozora/42/card42.html"
+      },
+      "display": {
+        "sha256": "7cef9021f697b94c21da908df5caf64127172aeabc8499be26d18eb5f101d9d5",
+        "storageKey": "display/v1/works/aozora-42.json",
+        "title": "鼻",
+        "author": "芥川龍之介"
+      },
+      "processing": [
+        {
+          "at": "2026-12-18T01:12:55.735Z",
+          "tool": "scripts/import-aozora.ts + scripts/aozora/parse.ts",
+          "displaySha256": "7cef9021f697b94c21da908df5caf64127172aeabc8499be26d18eb5f101d9d5",
+          "steps": [
+            "XHTMLの本文領域のみを構造化データ（段落・見出し・ルビ・傍点）へ変換",
+            "空行の連続を余白として保持し、作品冒頭と末尾の空行を除去",
+            "字句の変更・現代語化・要約・改行の追加は行っていない"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aozora-54372",
+      "aozoraWorkId": 54372,
+      "title": "赤い蝋燭と人魚",
+      "author": "小川未明",
+      "authorDied": "1961-05-11",
+      "persons": [
+        {
+          "personId": "001475",
+          "name": "小川未明",
+          "role": "著者",
+          "born": "1882-04-07",
+          "died": "1961-05-11",
+          "copyrightFlag": "なし"
+        }
+      ],
+      "translator": {
+        "present": false,
+        "names": []
+      },
+      "originalLanguage": "ja",
+      "copyright": {
+        "state": "expired",
+        "workFlag": "なし",
+        "detail": "青空文庫の作品著作権フラグ・人物著作権フラグがともに「なし」。著者の没年（1961年）からも日本での保護期間の満了を確認"
+      },
+      "commercialUse": {
+        "allowed": true,
+        "basis": "青空文庫収録ファイルの取り扱い規準「著作権の切れている作品」: ファイルは有償・無償であるかを問わず、自由に複製・再配布・共有できる",
+        "basisUrl": "https://www.aozora.gr.jp/guide/kijyunn.html"
+      },
+      "regions": [
+        "JP"
+      ],
+      "status": "cleared",
+      "statusNote": "",
+      "checkedAt": "2026-12-18T01:15:33.856Z",
+      "checkedBy": "scripts/import-aozora.ts（青空文庫の作品一覧CSVと図書カードによる自動確認）",
+      "checks": [
+        {
+          "id": "csv-row",
+          "label": "青空文庫の作品一覧に作品の行がある",
+          "ok": true,
+          "detail": "1行（人物ごと）"
+        },
+        {
+          "id": "work-flag",
+          "label": "作品著作権フラグが「なし」",
+          "ok": true,
+          "detail": "作品著作権フラグ: なし"
+        },
+        {
+          "id": "person-flag",
+          "label": "関係する全人物の人物著作権フラグが「なし」",
+          "ok": true,
+          "detail": "小川未明（著者）: なし"
+        },
+        {
+          "id": "card-notice",
+          "label": "図書カードに著作権存続の表示がない",
+          "ok": true,
+          "detail": "表示なし"
+        },
+        {
+          "id": "card-link",
+          "label": "図書カードと作品一覧が同じXHTMLファイルを指す",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/001475/files/54372_46225.html"
+        },
+        {
+          "id": "card-url",
+          "label": "作品一覧の図書カードURLが一致",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/001475/card54372.html"
+        },
+        {
+          "id": "single-author",
+          "label": "著者が1人で、著者以外の関与者がいない（共同著作物でない）",
+          "ok": true,
+          "detail": "小川未明（著者）"
+        },
+        {
+          "id": "no-translator",
+          "label": "翻訳者がいない（翻訳作品でない）",
+          "ok": true,
+          "detail": "翻訳者なし"
+        },
+        {
+          "id": "original-ja",
+          "label": "日本語の原著（原題の記載がなく、日本語の文字遣い種別）",
+          "ok": true,
+          "detail": "原題: なし、文字遣い種別: 新字新仮名"
+        },
+        {
+          "id": "jp-term",
+          "label": "日本での保護期間が満了（没年による補助確認）",
+          "ok": true,
+          "detail": "著者の没年 1961年"
+        },
+        {
+          "id": "bibliography",
+          "label": "底本と入力者の記載がある",
+          "ok": true,
+          "detail": "底本1件、入力: 門田裕志、校正: 仙酔ゑびす"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "図書カード",
+          "url": "https://www.aozora.gr.jp/cards/001475/card54372.html"
+        },
+        {
+          "label": "作家別作品一覧CSV（拡張版）",
+          "url": "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip"
+        },
+        {
+          "label": "青空文庫収録ファイルの取り扱い規準",
+          "url": "https://www.aozora.gr.jp/guide/kijyunn.html"
+        }
+      ],
+      "teihon": [
+        {
+          "title": "文豪怪談傑作選　小川未明集　幽霊船",
+          "publisher": "ちくま文庫、筑摩書房",
+          "firstEdition": "2008（平成20）年8月10日",
+          "inputEdition": "2010（平成22）年5月25日第2刷",
+          "proofEdition": "2010（平成22）年5月25日第2刷",
+          "parentTitle": "日本児童文学大系5",
+          "parentPublisher": "ほるぷ出版",
+          "parentFirstEdition": "1977（昭和52）年11月"
+        }
+      ],
+      "inputBy": "門田裕志",
+      "proofBy": "仙酔ゑびす",
+      "files": {
+        "cardUrl": "https://www.aozora.gr.jp/cards/001475/card54372.html",
+        "xhtmlUrl": "https://www.aozora.gr.jp/cards/001475/files/54372_46225.html",
+        "aozoraPublished": "2012-01-01",
+        "aozoraUpdated": "2014-09-16",
+        "xhtmlUpdated": "2012-01-01",
+        "xhtmlRevisions": "0"
+      },
+      "textOrigin": "original",
+      "original": {
+        "url": "https://www.aozora.gr.jp/cards/001475/files/54372_46225.html",
+        "fetchedAt": "2026-12-17T05:16:53.341Z",
+        "sha256": "a976a5fe9f0bcdbc534f5eecc57b6676353fdd830726edc027aa5201adcb802f",
+        "bytes": 20365,
+        "encoding": "Shift_JIS",
+        "storageKey": "raw/aozora/54372/54372_46225.html",
+        "cardSha256": "f6a2f0d5f772004413b1f5cdb12b9c59ec58ccb56e2f6a0f29fd0fc75521d267",
+        "cardStorageKey": "raw/aozora/54372/card54372.html"
+      },
+      "display": {
+        "sha256": "c1296d706860a47de51d30f1f45aeb171f5883bf80d80fbce8850030bfb51f9c",
+        "storageKey": "display/v1/works/aozora-54372.json",
+        "title": "赤い蝋燭と人魚",
+        "author": "小川未明"
+      },
+      "processing": [
+        {
+          "at": "2026-12-18T01:12:55.735Z",
+          "tool": "scripts/import-aozora.ts + scripts/aozora/parse.ts",
+          "displaySha256": "c1296d706860a47de51d30f1f45aeb171f5883bf80d80fbce8850030bfb51f9c",
+          "steps": [
+            "XHTMLの本文領域のみを構造化データ（段落・見出し・ルビ・傍点）へ変換",
+            "空行の連続を余白として保持し、作品冒頭と末尾の空行を除去",
+            "字句の変更・現代語化・要約・改行の追加は行っていない"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aozora-424",
+      "aozoraWorkId": 424,
+      "title": "檸檬",
+      "author": "梶井基次郎",
+      "authorDied": "1932-03-24",
+      "persons": [
+        {
+          "personId": "000074",
+          "name": "梶井基次郎",
+          "role": "著者",
+          "born": "1901-02-17",
+          "died": "1932-03-24",
+          "copyrightFlag": "なし"
+        }
+      ],
+      "translator": {
+        "present": false,
+        "names": []
+      },
+      "originalLanguage": "ja",
+      "copyright": {
+        "state": "expired",
+        "workFlag": "なし",
+        "detail": "青空文庫の作品著作権フラグ・人物著作権フラグがともに「なし」。著者の没年（1932年）からも日本での保護期間の満了を確認"
+      },
+      "commercialUse": {
+        "allowed": true,
+        "basis": "青空文庫収録ファイルの取り扱い規準「著作権の切れている作品」: ファイルは有償・無償であるかを問わず、自由に複製・再配布・共有できる",
+        "basisUrl": "https://www.aozora.gr.jp/guide/kijyunn.html"
+      },
+      "regions": [
+        "JP"
+      ],
+      "status": "cleared",
+      "statusNote": "",
+      "checkedAt": "2026-12-18T01:15:33.856Z",
+      "checkedBy": "scripts/import-aozora.ts（青空文庫の作品一覧CSVと図書カードによる自動確認）",
+      "checks": [
+        {
+          "id": "csv-row",
+          "label": "青空文庫の作品一覧に作品の行がある",
+          "ok": true,
+          "detail": "1行（人物ごと）"
+        },
+        {
+          "id": "work-flag",
+          "label": "作品著作権フラグが「なし」",
+          "ok": true,
+          "detail": "作品著作権フラグ: なし"
+        },
+        {
+          "id": "person-flag",
+          "label": "関係する全人物の人物著作権フラグが「なし」",
+          "ok": true,
+          "detail": "梶井基次郎（著者）: なし"
+        },
+        {
+          "id": "card-notice",
+          "label": "図書カードに著作権存続の表示がない",
+          "ok": true,
+          "detail": "表示なし"
+        },
+        {
+          "id": "card-link",
+          "label": "図書カードと作品一覧が同じXHTMLファイルを指す",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000074/files/424_19826.html"
+        },
+        {
+          "id": "card-url",
+          "label": "作品一覧の図書カードURLが一致",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000074/card424.html"
+        },
+        {
+          "id": "single-author",
+          "label": "著者が1人で、著者以外の関与者がいない（共同著作物でない）",
+          "ok": true,
+          "detail": "梶井基次郎（著者）"
+        },
+        {
+          "id": "no-translator",
+          "label": "翻訳者がいない（翻訳作品でない）",
+          "ok": true,
+          "detail": "翻訳者なし"
+        },
+        {
+          "id": "original-ja",
+          "label": "日本語の原著（原題の記載がなく、日本語の文字遣い種別）",
+          "ok": true,
+          "detail": "原題: なし、文字遣い種別: 新字新仮名"
+        },
+        {
+          "id": "jp-term",
+          "label": "日本での保護期間が満了（没年による補助確認）",
+          "ok": true,
+          "detail": "著者の没年 1932年"
+        },
+        {
+          "id": "bibliography",
+          "label": "底本と入力者の記載がある",
+          "ok": true,
+          "detail": "底本1件、入力: j.utiyama、校正: 野口英司"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "図書カード",
+          "url": "https://www.aozora.gr.jp/cards/000074/card424.html"
+        },
+        {
+          "label": "作家別作品一覧CSV（拡張版）",
+          "url": "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip"
+        },
+        {
+          "label": "青空文庫収録ファイルの取り扱い規準",
+          "url": "https://www.aozora.gr.jp/guide/kijyunn.html"
+        }
+      ],
+      "teihon": [
+        {
+          "title": "檸檬・ある心の風景　他二十編",
+          "publisher": "旺文社文庫、旺文社",
+          "firstEdition": "1972（昭和47）年12月10日",
+          "inputEdition": "1974（昭和49）年第4刷",
+          "proofEdition": "1974（昭和49）年第4刷",
+          "parentTitle": "",
+          "parentPublisher": "",
+          "parentFirstEdition": ""
+        }
+      ],
+      "inputBy": "j.utiyama",
+      "proofBy": "野口英司",
+      "files": {
+        "cardUrl": "https://www.aozora.gr.jp/cards/000074/card424.html",
+        "xhtmlUrl": "https://www.aozora.gr.jp/cards/000074/files/424_19826.html",
+        "aozoraPublished": "1998-08-31",
+        "aozoraUpdated": "2016-07-05",
+        "xhtmlUpdated": "2016-07-05",
+        "xhtmlRevisions": "4"
+      },
+      "textOrigin": "original",
+      "original": {
+        "url": "https://www.aozora.gr.jp/cards/000074/files/424_19826.html",
+        "fetchedAt": "2026-12-17T05:16:44.339Z",
+        "sha256": "5e3e8a10842d7bea38106c953e30c353c295af9b0126abbf3f933b06f4b62a17",
+        "bytes": 18187,
+        "encoding": "Shift_JIS",
+        "storageKey": "raw/aozora/424/424_19826.html",
+        "cardSha256": "2b7e5e0c3828881b93fb974a289b3a82923f926e4122ea1bd2f0d7ade75ae7ad",
+        "cardStorageKey": "raw/aozora/424/card424.html"
+      },
+      "display": {
+        "sha256": "f1b27b822245173c2ce80092128a35be9cd1fe74a31e5216b51428f30136d67f",
+        "storageKey": "display/v1/works/aozora-424.json",
+        "title": "檸檬",
+        "author": "梶井基次郎"
+      },
+      "processing": [
+        {
+          "at": "2026-12-18T01:12:55.735Z",
+          "tool": "scripts/import-aozora.ts + scripts/aozora/parse.ts",
+          "displaySha256": "f1b27b822245173c2ce80092128a35be9cd1fe74a31e5216b51428f30136d67f",
+          "steps": [
+            "XHTMLの本文領域のみを構造化データ（段落・見出し・ルビ・傍点）へ変換",
+            "空行の連続を余白として保持し、作品冒頭と末尾の空行を除去",
+            "外字画像（JIS X 0213 第3・第4水準）1箇所を、注記の面区点番号に対応するUnicode文字へ置換",
+            "字句の変更・現代語化・要約・改行の追加は行っていない"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aozora-46605",
+      "aozoraWorkId": 46605,
+      "title": "やまなし",
+      "author": "宮沢賢治",
+      "authorDied": "1933-09-21",
+      "persons": [
+        {
+          "personId": "000081",
+          "name": "宮沢賢治",
+          "role": "著者",
+          "born": "1896-08-27",
+          "died": "1933-09-21",
+          "copyrightFlag": "なし"
+        }
+      ],
+      "translator": {
+        "present": false,
+        "names": []
+      },
+      "originalLanguage": "ja",
+      "copyright": {
+        "state": "expired",
+        "workFlag": "なし",
+        "detail": "青空文庫の作品著作権フラグ・人物著作権フラグがともに「なし」。著者の没年（1933年）からも日本での保護期間の満了を確認"
+      },
+      "commercialUse": {
+        "allowed": true,
+        "basis": "青空文庫収録ファイルの取り扱い規準「著作権の切れている作品」: ファイルは有償・無償であるかを問わず、自由に複製・再配布・共有できる",
+        "basisUrl": "https://www.aozora.gr.jp/guide/kijyunn.html"
+      },
+      "regions": [
+        "JP"
+      ],
+      "status": "cleared",
+      "statusNote": "",
+      "checkedAt": "2026-12-18T01:15:33.856Z",
+      "checkedBy": "scripts/import-aozora.ts（青空文庫の作品一覧CSVと図書カードによる自動確認）",
+      "checks": [
+        {
+          "id": "csv-row",
+          "label": "青空文庫の作品一覧に作品の行がある",
+          "ok": true,
+          "detail": "1行（人物ごと）"
+        },
+        {
+          "id": "work-flag",
+          "label": "作品著作権フラグが「なし」",
+          "ok": true,
+          "detail": "作品著作権フラグ: なし"
+        },
+        {
+          "id": "person-flag",
+          "label": "関係する全人物の人物著作権フラグが「なし」",
+          "ok": true,
+          "detail": "宮沢賢治（著者）: なし"
+        },
+        {
+          "id": "card-notice",
+          "label": "図書カードに著作権存続の表示がない",
+          "ok": true,
+          "detail": "表示なし"
+        },
+        {
+          "id": "card-link",
+          "label": "図書カードと作品一覧が同じXHTMLファイルを指す",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000081/files/46605_31178.html"
+        },
+        {
+          "id": "card-url",
+          "label": "作品一覧の図書カードURLが一致",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000081/card46605.html"
+        },
+        {
+          "id": "single-author",
+          "label": "著者が1人で、著者以外の関与者がいない（共同著作物でない）",
+          "ok": true,
+          "detail": "宮沢賢治（著者）"
+        },
+        {
+          "id": "no-translator",
+          "label": "翻訳者がいない（翻訳作品でない）",
+          "ok": true,
+          "detail": "翻訳者なし"
+        },
+        {
+          "id": "original-ja",
+          "label": "日本語の原著（原題の記載がなく、日本語の文字遣い種別）",
+          "ok": true,
+          "detail": "原題: なし、文字遣い種別: 新字新仮名"
+        },
+        {
+          "id": "jp-term",
+          "label": "日本での保護期間が満了（没年による補助確認）",
+          "ok": true,
+          "detail": "著者の没年 1933年"
+        },
+        {
+          "id": "bibliography",
+          "label": "底本と入力者の記載がある",
+          "ok": true,
+          "detail": "底本1件、入力: 蒋龍、校正: noriko saito"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "図書カード",
+          "url": "https://www.aozora.gr.jp/cards/000081/card46605.html"
+        },
+        {
+          "label": "作家別作品一覧CSV（拡張版）",
+          "url": "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip"
+        },
+        {
+          "label": "青空文庫収録ファイルの取り扱い規準",
+          "url": "https://www.aozora.gr.jp/guide/kijyunn.html"
+        }
+      ],
+      "teihon": [
+        {
+          "title": "新編風の又三郎",
+          "publisher": "新潮文庫、新潮社",
+          "firstEdition": "1989（平成元）年2月25日",
+          "inputEdition": "1989（平成元）年6月10日2刷",
+          "proofEdition": "2005（平成17）年2月5日第22刷",
+          "parentTitle": "",
+          "parentPublisher": "",
+          "parentFirstEdition": ""
+        }
+      ],
+      "inputBy": "蒋龍",
+      "proofBy": "noriko saito",
+      "files": {
+        "cardUrl": "https://www.aozora.gr.jp/cards/000081/card46605.html",
+        "xhtmlUrl": "https://www.aozora.gr.jp/cards/000081/files/46605_31178.html",
+        "aozoraPublished": "2008-05-24",
+        "aozoraUpdated": "2014-09-21",
+        "xhtmlUpdated": "2013-07-08",
+        "xhtmlRevisions": "1"
+      },
+      "textOrigin": "original",
+      "original": {
+        "url": "https://www.aozora.gr.jp/cards/000081/files/46605_31178.html",
+        "fetchedAt": "2026-12-17T05:16:56.324Z",
+        "sha256": "2b5f52025d42ceb2465f34b80c58e9d47cce2c92364ed163d629e0bd86ab987f",
+        "bytes": 11511,
+        "encoding": "Shift_JIS",
+        "storageKey": "raw/aozora/46605/46605_31178.html",
+        "cardSha256": "4d96add5dcd5d9a2170c645041912350f5defb4e2620634c1ba294d72c6c93c0",
+        "cardStorageKey": "raw/aozora/46605/card46605.html"
+      },
+      "display": {
+        "sha256": "2d577c049894b9050706d8ff1d9240eb66ee5165b758763ef2b705199e39518c",
+        "storageKey": "display/v1/works/aozora-46605.json",
+        "title": "やまなし",
+        "author": "宮沢賢治"
+      },
+      "processing": [
+        {
+          "at": "2026-12-18T01:12:55.735Z",
+          "tool": "scripts/import-aozora.ts + scripts/aozora/parse.ts",
+          "displaySha256": "2d577c049894b9050706d8ff1d9240eb66ee5165b758763ef2b705199e39518c",
+          "steps": [
+            "XHTMLの本文領域のみを構造化データ（段落・見出し・ルビ・傍点）へ変換",
+            "空行の連続を余白として保持し、作品冒頭と末尾の空行を除去",
+            "字句の変更・現代語化・要約・改行の追加は行っていない"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aozora-1409",
+      "aozoraWorkId": 1409,
+      "title": "忘れえぬ人々",
+      "author": "国木田独歩",
+      "authorDied": "1908-06-23",
+      "persons": [
+        {
+          "personId": "000038",
+          "name": "国木田独歩",
+          "role": "著者",
+          "born": "1871-08-30",
+          "died": "1908-06-23",
+          "copyrightFlag": "なし"
+        }
+      ],
+      "translator": {
+        "present": false,
+        "names": []
+      },
+      "originalLanguage": "ja",
+      "copyright": {
+        "state": "expired",
+        "workFlag": "なし",
+        "detail": "青空文庫の作品著作権フラグ・人物著作権フラグがともに「なし」。著者の没年（1908年）からも日本での保護期間の満了を確認"
+      },
+      "commercialUse": {
+        "allowed": true,
+        "basis": "青空文庫収録ファイルの取り扱い規準「著作権の切れている作品」: ファイルは有償・無償であるかを問わず、自由に複製・再配布・共有できる",
+        "basisUrl": "https://www.aozora.gr.jp/guide/kijyunn.html"
+      },
+      "regions": [
+        "JP"
+      ],
+      "status": "cleared",
+      "statusNote": "",
+      "checkedAt": "2026-12-18T01:15:33.856Z",
+      "checkedBy": "scripts/import-aozora.ts（青空文庫の作品一覧CSVと図書カードによる自動確認）",
+      "checks": [
+        {
+          "id": "csv-row",
+          "label": "青空文庫の作品一覧に作品の行がある",
+          "ok": true,
+          "detail": "1行（人物ごと）"
+        },
+        {
+          "id": "work-flag",
+          "label": "作品著作権フラグが「なし」",
+          "ok": true,
+          "detail": "作品著作権フラグ: なし"
+        },
+        {
+          "id": "person-flag",
+          "label": "関係する全人物の人物著作権フラグが「なし」",
+          "ok": true,
+          "detail": "国木田独歩（著者）: なし"
+        },
+        {
+          "id": "card-notice",
+          "label": "図書カードに著作権存続の表示がない",
+          "ok": true,
+          "detail": "表示なし"
+        },
+        {
+          "id": "card-link",
+          "label": "図書カードと作品一覧が同じXHTMLファイルを指す",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000038/files/1409_34798.html"
+        },
+        {
+          "id": "card-url",
+          "label": "作品一覧の図書カードURLが一致",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000038/card1409.html"
+        },
+        {
+          "id": "single-author",
+          "label": "著者が1人で、著者以外の関与者がいない（共同著作物でない）",
+          "ok": true,
+          "detail": "国木田独歩（著者）"
+        },
+        {
+          "id": "no-translator",
+          "label": "翻訳者がいない（翻訳作品でない）",
+          "ok": true,
+          "detail": "翻訳者なし"
+        },
+        {
+          "id": "original-ja",
+          "label": "日本語の原著（原題の記載がなく、日本語の文字遣い種別）",
+          "ok": true,
+          "detail": "原題: なし、文字遣い種別: 新字新仮名"
+        },
+        {
+          "id": "jp-term",
+          "label": "日本での保護期間が満了（没年による補助確認）",
+          "ok": true,
+          "detail": "著者の没年 1908年"
+        },
+        {
+          "id": "bibliography",
+          "label": "底本と入力者の記載がある",
+          "ok": true,
+          "detail": "底本1件、入力: 土屋隆、校正: 蒋龍"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "図書カード",
+          "url": "https://www.aozora.gr.jp/cards/000038/card1409.html"
+        },
+        {
+          "label": "作家別作品一覧CSV（拡張版）",
+          "url": "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip"
+        },
+        {
+          "label": "青空文庫収録ファイルの取り扱い規準",
+          "url": "https://www.aozora.gr.jp/guide/kijyunn.html"
+        }
+      ],
+      "teihon": [
+        {
+          "title": "武蔵野",
+          "publisher": "岩波文庫、岩波書店",
+          "firstEdition": "1939（昭和14）年2月15日第1刷",
+          "inputEdition": "2002（平成14）年4月5日第77刷",
+          "proofEdition": "1995（平成7）年4月5日第70刷",
+          "parentTitle": "武蔵野",
+          "parentPublisher": "民友社",
+          "parentFirstEdition": "1901（明治34）年3月"
+        }
+      ],
+      "inputBy": "土屋隆",
+      "proofBy": "蒋龍",
+      "files": {
+        "cardUrl": "https://www.aozora.gr.jp/cards/000038/card1409.html",
+        "xhtmlUrl": "https://www.aozora.gr.jp/cards/000038/files/1409_34798.html",
+        "aozoraPublished": "2009-04-23",
+        "aozoraUpdated": "2014-09-21",
+        "xhtmlUpdated": "2009-03-28",
+        "xhtmlRevisions": "0"
+      },
+      "textOrigin": "original",
+      "original": {
+        "url": "https://www.aozora.gr.jp/cards/000038/files/1409_34798.html",
+        "fetchedAt": "2026-12-17T05:17:08.368Z",
+        "sha256": "2e186b091db509ef3c6198f9b78232442b5fe9e47c6173871bdb3f5f6b61ddee",
+        "bytes": 41710,
+        "encoding": "Shift_JIS",
+        "storageKey": "raw/aozora/1409/1409_34798.html",
+        "cardSha256": "5cbdab2602f5f257c8b5c498c84f9b52a6766fa4f769c00816fa2a70b9383916",
+        "cardStorageKey": "raw/aozora/1409/card1409.html"
+      },
+      "display": {
+        "sha256": "69fd690261a97cb8fd4cac3b1f19a28afac4cb9cdc136bba14b5965a38e26f01",
+        "storageKey": "display/v1/works/aozora-1409.json",
+        "title": "忘れえぬ人々",
+        "author": "国木田独歩"
+      },
+      "processing": [
+        {
+          "at": "2026-12-18T01:12:55.735Z",
+          "tool": "scripts/import-aozora.ts + scripts/aozora/parse.ts",
+          "displaySha256": "69fd690261a97cb8fd4cac3b1f19a28afac4cb9cdc136bba14b5965a38e26f01",
+          "steps": [
+            "XHTMLの本文領域のみを構造化データ（段落・見出し・ルビ・傍点）へ変換",
+            "空行の連続を余白として保持し、作品冒頭と末尾の空行を除去",
+            "字句の変更・現代語化・要約・改行の追加は行っていない"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aozora-127",
+      "aozoraWorkId": 127,
+      "title": "羅生門",
+      "author": "芥川竜之介",
+      "authorDied": "1927-07-24",
+      "persons": [
+        {
+          "personId": "000879",
+          "name": "芥川竜之介",
+          "role": "著者",
+          "born": "1892-03-01",
+          "died": "1927-07-24",
+          "copyrightFlag": "なし"
+        }
+      ],
+      "translator": {
+        "present": false,
+        "names": []
+      },
+      "originalLanguage": "ja",
+      "copyright": {
+        "state": "expired",
+        "workFlag": "なし",
+        "detail": "青空文庫の作品著作権フラグ・人物著作権フラグがともに「なし」。著者の没年（1927年）からも日本での保護期間の満了を確認"
+      },
+      "commercialUse": {
+        "allowed": true,
+        "basis": "青空文庫収録ファイルの取り扱い規準「著作権の切れている作品」: ファイルは有償・無償であるかを問わず、自由に複製・再配布・共有できる",
+        "basisUrl": "https://www.aozora.gr.jp/guide/kijyunn.html"
+      },
+      "regions": [
+        "JP"
+      ],
+      "status": "cleared",
+      "statusNote": "",
+      "checkedAt": "2026-12-18T01:15:33.856Z",
+      "checkedBy": "scripts/import-aozora.ts（青空文庫の作品一覧CSVと図書カードによる自動確認）",
+      "checks": [
+        {
+          "id": "csv-row",
+          "label": "青空文庫の作品一覧に作品の行がある",
+          "ok": true,
+          "detail": "1行（人物ごと）"
+        },
+        {
+          "id": "work-flag",
+          "label": "作品著作権フラグが「なし」",
+          "ok": true,
+          "detail": "作品著作権フラグ: なし"
+        },
+        {
+          "id": "person-flag",
+          "label": "関係する全人物の人物著作権フラグが「なし」",
+          "ok": true,
+          "detail": "芥川竜之介（著者）: なし"
+        },
+        {
+          "id": "card-notice",
+          "label": "図書カードに著作権存続の表示がない",
+          "ok": true,
+          "detail": "表示なし"
+        },
+        {
+          "id": "card-link",
+          "label": "図書カードと作品一覧が同じXHTMLファイルを指す",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000879/files/127_15260.html"
+        },
+        {
+          "id": "card-url",
+          "label": "作品一覧の図書カードURLが一致",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000879/card127.html"
+        },
+        {
+          "id": "single-author",
+          "label": "著者が1人で、著者以外の関与者がいない（共同著作物でない）",
+          "ok": true,
+          "detail": "芥川竜之介（著者）"
+        },
+        {
+          "id": "no-translator",
+          "label": "翻訳者がいない（翻訳作品でない）",
+          "ok": true,
+          "detail": "翻訳者なし"
+        },
+        {
+          "id": "original-ja",
+          "label": "日本語の原著（原題の記載がなく、日本語の文字遣い種別）",
+          "ok": true,
+          "detail": "原題: なし、文字遣い種別: 新字新仮名"
+        },
+        {
+          "id": "jp-term",
+          "label": "日本での保護期間が満了（没年による補助確認）",
+          "ok": true,
+          "detail": "著者の没年 1927年"
+        },
+        {
+          "id": "bibliography",
+          "label": "底本と入力者の記載がある",
+          "ok": true,
+          "detail": "底本1件、入力: 野口英司、平山誠、校正: もりみつじゅんじ"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "図書カード",
+          "url": "https://www.aozora.gr.jp/cards/000879/card127.html"
+        },
+        {
+          "label": "作家別作品一覧CSV（拡張版）",
+          "url": "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip"
+        },
+        {
+          "label": "青空文庫収録ファイルの取り扱い規準",
+          "url": "https://www.aozora.gr.jp/guide/kijyunn.html"
+        }
+      ],
+      "teihon": [
+        {
+          "title": "芥川龍之介全集1",
+          "publisher": "ちくま文庫、筑摩書房",
+          "firstEdition": "1986（昭和61）年9月24日",
+          "inputEdition": "1997（平成9）年4月15日第14刷",
+          "proofEdition": "",
+          "parentTitle": "筑摩全集類聚　芥川龍之介全集第一巻",
+          "parentPublisher": "筑摩書房",
+          "parentFirstEdition": "1971（昭和46）年3月5日"
+        }
+      ],
+      "inputBy": "野口英司、平山誠",
+      "proofBy": "もりみつじゅんじ",
+      "files": {
+        "cardUrl": "https://www.aozora.gr.jp/cards/000879/card127.html",
+        "xhtmlUrl": "https://www.aozora.gr.jp/cards/000879/files/127_15260.html",
+        "aozoraPublished": "1997-10-29",
+        "aozoraUpdated": "2022-07-16",
+        "xhtmlUpdated": "2022-07-16",
+        "xhtmlRevisions": "2"
+      },
+      "textOrigin": "original",
+      "original": {
+        "url": "https://www.aozora.gr.jp/cards/000879/files/127_15260.html",
+        "fetchedAt": "2026-12-17T05:17:56.373Z",
+        "sha256": "96aa53761067394c36b615f964dd7f8af563f09aebcc6ee0c2b3c46b6038d832",
+        "bytes": 21933,
+        "encoding": "Shift_JIS",
+        "storageKey": "raw/aozora/127/127_15260.html",
+        "cardSha256": "5869785cf3ab181809d6ea95464f75a25a265c2230df9f99dc59ae6051e5fb10",
+        "cardStorageKey": "raw/aozora/127/card127.html"
+      },
+      "display": {
+        "sha256": "129742d4dbd1060241cb96d35eac6586432223cce5c474fe0adf92348eec25ef",
+        "storageKey": "display/v1/works/aozora-127.json",
+        "title": "羅生門",
+        "author": "芥川龍之介"
+      },
+      "processing": [
+        {
+          "at": "2026-12-18T01:12:55.735Z",
+          "tool": "scripts/import-aozora.ts + scripts/aozora/parse.ts",
+          "displaySha256": "129742d4dbd1060241cb96d35eac6586432223cce5c474fe0adf92348eec25ef",
+          "steps": [
+            "XHTMLの本文領域のみを構造化データ（段落・見出し・ルビ・傍点）へ変換",
+            "空行の連続を余白として保持し、作品冒頭と末尾の空行を除去",
+            "外字画像（JIS X 0213 第3・第4水準）3箇所を、注記の面区点番号に対応するUnicode文字へ置換",
+            "字句の変更・現代語化・要約・改行の追加は行っていない"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aozora-211",
+      "aozoraWorkId": 211,
+      "title": "一房の葡萄",
+      "author": "有島武郎",
+      "authorDied": "1923-06-09",
+      "persons": [
+        {
+          "personId": "000025",
+          "name": "有島武郎",
+          "role": "著者",
+          "born": "1878-03-04",
+          "died": "1923-06-09",
+          "copyrightFlag": "なし"
+        }
+      ],
+      "translator": {
+        "present": false,
+        "names": []
+      },
+      "originalLanguage": "ja",
+      "copyright": {
+        "state": "expired",
+        "workFlag": "なし",
+        "detail": "青空文庫の作品著作権フラグ・人物著作権フラグがともに「なし」。著者の没年（1923年）からも日本での保護期間の満了を確認"
+      },
+      "commercialUse": {
+        "allowed": true,
+        "basis": "青空文庫収録ファイルの取り扱い規準「著作権の切れている作品」: ファイルは有償・無償であるかを問わず、自由に複製・再配布・共有できる",
+        "basisUrl": "https://www.aozora.gr.jp/guide/kijyunn.html"
+      },
+      "regions": [
+        "JP"
+      ],
+      "status": "cleared",
+      "statusNote": "",
+      "checkedAt": "2026-12-18T01:15:33.856Z",
+      "checkedBy": "scripts/import-aozora.ts（青空文庫の作品一覧CSVと図書カードによる自動確認）",
+      "checks": [
+        {
+          "id": "csv-row",
+          "label": "青空文庫の作品一覧に作品の行がある",
+          "ok": true,
+          "detail": "1行（人物ごと）"
+        },
+        {
+          "id": "work-flag",
+          "label": "作品著作権フラグが「なし」",
+          "ok": true,
+          "detail": "作品著作権フラグ: なし"
+        },
+        {
+          "id": "person-flag",
+          "label": "関係する全人物の人物著作権フラグが「なし」",
+          "ok": true,
+          "detail": "有島武郎（著者）: なし"
+        },
+        {
+          "id": "card-notice",
+          "label": "図書カードに著作権存続の表示がない",
+          "ok": true,
+          "detail": "表示なし"
+        },
+        {
+          "id": "card-link",
+          "label": "図書カードと作品一覧が同じXHTMLファイルを指す",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000025/files/211_20472.html"
+        },
+        {
+          "id": "card-url",
+          "label": "作品一覧の図書カードURLが一致",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000025/card211.html"
+        },
+        {
+          "id": "single-author",
+          "label": "著者が1人で、著者以外の関与者がいない（共同著作物でない）",
+          "ok": true,
+          "detail": "有島武郎（著者）"
+        },
+        {
+          "id": "no-translator",
+          "label": "翻訳者がいない（翻訳作品でない）",
+          "ok": true,
+          "detail": "翻訳者なし"
+        },
+        {
+          "id": "original-ja",
+          "label": "日本語の原著（原題の記載がなく、日本語の文字遣い種別）",
+          "ok": true,
+          "detail": "原題: なし、文字遣い種別: 新字新仮名"
+        },
+        {
+          "id": "jp-term",
+          "label": "日本での保護期間が満了（没年による補助確認）",
+          "ok": true,
+          "detail": "著者の没年 1923年"
+        },
+        {
+          "id": "bibliography",
+          "label": "底本と入力者の記載がある",
+          "ok": true,
+          "detail": "底本1件、入力: 鈴木厚司、校正: 記載なし"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "図書カード",
+          "url": "https://www.aozora.gr.jp/cards/000025/card211.html"
+        },
+        {
+          "label": "作家別作品一覧CSV（拡張版）",
+          "url": "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip"
+        },
+        {
+          "label": "青空文庫収録ファイルの取り扱い規準",
+          "url": "https://www.aozora.gr.jp/guide/kijyunn.html"
+        }
+      ],
+      "teihon": [
+        {
+          "title": "赤い鳥傑作集",
+          "publisher": "新潮文庫、新潮社",
+          "firstEdition": "1955（昭和30）年6月25日、1974（昭和49）年9月10日29刷改版",
+          "inputEdition": "1984（昭和59）年10月10日44刷",
+          "proofEdition": "",
+          "parentTitle": "",
+          "parentPublisher": "",
+          "parentFirstEdition": ""
+        }
+      ],
+      "inputBy": "鈴木厚司",
+      "proofBy": "",
+      "files": {
+        "cardUrl": "https://www.aozora.gr.jp/cards/000025/card211.html",
+        "xhtmlUrl": "https://www.aozora.gr.jp/cards/000025/files/211_20472.html",
+        "aozoraPublished": "1999-02-13",
+        "aozoraUpdated": "2018-10-15",
+        "xhtmlUpdated": "2018-10-15",
+        "xhtmlRevisions": "1"
+      },
+      "textOrigin": "original",
+      "original": {
+        "url": "https://www.aozora.gr.jp/cards/000025/files/211_20472.html",
+        "fetchedAt": "2026-12-17T05:17:14.353Z",
+        "sha256": "c795b46060584e54d4dad16bb6f20db6e441806daca3449ae398b1730e32b213",
+        "bytes": 24500,
+        "encoding": "Shift_JIS",
+        "storageKey": "raw/aozora/211/211_20472.html",
+        "cardSha256": "1f5da6aacc13057a9f83a286028d2d4412e0cf92791b1cb3d5c6a49739339335",
+        "cardStorageKey": "raw/aozora/211/card211.html"
+      },
+      "display": {
+        "sha256": "83ac062fc0c45fc33cd470ae3accad55e3d44665f5b4dee80b3af064cdb0c652",
+        "storageKey": "display/v1/works/aozora-211.json",
+        "title": "一房の葡萄",
+        "author": "有島武郎"
+      },
+      "processing": [
+        {
+          "at": "2026-12-18T01:13:11.746Z",
+          "tool": "scripts/import-aozora.ts + scripts/aozora/parse.ts",
+          "displaySha256": "83ac062fc0c45fc33cd470ae3accad55e3d44665f5b4dee80b3af064cdb0c652",
+          "steps": [
+            "XHTMLの本文領域のみを構造化データ（段落・見出し・ルビ・傍点）へ変換",
+            "空行の連続を余白として保持し、作品冒頭と末尾の空行を除去",
+            "外字画像（JIS X 0213 第3・第4水準）1箇所を、注記の面区点番号に対応するUnicode文字へ置換",
+            "字句の変更・現代語化・要約・改行の追加は行っていない"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aozora-360",
+      "aozoraWorkId": 360,
+      "title": "外科室",
+      "author": "泉鏡花",
+      "authorDied": "1939-09-07",
+      "persons": [
+        {
+          "personId": "000050",
+          "name": "泉鏡花",
+          "role": "著者",
+          "born": "1873-11-04",
+          "died": "1939-09-07",
+          "copyrightFlag": "なし"
+        }
+      ],
+      "translator": {
+        "present": false,
+        "names": []
+      },
+      "originalLanguage": "ja",
+      "copyright": {
+        "state": "expired",
+        "workFlag": "なし",
+        "detail": "青空文庫の作品著作権フラグ・人物著作権フラグがともに「なし」。著者の没年（1939年）からも日本での保護期間の満了を確認"
+      },
+      "commercialUse": {
+        "allowed": true,
+        "basis": "青空文庫収録ファイルの取り扱い規準「著作権の切れている作品」: ファイルは有償・無償であるかを問わず、自由に複製・再配布・共有できる",
+        "basisUrl": "https://www.aozora.gr.jp/guide/kijyunn.html"
+      },
+      "regions": [
+        "JP"
+      ],
+      "status": "cleared",
+      "statusNote": "",
+      "checkedAt": "2026-12-18T01:15:33.856Z",
+      "checkedBy": "scripts/import-aozora.ts（青空文庫の作品一覧CSVと図書カードによる自動確認）",
+      "checks": [
+        {
+          "id": "csv-row",
+          "label": "青空文庫の作品一覧に作品の行がある",
+          "ok": true,
+          "detail": "1行（人物ごと）"
+        },
+        {
+          "id": "work-flag",
+          "label": "作品著作権フラグが「なし」",
+          "ok": true,
+          "detail": "作品著作権フラグ: なし"
+        },
+        {
+          "id": "person-flag",
+          "label": "関係する全人物の人物著作権フラグが「なし」",
+          "ok": true,
+          "detail": "泉鏡花（著者）: なし"
+        },
+        {
+          "id": "card-notice",
+          "label": "図書カードに著作権存続の表示がない",
+          "ok": true,
+          "detail": "表示なし"
+        },
+        {
+          "id": "card-link",
+          "label": "図書カードと作品一覧が同じXHTMLファイルを指す",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000050/files/360_19397.html"
+        },
+        {
+          "id": "card-url",
+          "label": "作品一覧の図書カードURLが一致",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000050/card360.html"
+        },
+        {
+          "id": "single-author",
+          "label": "著者が1人で、著者以外の関与者がいない（共同著作物でない）",
+          "ok": true,
+          "detail": "泉鏡花（著者）"
+        },
+        {
+          "id": "no-translator",
+          "label": "翻訳者がいない（翻訳作品でない）",
+          "ok": true,
+          "detail": "翻訳者なし"
+        },
+        {
+          "id": "original-ja",
+          "label": "日本語の原著（原題の記載がなく、日本語の文字遣い種別）",
+          "ok": true,
+          "detail": "原題: なし、文字遣い種別: 新字新仮名"
+        },
+        {
+          "id": "jp-term",
+          "label": "日本での保護期間が満了（没年による補助確認）",
+          "ok": true,
+          "detail": "著者の没年 1939年"
+        },
+        {
+          "id": "bibliography",
+          "label": "底本と入力者の記載がある",
+          "ok": true,
+          "detail": "底本1件、入力: 今中一時、校正: 浜野智"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "図書カード",
+          "url": "https://www.aozora.gr.jp/cards/000050/card360.html"
+        },
+        {
+          "label": "作家別作品一覧CSV（拡張版）",
+          "url": "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip"
+        },
+        {
+          "label": "青空文庫収録ファイルの取り扱い規準",
+          "url": "https://www.aozora.gr.jp/guide/kijyunn.html"
+        }
+      ],
+      "teihon": [
+        {
+          "title": "高野聖",
+          "publisher": "角川文庫、角川書店",
+          "firstEdition": "1971（昭和46）年4月20日改版初版",
+          "inputEdition": "",
+          "proofEdition": "1979（昭和54）年11月30日改版第14刷",
+          "parentTitle": "",
+          "parentPublisher": "",
+          "parentFirstEdition": ""
+        }
+      ],
+      "inputBy": "今中一時",
+      "proofBy": "浜野智",
+      "files": {
+        "cardUrl": "https://www.aozora.gr.jp/cards/000050/card360.html",
+        "xhtmlUrl": "https://www.aozora.gr.jp/cards/000050/files/360_19397.html",
+        "aozoraPublished": "1998-08-06",
+        "aozoraUpdated": "2014-09-17",
+        "xhtmlUpdated": "2012-10-02",
+        "xhtmlRevisions": "1"
+      },
+      "textOrigin": "original",
+      "original": {
+        "url": "https://www.aozora.gr.jp/cards/000050/files/360_19397.html",
+        "fetchedAt": "2026-12-17T05:17:02.345Z",
+        "sha256": "59f2676b9d03832fea4a5d9e7aa380c6a5daa7ee02f721809eac4736c05c57b9",
+        "bytes": 33563,
+        "encoding": "Shift_JIS",
+        "storageKey": "raw/aozora/360/360_19397.html",
+        "cardSha256": "a8683ba36a0f77a8f86243057087c8ac9d67b11261232a9b6585e0a3ef1ea110",
+        "cardStorageKey": "raw/aozora/360/card360.html"
+      },
+      "display": {
+        "sha256": "3dc9d20589232c7962d21040ec1276e13c197619726eb8da70b11413d338450d",
+        "storageKey": "display/v1/works/aozora-360.json",
+        "title": "外科室",
+        "author": "泉鏡花"
+      },
+      "processing": [
+        {
+          "at": "2026-12-18T01:12:55.735Z",
+          "tool": "scripts/import-aozora.ts + scripts/aozora/parse.ts",
+          "displaySha256": "3dc9d20589232c7962d21040ec1276e13c197619726eb8da70b11413d338450d",
+          "steps": [
+            "XHTMLの本文領域のみを構造化データ（段落・見出し・ルビ・傍点）へ変換",
+            "空行の連続を余白として保持し、作品冒頭と末尾の空行を除去",
+            "外字画像（JIS X 0213 第3・第4水準）3箇所を、注記の面区点番号に対応するUnicode文字へ置換",
+            "字句の変更・現代語化・要約・改行の追加は行っていない"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aozora-51089",
+      "aozoraWorkId": 51089,
+      "title": "月夜と眼鏡",
+      "author": "小川未明",
+      "authorDied": "1961-05-11",
+      "persons": [
+        {
+          "personId": "001475",
+          "name": "小川未明",
+          "role": "著者",
+          "born": "1882-04-07",
+          "died": "1961-05-11",
+          "copyrightFlag": "なし"
+        }
+      ],
+      "translator": {
+        "present": false,
+        "names": []
+      },
+      "originalLanguage": "ja",
+      "copyright": {
+        "state": "expired",
+        "workFlag": "なし",
+        "detail": "青空文庫の作品著作権フラグ・人物著作権フラグがともに「なし」。著者の没年（1961年）からも日本での保護期間の満了を確認"
+      },
+      "commercialUse": {
+        "allowed": true,
+        "basis": "青空文庫収録ファイルの取り扱い規準「著作権の切れている作品」: ファイルは有償・無償であるかを問わず、自由に複製・再配布・共有できる",
+        "basisUrl": "https://www.aozora.gr.jp/guide/kijyunn.html"
+      },
+      "regions": [
+        "JP"
+      ],
+      "status": "cleared",
+      "statusNote": "",
+      "checkedAt": "2026-12-18T01:15:33.856Z",
+      "checkedBy": "scripts/import-aozora.ts（青空文庫の作品一覧CSVと図書カードによる自動確認）",
+      "checks": [
+        {
+          "id": "csv-row",
+          "label": "青空文庫の作品一覧に作品の行がある",
+          "ok": true,
+          "detail": "1行（人物ごと）"
+        },
+        {
+          "id": "work-flag",
+          "label": "作品著作権フラグが「なし」",
+          "ok": true,
+          "detail": "作品著作権フラグ: なし"
+        },
+        {
+          "id": "person-flag",
+          "label": "関係する全人物の人物著作権フラグが「なし」",
+          "ok": true,
+          "detail": "小川未明（著者）: なし"
+        },
+        {
+          "id": "card-notice",
+          "label": "図書カードに著作権存続の表示がない",
+          "ok": true,
+          "detail": "表示なし"
+        },
+        {
+          "id": "card-link",
+          "label": "図書カードと作品一覧が同じXHTMLファイルを指す",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/001475/files/51089_53359.html"
+        },
+        {
+          "id": "card-url",
+          "label": "作品一覧の図書カードURLが一致",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/001475/card51089.html"
+        },
+        {
+          "id": "single-author",
+          "label": "著者が1人で、著者以外の関与者がいない（共同著作物でない）",
+          "ok": true,
+          "detail": "小川未明（著者）"
+        },
+        {
+          "id": "no-translator",
+          "label": "翻訳者がいない（翻訳作品でない）",
+          "ok": true,
+          "detail": "翻訳者なし"
+        },
+        {
+          "id": "original-ja",
+          "label": "日本語の原著（原題の記載がなく、日本語の文字遣い種別）",
+          "ok": true,
+          "detail": "原題: なし、文字遣い種別: 新字新仮名"
+        },
+        {
+          "id": "jp-term",
+          "label": "日本での保護期間が満了（没年による補助確認）",
+          "ok": true,
+          "detail": "著者の没年 1961年"
+        },
+        {
+          "id": "bibliography",
+          "label": "底本と入力者の記載がある",
+          "ok": true,
+          "detail": "底本1件、入力: ぷろぼの青空工作員チーム入力班、校正: 本読み小僧"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "図書カード",
+          "url": "https://www.aozora.gr.jp/cards/001475/card51089.html"
+        },
+        {
+          "label": "作家別作品一覧CSV（拡張版）",
+          "url": "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip"
+        },
+        {
+          "label": "青空文庫収録ファイルの取り扱い規準",
+          "url": "https://www.aozora.gr.jp/guide/kijyunn.html"
+        }
+      ],
+      "teihon": [
+        {
+          "title": "定本小川未明童話全集　3",
+          "publisher": "講談社",
+          "firstEdition": "1977（昭和52）年1月10日",
+          "inputEdition": "1981（昭和56）年1月6日第7刷",
+          "proofEdition": "1978(昭和53)年G第4刷",
+          "parentTitle": "",
+          "parentPublisher": "",
+          "parentFirstEdition": ""
+        }
+      ],
+      "inputBy": "ぷろぼの青空工作員チーム入力班",
+      "proofBy": "本読み小僧",
+      "files": {
+        "cardUrl": "https://www.aozora.gr.jp/cards/001475/card51089.html",
+        "xhtmlUrl": "https://www.aozora.gr.jp/cards/001475/files/51089_53359.html",
+        "aozoraPublished": "2014-05-22",
+        "aozoraUpdated": "2014-09-16",
+        "xhtmlUpdated": "2014-04-23",
+        "xhtmlRevisions": "0"
+      },
+      "textOrigin": "original",
+      "original": {
+        "url": "https://www.aozora.gr.jp/cards/001475/files/51089_53359.html",
+        "fetchedAt": "2026-12-17T05:17:20.619Z",
+        "sha256": "dc057f118aaedfeb22a5751830cb23825c3e03b4fef36e309025d1eebb130e3c",
+        "bytes": 35990,
+        "encoding": "Shift_JIS",
+        "storageKey": "raw/aozora/51089/51089_53359.html",
+        "cardSha256": "8391621e070a04b04e029295edbbfd1c5038d462e41c36cb17f1221570e72843",
+        "cardStorageKey": "raw/aozora/51089/card51089.html"
+      },
+      "display": {
+        "sha256": "01a78b797c5038d0a0d1b5ef47b714665b5507390d6e0f7fec9a7506eb958730",
+        "storageKey": "display/v1/works/aozora-51089.json",
+        "title": "月夜と眼鏡",
+        "author": "小川未明"
+      },
+      "processing": [
+        {
+          "at": "2026-12-18T01:12:55.735Z",
+          "tool": "scripts/import-aozora.ts + scripts/aozora/parse.ts",
+          "displaySha256": "01a78b797c5038d0a0d1b5ef47b714665b5507390d6e0f7fec9a7506eb958730",
+          "steps": [
+            "XHTMLの本文領域のみを構造化データ（段落・見出し・ルビ・傍点）へ変換",
+            "空行の連続を余白として保持し、作品冒頭と末尾の空行を除去",
+            "字句の変更・現代語化・要約・改行の追加は行っていない"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aozora-43016",
+      "aozoraWorkId": 43016,
+      "title": "トロッコ",
+      "author": "芥川竜之介",
+      "authorDied": "1927-07-24",
+      "persons": [
+        {
+          "personId": "000879",
+          "name": "芥川竜之介",
+          "role": "著者",
+          "born": "1892-03-01",
+          "died": "1927-07-24",
+          "copyrightFlag": "なし"
+        }
+      ],
+      "translator": {
+        "present": false,
+        "names": []
+      },
+      "originalLanguage": "ja",
+      "copyright": {
+        "state": "expired",
+        "workFlag": "なし",
+        "detail": "青空文庫の作品著作権フラグ・人物著作権フラグがともに「なし」。著者の没年（1927年）からも日本での保護期間の満了を確認"
+      },
+      "commercialUse": {
+        "allowed": true,
+        "basis": "青空文庫収録ファイルの取り扱い規準「著作権の切れている作品」: ファイルは有償・無償であるかを問わず、自由に複製・再配布・共有できる",
+        "basisUrl": "https://www.aozora.gr.jp/guide/kijyunn.html"
+      },
+      "regions": [
+        "JP"
+      ],
+      "status": "cleared",
+      "statusNote": "",
+      "checkedAt": "2026-12-18T01:15:33.856Z",
+      "checkedBy": "scripts/import-aozora.ts（青空文庫の作品一覧CSVと図書カードによる自動確認）",
+      "checks": [
+        {
+          "id": "csv-row",
+          "label": "青空文庫の作品一覧に作品の行がある",
+          "ok": true,
+          "detail": "1行（人物ごと）"
+        },
+        {
+          "id": "work-flag",
+          "label": "作品著作権フラグが「なし」",
+          "ok": true,
+          "detail": "作品著作権フラグ: なし"
+        },
+        {
+          "id": "person-flag",
+          "label": "関係する全人物の人物著作権フラグが「なし」",
+          "ok": true,
+          "detail": "芥川竜之介（著者）: なし"
+        },
+        {
+          "id": "card-notice",
+          "label": "図書カードに著作権存続の表示がない",
+          "ok": true,
+          "detail": "表示なし"
+        },
+        {
+          "id": "card-link",
+          "label": "図書カードと作品一覧が同じXHTMLファイルを指す",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000879/files/43016_16836.html"
+        },
+        {
+          "id": "card-url",
+          "label": "作品一覧の図書カードURLが一致",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000879/card43016.html"
+        },
+        {
+          "id": "single-author",
+          "label": "著者が1人で、著者以外の関与者がいない（共同著作物でない）",
+          "ok": true,
+          "detail": "芥川竜之介（著者）"
+        },
+        {
+          "id": "no-translator",
+          "label": "翻訳者がいない（翻訳作品でない）",
+          "ok": true,
+          "detail": "翻訳者なし"
+        },
+        {
+          "id": "original-ja",
+          "label": "日本語の原著（原題の記載がなく、日本語の文字遣い種別）",
+          "ok": true,
+          "detail": "原題: なし、文字遣い種別: 新字新仮名"
+        },
+        {
+          "id": "jp-term",
+          "label": "日本での保護期間が満了（没年による補助確認）",
+          "ok": true,
+          "detail": "著者の没年 1927年"
+        },
+        {
+          "id": "bibliography",
+          "label": "底本と入力者の記載がある",
+          "ok": true,
+          "detail": "底本1件、入力: 蒋龍、校正: 鈴木厚司"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "図書カード",
+          "url": "https://www.aozora.gr.jp/cards/000879/card43016.html"
+        },
+        {
+          "label": "作家別作品一覧CSV（拡張版）",
+          "url": "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip"
+        },
+        {
+          "label": "青空文庫収録ファイルの取り扱い規準",
+          "url": "https://www.aozora.gr.jp/guide/kijyunn.html"
+        }
+      ],
+      "teihon": [
+        {
+          "title": "蜘蛛の糸・杜子春",
+          "publisher": "新潮文庫、新潮社",
+          "firstEdition": "1968（昭和43）年11月15日、1984（昭和59）年12月25日38刷改版",
+          "inputEdition": "1989（平成元）年5月30日46刷",
+          "proofEdition": "1988（昭和63）年5月25日45刷",
+          "parentTitle": "",
+          "parentPublisher": "",
+          "parentFirstEdition": ""
+        }
+      ],
+      "inputBy": "蒋龍",
+      "proofBy": "鈴木厚司",
+      "files": {
+        "cardUrl": "https://www.aozora.gr.jp/cards/000879/card43016.html",
+        "xhtmlUrl": "https://www.aozora.gr.jp/cards/000879/files/43016_16836.html",
+        "aozoraPublished": "2004-11-16",
+        "aozoraUpdated": "2014-09-18",
+        "xhtmlUpdated": "2004-10-31",
+        "xhtmlRevisions": "0"
+      },
+      "textOrigin": "original",
+      "original": {
+        "url": "https://www.aozora.gr.jp/cards/000879/files/43016_16836.html",
+        "fetchedAt": "2026-12-17T05:17:11.352Z",
+        "sha256": "ac3a07d58672803e19b72220c0439bae9bca6ac3ac0d4365f9239acb67855d1e",
+        "bytes": 19082,
+        "encoding": "Shift_JIS",
+        "storageKey": "raw/aozora/43016/43016_16836.html",
+        "cardSha256": "a3eb470cfe93d0d93cbbf496c619cdcb12b16591e406e54041e0e2c625ece234",
+        "cardStorageKey": "raw/aozora/43016/card43016.html"
+      },
+      "display": {
+        "sha256": "178e3be0b643dfe461df7a3c5ca1a7cec82464b3c5d95d0a4c176da180c9ef76",
+        "storageKey": "display/v1/works/aozora-43016.json",
+        "title": "トロッコ",
+        "author": "芥川龍之介"
+      },
+      "processing": [
+        {
+          "at": "2026-12-18T01:12:55.735Z",
+          "tool": "scripts/import-aozora.ts + scripts/aozora/parse.ts",
+          "displaySha256": "178e3be0b643dfe461df7a3c5ca1a7cec82464b3c5d95d0a4c176da180c9ef76",
+          "steps": [
+            "XHTMLの本文領域のみを構造化データ（段落・見出し・ルビ・傍点）へ変換",
+            "空行の連続を余白として保持し、作品冒頭と末尾の空行を除去",
+            "外字画像（JIS X 0213 第3・第4水準）2箇所を、注記の面区点番号に対応するUnicode文字へ置換",
+            "字句の変更・現代語化・要約・改行の追加は行っていない"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aozora-621",
+      "aozoraWorkId": 621,
+      "title": "名人伝",
+      "author": "中島敦",
+      "authorDied": "1942-12-04",
+      "persons": [
+        {
+          "personId": "000119",
+          "name": "中島敦",
+          "role": "著者",
+          "born": "1909-05-05",
+          "died": "1942-12-04",
+          "copyrightFlag": "なし"
+        }
+      ],
+      "translator": {
+        "present": false,
+        "names": []
+      },
+      "originalLanguage": "ja",
+      "copyright": {
+        "state": "expired",
+        "workFlag": "なし",
+        "detail": "青空文庫の作品著作権フラグ・人物著作権フラグがともに「なし」。著者の没年（1942年）からも日本での保護期間の満了を確認"
+      },
+      "commercialUse": {
+        "allowed": true,
+        "basis": "青空文庫収録ファイルの取り扱い規準「著作権の切れている作品」: ファイルは有償・無償であるかを問わず、自由に複製・再配布・共有できる",
+        "basisUrl": "https://www.aozora.gr.jp/guide/kijyunn.html"
+      },
+      "regions": [
+        "JP"
+      ],
+      "status": "cleared",
+      "statusNote": "",
+      "checkedAt": "2026-12-18T01:15:33.856Z",
+      "checkedBy": "scripts/import-aozora.ts（青空文庫の作品一覧CSVと図書カードによる自動確認）",
+      "checks": [
+        {
+          "id": "csv-row",
+          "label": "青空文庫の作品一覧に作品の行がある",
+          "ok": true,
+          "detail": "1行（人物ごと）"
+        },
+        {
+          "id": "work-flag",
+          "label": "作品著作権フラグが「なし」",
+          "ok": true,
+          "detail": "作品著作権フラグ: なし"
+        },
+        {
+          "id": "person-flag",
+          "label": "関係する全人物の人物著作権フラグが「なし」",
+          "ok": true,
+          "detail": "中島敦（著者）: なし"
+        },
+        {
+          "id": "card-notice",
+          "label": "図書カードに著作権存続の表示がない",
+          "ok": true,
+          "detail": "表示なし"
+        },
+        {
+          "id": "card-link",
+          "label": "図書カードと作品一覧が同じXHTMLファイルを指す",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000119/files/621_14498.html"
+        },
+        {
+          "id": "card-url",
+          "label": "作品一覧の図書カードURLが一致",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000119/card621.html"
+        },
+        {
+          "id": "single-author",
+          "label": "著者が1人で、著者以外の関与者がいない（共同著作物でない）",
+          "ok": true,
+          "detail": "中島敦（著者）"
+        },
+        {
+          "id": "no-translator",
+          "label": "翻訳者がいない（翻訳作品でない）",
+          "ok": true,
+          "detail": "翻訳者なし"
+        },
+        {
+          "id": "original-ja",
+          "label": "日本語の原著（原題の記載がなく、日本語の文字遣い種別）",
+          "ok": true,
+          "detail": "原題: なし、文字遣い種別: 新字新仮名"
+        },
+        {
+          "id": "jp-term",
+          "label": "日本での保護期間が満了（没年による補助確認）",
+          "ok": true,
+          "detail": "著者の没年 1942年"
+        },
+        {
+          "id": "bibliography",
+          "label": "底本と入力者の記載がある",
+          "ok": true,
+          "detail": "底本1件、入力: 大内章、校正: j.utiyama"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "図書カード",
+          "url": "https://www.aozora.gr.jp/cards/000119/card621.html"
+        },
+        {
+          "label": "作家別作品一覧CSV（拡張版）",
+          "url": "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip"
+        },
+        {
+          "label": "青空文庫収録ファイルの取り扱い規準",
+          "url": "https://www.aozora.gr.jp/guide/kijyunn.html"
+        }
+      ],
+      "teihon": [
+        {
+          "title": "ちくま日本文学全集　中島敦",
+          "publisher": "ちくま文庫、筑摩書房",
+          "firstEdition": "1992（平成4）年7月20日",
+          "inputEdition": "1992（平成4）年7月20日第1刷",
+          "proofEdition": "",
+          "parentTitle": "中島敦全集　第一巻",
+          "parentPublisher": "筑摩書房",
+          "parentFirstEdition": "1987（昭和62）年9月"
+        }
+      ],
+      "inputBy": "大内章",
+      "proofBy": "j.utiyama",
+      "files": {
+        "cardUrl": "https://www.aozora.gr.jp/cards/000119/card621.html",
+        "xhtmlUrl": "https://www.aozora.gr.jp/cards/000119/files/621_14498.html",
+        "aozoraPublished": "1998-10-26",
+        "aozoraUpdated": "2014-09-17",
+        "xhtmlUpdated": "2004-02-02",
+        "xhtmlRevisions": "0"
+      },
+      "textOrigin": "original",
+      "original": {
+        "url": "https://www.aozora.gr.jp/cards/000119/files/621_14498.html",
+        "fetchedAt": "2026-12-17T05:17:44.455Z",
+        "sha256": "0b15eb216047ed2bf40d7ce0194214260f87f1081046fee331dd9c6071089486",
+        "bytes": 34599,
+        "encoding": "Shift_JIS",
+        "storageKey": "raw/aozora/621/621_14498.html",
+        "cardSha256": "fc8fa09b2727f2f41bd06ebbf25eed777695b233b7dee6333f84a41d36e042b4",
+        "cardStorageKey": "raw/aozora/621/card621.html"
+      },
+      "display": {
+        "sha256": "004ba8ef857a35f928de8f18939988d565b5805faea56645166a18022478dd6b",
+        "storageKey": "display/v1/works/aozora-621.json",
+        "title": "名人伝",
+        "author": "中島敦"
+      },
+      "processing": [
+        {
+          "at": "2026-12-18T01:12:55.735Z",
+          "tool": "scripts/import-aozora.ts + scripts/aozora/parse.ts",
+          "displaySha256": "004ba8ef857a35f928de8f18939988d565b5805faea56645166a18022478dd6b",
+          "steps": [
+            "XHTMLの本文領域のみを構造化データ（段落・見出し・ルビ・傍点）へ変換",
+            "空行の連続を余白として保持し、作品冒頭と末尾の空行を除去",
+            "外字画像（JIS X 0213 第3・第4水準）6箇所を、注記の面区点番号に対応するUnicode文字へ置換",
+            "字句の変更・現代語化・要約・改行の追加は行っていない"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aozora-628",
+      "aozoraWorkId": 628,
+      "title": "ごん狐",
+      "author": "新美南吉",
+      "authorDied": "1943-03-22",
+      "persons": [
+        {
+          "personId": "000121",
+          "name": "新美南吉",
+          "role": "著者",
+          "born": "1913-07-30",
+          "died": "1943-03-22",
+          "copyrightFlag": "なし"
+        }
+      ],
+      "translator": {
+        "present": false,
+        "names": []
+      },
+      "originalLanguage": "ja",
+      "copyright": {
+        "state": "expired",
+        "workFlag": "なし",
+        "detail": "青空文庫の作品著作権フラグ・人物著作権フラグがともに「なし」。著者の没年（1943年）からも日本での保護期間の満了を確認"
+      },
+      "commercialUse": {
+        "allowed": true,
+        "basis": "青空文庫収録ファイルの取り扱い規準「著作権の切れている作品」: ファイルは有償・無償であるかを問わず、自由に複製・再配布・共有できる",
+        "basisUrl": "https://www.aozora.gr.jp/guide/kijyunn.html"
+      },
+      "regions": [
+        "JP"
+      ],
+      "status": "cleared",
+      "statusNote": "",
+      "checkedAt": "2026-12-18T01:15:33.856Z",
+      "checkedBy": "scripts/import-aozora.ts（青空文庫の作品一覧CSVと図書カードによる自動確認）",
+      "checks": [
+        {
+          "id": "csv-row",
+          "label": "青空文庫の作品一覧に作品の行がある",
+          "ok": true,
+          "detail": "1行（人物ごと）"
+        },
+        {
+          "id": "work-flag",
+          "label": "作品著作権フラグが「なし」",
+          "ok": true,
+          "detail": "作品著作権フラグ: なし"
+        },
+        {
+          "id": "person-flag",
+          "label": "関係する全人物の人物著作権フラグが「なし」",
+          "ok": true,
+          "detail": "新美南吉（著者）: なし"
+        },
+        {
+          "id": "card-notice",
+          "label": "図書カードに著作権存続の表示がない",
+          "ok": true,
+          "detail": "表示なし"
+        },
+        {
+          "id": "card-link",
+          "label": "図書カードと作品一覧が同じXHTMLファイルを指す",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000121/files/628_14895.html"
+        },
+        {
+          "id": "card-url",
+          "label": "作品一覧の図書カードURLが一致",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000121/card628.html"
+        },
+        {
+          "id": "single-author",
+          "label": "著者が1人で、著者以外の関与者がいない（共同著作物でない）",
+          "ok": true,
+          "detail": "新美南吉（著者）"
+        },
+        {
+          "id": "no-translator",
+          "label": "翻訳者がいない（翻訳作品でない）",
+          "ok": true,
+          "detail": "翻訳者なし"
+        },
+        {
+          "id": "original-ja",
+          "label": "日本語の原著（原題の記載がなく、日本語の文字遣い種別）",
+          "ok": true,
+          "detail": "原題: なし、文字遣い種別: 新字新仮名"
+        },
+        {
+          "id": "jp-term",
+          "label": "日本での保護期間が満了（没年による補助確認）",
+          "ok": true,
+          "detail": "著者の没年 1943年"
+        },
+        {
+          "id": "bibliography",
+          "label": "底本と入力者の記載がある",
+          "ok": true,
+          "detail": "底本1件、入力: 林裕司、校正: 浜野智"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "図書カード",
+          "url": "https://www.aozora.gr.jp/cards/000121/card628.html"
+        },
+        {
+          "label": "作家別作品一覧CSV（拡張版）",
+          "url": "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip"
+        },
+        {
+          "label": "青空文庫収録ファイルの取り扱い規準",
+          "url": "https://www.aozora.gr.jp/guide/kijyunn.html"
+        }
+      ],
+      "teihon": [
+        {
+          "title": "新美南吉童話集",
+          "publisher": "岩波文庫、岩波書店",
+          "firstEdition": "1996（平成8）年7月16日",
+          "inputEdition": "1997（平成9）年7月15日第2刷",
+          "proofEdition": "1997（平成9）年7月15日第2刷",
+          "parentTitle": "",
+          "parentPublisher": "",
+          "parentFirstEdition": ""
+        }
+      ],
+      "inputBy": "林裕司",
+      "proofBy": "浜野智",
+      "files": {
+        "cardUrl": "https://www.aozora.gr.jp/cards/000121/card628.html",
+        "xhtmlUrl": "https://www.aozora.gr.jp/cards/000121/files/628_14895.html",
+        "aozoraPublished": "1998-10-23",
+        "aozoraUpdated": "2014-09-17",
+        "xhtmlUpdated": "2012-05-08",
+        "xhtmlRevisions": "2"
+      },
+      "textOrigin": "original",
+      "original": {
+        "url": "https://www.aozora.gr.jp/cards/000121/files/628_14895.html",
+        "fetchedAt": "2026-12-17T05:17:29.360Z",
+        "sha256": "b5349b05e15045ce567769ccce400c176c7657ede7fcd65eacc898c5c4c552b0",
+        "bytes": 17596,
+        "encoding": "Shift_JIS",
+        "storageKey": "raw/aozora/628/628_14895.html",
+        "cardSha256": "8e55e0d0874e53df02f4cc8a9a5b58a1c83b49e8951c774291045b491369a3ce",
+        "cardStorageKey": "raw/aozora/628/card628.html"
+      },
+      "display": {
+        "sha256": "2716d33adf537a39e71f6997c10f7f6a883b60f250ac0c0ddfe1696cd764e8b3",
+        "storageKey": "display/v1/works/aozora-628.json",
+        "title": "ごん狐",
+        "author": "新美南吉"
+      },
+      "processing": [
+        {
+          "at": "2026-12-18T01:12:55.735Z",
+          "tool": "scripts/import-aozora.ts + scripts/aozora/parse.ts",
+          "displaySha256": "2716d33adf537a39e71f6997c10f7f6a883b60f250ac0c0ddfe1696cd764e8b3",
+          "steps": [
+            "XHTMLの本文領域のみを構造化データ（段落・見出し・ルビ・傍点）へ変換",
+            "空行の連続を余白として保持し、作品冒頭と末尾の空行を除去",
+            "字句の変更・現代語化・要約・改行の追加は行っていない"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aozora-753",
+      "aozoraWorkId": 753,
+      "title": "文鳥",
+      "author": "夏目漱石",
+      "authorDied": "1916-12-09",
+      "persons": [
+        {
+          "personId": "000148",
+          "name": "夏目漱石",
+          "role": "著者",
+          "born": "1867-02-09",
+          "died": "1916-12-09",
+          "copyrightFlag": "なし"
+        }
+      ],
+      "translator": {
+        "present": false,
+        "names": []
+      },
+      "originalLanguage": "ja",
+      "copyright": {
+        "state": "expired",
+        "workFlag": "なし",
+        "detail": "青空文庫の作品著作権フラグ・人物著作権フラグがともに「なし」。著者の没年（1916年）からも日本での保護期間の満了を確認"
+      },
+      "commercialUse": {
+        "allowed": true,
+        "basis": "青空文庫収録ファイルの取り扱い規準「著作権の切れている作品」: ファイルは有償・無償であるかを問わず、自由に複製・再配布・共有できる",
+        "basisUrl": "https://www.aozora.gr.jp/guide/kijyunn.html"
+      },
+      "regions": [
+        "JP"
+      ],
+      "status": "cleared",
+      "statusNote": "",
+      "checkedAt": "2026-12-18T01:15:33.856Z",
+      "checkedBy": "scripts/import-aozora.ts（青空文庫の作品一覧CSVと図書カードによる自動確認）",
+      "checks": [
+        {
+          "id": "csv-row",
+          "label": "青空文庫の作品一覧に作品の行がある",
+          "ok": true,
+          "detail": "1行（人物ごと）"
+        },
+        {
+          "id": "work-flag",
+          "label": "作品著作権フラグが「なし」",
+          "ok": true,
+          "detail": "作品著作権フラグ: なし"
+        },
+        {
+          "id": "person-flag",
+          "label": "関係する全人物の人物著作権フラグが「なし」",
+          "ok": true,
+          "detail": "夏目漱石（著者）: なし"
+        },
+        {
+          "id": "card-notice",
+          "label": "図書カードに著作権存続の表示がない",
+          "ok": true,
+          "detail": "表示なし"
+        },
+        {
+          "id": "card-link",
+          "label": "図書カードと作品一覧が同じXHTMLファイルを指す",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000148/files/753_42587.html"
+        },
+        {
+          "id": "card-url",
+          "label": "作品一覧の図書カードURLが一致",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000148/card753.html"
+        },
+        {
+          "id": "single-author",
+          "label": "著者が1人で、著者以外の関与者がいない（共同著作物でない）",
+          "ok": true,
+          "detail": "夏目漱石（著者）"
+        },
+        {
+          "id": "no-translator",
+          "label": "翻訳者がいない（翻訳作品でない）",
+          "ok": true,
+          "detail": "翻訳者なし"
+        },
+        {
+          "id": "original-ja",
+          "label": "日本語の原著（原題の記載がなく、日本語の文字遣い種別）",
+          "ok": true,
+          "detail": "原題: なし、文字遣い種別: 新字新仮名"
+        },
+        {
+          "id": "jp-term",
+          "label": "日本での保護期間が満了（没年による補助確認）",
+          "ok": true,
+          "detail": "著者の没年 1916年"
+        },
+        {
+          "id": "bibliography",
+          "label": "底本と入力者の記載がある",
+          "ok": true,
+          "detail": "底本1件、入力: 柴田卓治、校正: 大野晋"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "図書カード",
+          "url": "https://www.aozora.gr.jp/cards/000148/card753.html"
+        },
+        {
+          "label": "作家別作品一覧CSV（拡張版）",
+          "url": "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip"
+        },
+        {
+          "label": "青空文庫収録ファイルの取り扱い規準",
+          "url": "https://www.aozora.gr.jp/guide/kijyunn.html"
+        }
+      ],
+      "teihon": [
+        {
+          "title": "夏目漱石全集10",
+          "publisher": "ちくま文庫、筑摩書房",
+          "firstEdition": "1988（昭和63）年7月26日",
+          "inputEdition": "",
+          "proofEdition": "",
+          "parentTitle": "筑摩全集類聚版夏目漱石全集",
+          "parentPublisher": "筑摩書房",
+          "parentFirstEdition": "1971（昭和46）年4月～1972（昭和47）年1月刊行"
+        }
+      ],
+      "inputBy": "柴田卓治",
+      "proofBy": "大野晋",
+      "files": {
+        "cardUrl": "https://www.aozora.gr.jp/cards/000148/card753.html",
+        "xhtmlUrl": "https://www.aozora.gr.jp/cards/000148/files/753_42587.html",
+        "aozoraPublished": "1999-05-12",
+        "aozoraUpdated": "2014-09-17",
+        "xhtmlUpdated": "2011-03-20",
+        "xhtmlRevisions": "0"
+      },
+      "textOrigin": "original",
+      "original": {
+        "url": "https://www.aozora.gr.jp/cards/000148/files/753_42587.html",
+        "fetchedAt": "2026-12-17T05:17:35.382Z",
+        "sha256": "ed32ea3485e465db2169a002a6ef2e4702ae9026c70a8c1438dfe5b94e5eb791",
+        "bytes": 49447,
+        "encoding": "Shift_JIS",
+        "storageKey": "raw/aozora/753/753_42587.html",
+        "cardSha256": "79cd7a4c4bf0fae0e90f0bd6eb610ce3ae3cb20f44fd778267d74a02854f2d31",
+        "cardStorageKey": "raw/aozora/753/card753.html"
+      },
+      "display": {
+        "sha256": "3d76709f3635f0e4021bb464617e795ab098e5b3ac3a0a72497f9d20d1fd9548",
+        "storageKey": "display/v1/works/aozora-753.json",
+        "title": "文鳥",
+        "author": "夏目漱石"
+      },
+      "processing": [
+        {
+          "at": "2026-12-18T01:12:55.735Z",
+          "tool": "scripts/import-aozora.ts + scripts/aozora/parse.ts",
+          "displaySha256": "3d76709f3635f0e4021bb464617e795ab098e5b3ac3a0a72497f9d20d1fd9548",
+          "steps": [
+            "XHTMLの本文領域のみを構造化データ（段落・見出し・ルビ・傍点）へ変換",
+            "空行の連続を余白として保持し、作品冒頭と末尾の空行を除去",
+            "字句の変更・現代語化・要約・改行の追加は行っていない"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aozora-473",
+      "aozoraWorkId": 473,
+      "title": "よだかの星",
+      "author": "宮沢賢治",
+      "authorDied": "1933-09-21",
+      "persons": [
+        {
+          "personId": "000081",
+          "name": "宮沢賢治",
+          "role": "著者",
+          "born": "1896-08-27",
+          "died": "1933-09-21",
+          "copyrightFlag": "なし"
+        }
+      ],
+      "translator": {
+        "present": false,
+        "names": []
+      },
+      "originalLanguage": "ja",
+      "copyright": {
+        "state": "expired",
+        "workFlag": "なし",
+        "detail": "青空文庫の作品著作権フラグ・人物著作権フラグがともに「なし」。著者の没年（1933年）からも日本での保護期間の満了を確認"
+      },
+      "commercialUse": {
+        "allowed": true,
+        "basis": "青空文庫収録ファイルの取り扱い規準「著作権の切れている作品」: ファイルは有償・無償であるかを問わず、自由に複製・再配布・共有できる",
+        "basisUrl": "https://www.aozora.gr.jp/guide/kijyunn.html"
+      },
+      "regions": [
+        "JP"
+      ],
+      "status": "cleared",
+      "statusNote": "",
+      "checkedAt": "2026-12-18T01:15:33.856Z",
+      "checkedBy": "scripts/import-aozora.ts（青空文庫の作品一覧CSVと図書カードによる自動確認）",
+      "checks": [
+        {
+          "id": "csv-row",
+          "label": "青空文庫の作品一覧に作品の行がある",
+          "ok": true,
+          "detail": "1行（人物ごと）"
+        },
+        {
+          "id": "work-flag",
+          "label": "作品著作権フラグが「なし」",
+          "ok": true,
+          "detail": "作品著作権フラグ: なし"
+        },
+        {
+          "id": "person-flag",
+          "label": "関係する全人物の人物著作権フラグが「なし」",
+          "ok": true,
+          "detail": "宮沢賢治（著者）: なし"
+        },
+        {
+          "id": "card-notice",
+          "label": "図書カードに著作権存続の表示がない",
+          "ok": true,
+          "detail": "表示なし"
+        },
+        {
+          "id": "card-link",
+          "label": "図書カードと作品一覧が同じXHTMLファイルを指す",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000081/files/473_42318.html"
+        },
+        {
+          "id": "card-url",
+          "label": "作品一覧の図書カードURLが一致",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000081/card473.html"
+        },
+        {
+          "id": "single-author",
+          "label": "著者が1人で、著者以外の関与者がいない（共同著作物でない）",
+          "ok": true,
+          "detail": "宮沢賢治（著者）"
+        },
+        {
+          "id": "no-translator",
+          "label": "翻訳者がいない（翻訳作品でない）",
+          "ok": true,
+          "detail": "翻訳者なし"
+        },
+        {
+          "id": "original-ja",
+          "label": "日本語の原著（原題の記載がなく、日本語の文字遣い種別）",
+          "ok": true,
+          "detail": "原題: なし、文字遣い種別: 新字新仮名"
+        },
+        {
+          "id": "jp-term",
+          "label": "日本での保護期間が満了（没年による補助確認）",
+          "ok": true,
+          "detail": "著者の没年 1933年"
+        },
+        {
+          "id": "bibliography",
+          "label": "底本と入力者の記載がある",
+          "ok": true,
+          "detail": "底本1件、入力: 佐々木美香、校正: 野口英司"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "図書カード",
+          "url": "https://www.aozora.gr.jp/cards/000081/card473.html"
+        },
+        {
+          "label": "作家別作品一覧CSV（拡張版）",
+          "url": "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip"
+        },
+        {
+          "label": "青空文庫収録ファイルの取り扱い規準",
+          "url": "https://www.aozora.gr.jp/guide/kijyunn.html"
+        }
+      ],
+      "teihon": [
+        {
+          "title": "新編　銀河鉄道の夜",
+          "publisher": "新潮文庫、新潮社",
+          "firstEdition": "1989（平成元）年6月15日",
+          "inputEdition": "1991（平成3）年3月10日第4刷",
+          "proofEdition": "1994（平成6）年6月5日第13刷",
+          "parentTitle": "新修宮沢賢治全集　第八巻",
+          "parentPublisher": "筑摩書房",
+          "parentFirstEdition": "1979（昭和54）年5月"
+        }
+      ],
+      "inputBy": "佐々木美香",
+      "proofBy": "野口英司",
+      "files": {
+        "cardUrl": "https://www.aozora.gr.jp/cards/000081/card473.html",
+        "xhtmlUrl": "https://www.aozora.gr.jp/cards/000081/files/473_42318.html",
+        "aozoraPublished": "1998-08-20",
+        "aozoraUpdated": "2025-02-02",
+        "xhtmlUpdated": "2025-02-02",
+        "xhtmlRevisions": "1"
+      },
+      "textOrigin": "original",
+      "original": {
+        "url": "https://www.aozora.gr.jp/cards/000081/files/473_42318.html",
+        "fetchedAt": "2026-12-17T05:17:47.375Z",
+        "sha256": "879e7aef2da3bf7dee8c6794c50ef8357252b0fa8822b8af0516fd1b54ffe680",
+        "bytes": 16615,
+        "encoding": "Shift_JIS",
+        "storageKey": "raw/aozora/473/473_42318.html",
+        "cardSha256": "71ec88b4254af88804b5f2d84709084754a7dab993e0e6d6b93c6322457b4fcd",
+        "cardStorageKey": "raw/aozora/473/card473.html"
+      },
+      "display": {
+        "sha256": "7f8da69f20f5f4d66c57f5f23943a6cb73e6cc7efedee938bc1cd996aefeca33",
+        "storageKey": "display/v1/works/aozora-473.json",
+        "title": "よだかの星",
+        "author": "宮沢賢治"
+      },
+      "processing": [
+        {
+          "at": "2026-12-18T01:12:55.735Z",
+          "tool": "scripts/import-aozora.ts + scripts/aozora/parse.ts",
+          "displaySha256": "7f8da69f20f5f4d66c57f5f23943a6cb73e6cc7efedee938bc1cd996aefeca33",
+          "steps": [
+            "XHTMLの本文領域のみを構造化データ（段落・見出し・ルビ・傍点）へ変換",
+            "空行の連続を余白として保持し、作品冒頭と末尾の空行を除去",
+            "字句の変更・現代語化・要約・改行の追加は行っていない"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aozora-92",
+      "aozoraWorkId": 92,
+      "title": "蜘蛛の糸",
+      "author": "芥川竜之介",
+      "authorDied": "1927-07-24",
+      "persons": [
+        {
+          "personId": "000879",
+          "name": "芥川竜之介",
+          "role": "著者",
+          "born": "1892-03-01",
+          "died": "1927-07-24",
+          "copyrightFlag": "なし"
+        }
+      ],
+      "translator": {
+        "present": false,
+        "names": []
+      },
+      "originalLanguage": "ja",
+      "copyright": {
+        "state": "expired",
+        "workFlag": "なし",
+        "detail": "青空文庫の作品著作権フラグ・人物著作権フラグがともに「なし」。著者の没年（1927年）からも日本での保護期間の満了を確認"
+      },
+      "commercialUse": {
+        "allowed": true,
+        "basis": "青空文庫収録ファイルの取り扱い規準「著作権の切れている作品」: ファイルは有償・無償であるかを問わず、自由に複製・再配布・共有できる",
+        "basisUrl": "https://www.aozora.gr.jp/guide/kijyunn.html"
+      },
+      "regions": [
+        "JP"
+      ],
+      "status": "cleared",
+      "statusNote": "",
+      "checkedAt": "2026-12-18T01:15:33.856Z",
+      "checkedBy": "scripts/import-aozora.ts（青空文庫の作品一覧CSVと図書カードによる自動確認）",
+      "checks": [
+        {
+          "id": "csv-row",
+          "label": "青空文庫の作品一覧に作品の行がある",
+          "ok": true,
+          "detail": "1行（人物ごと）"
+        },
+        {
+          "id": "work-flag",
+          "label": "作品著作権フラグが「なし」",
+          "ok": true,
+          "detail": "作品著作権フラグ: なし"
+        },
+        {
+          "id": "person-flag",
+          "label": "関係する全人物の人物著作権フラグが「なし」",
+          "ok": true,
+          "detail": "芥川竜之介（著者）: なし"
+        },
+        {
+          "id": "card-notice",
+          "label": "図書カードに著作権存続の表示がない",
+          "ok": true,
+          "detail": "表示なし"
+        },
+        {
+          "id": "card-link",
+          "label": "図書カードと作品一覧が同じXHTMLファイルを指す",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000879/files/92_14545.html"
+        },
+        {
+          "id": "card-url",
+          "label": "作品一覧の図書カードURLが一致",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000879/card92.html"
+        },
+        {
+          "id": "single-author",
+          "label": "著者が1人で、著者以外の関与者がいない（共同著作物でない）",
+          "ok": true,
+          "detail": "芥川竜之介（著者）"
+        },
+        {
+          "id": "no-translator",
+          "label": "翻訳者がいない（翻訳作品でない）",
+          "ok": true,
+          "detail": "翻訳者なし"
+        },
+        {
+          "id": "original-ja",
+          "label": "日本語の原著（原題の記載がなく、日本語の文字遣い種別）",
+          "ok": true,
+          "detail": "原題: なし、文字遣い種別: 新字新仮名"
+        },
+        {
+          "id": "jp-term",
+          "label": "日本での保護期間が満了（没年による補助確認）",
+          "ok": true,
+          "detail": "著者の没年 1927年"
+        },
+        {
+          "id": "bibliography",
+          "label": "底本と入力者の記載がある",
+          "ok": true,
+          "detail": "底本1件、入力: 野口英司、平山誠、校正: もりみつじゅんじ"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "図書カード",
+          "url": "https://www.aozora.gr.jp/cards/000879/card92.html"
+        },
+        {
+          "label": "作家別作品一覧CSV（拡張版）",
+          "url": "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip"
+        },
+        {
+          "label": "青空文庫収録ファイルの取り扱い規準",
+          "url": "https://www.aozora.gr.jp/guide/kijyunn.html"
+        }
+      ],
+      "teihon": [
+        {
+          "title": "芥川龍之介全集2",
+          "publisher": "ちくま文庫、筑摩書房",
+          "firstEdition": "1986（昭和61）年10月28日",
+          "inputEdition": "1996（平成8）年7月15日第11刷",
+          "proofEdition": "",
+          "parentTitle": "筑摩全集類聚版芥川龍之介全集",
+          "parentPublisher": "筑摩書房",
+          "parentFirstEdition": "1971（昭和46）年3月～11月"
+        }
+      ],
+      "inputBy": "野口英司、平山誠",
+      "proofBy": "もりみつじゅんじ",
+      "files": {
+        "cardUrl": "https://www.aozora.gr.jp/cards/000879/card92.html",
+        "xhtmlUrl": "https://www.aozora.gr.jp/cards/000879/files/92_14545.html",
+        "aozoraPublished": "1997-11-10",
+        "aozoraUpdated": "2014-09-17",
+        "xhtmlUpdated": "2011-01-28",
+        "xhtmlRevisions": "2"
+      },
+      "textOrigin": "original",
+      "original": {
+        "url": "https://www.aozora.gr.jp/cards/000879/files/92_14545.html",
+        "fetchedAt": "2026-12-17T05:17:05.348Z",
+        "sha256": "47cdc4b16202cc9556107e0b7bf86fc7c831e140dd8894ce93fa7425eadce419",
+        "bytes": 14273,
+        "encoding": "Shift_JIS",
+        "storageKey": "raw/aozora/92/92_14545.html",
+        "cardSha256": "9a5a5f98009e4639132cf0eb32c99e0e9949fda6180cf535c4d239afb0db84ce",
+        "cardStorageKey": "raw/aozora/92/card92.html"
+      },
+      "display": {
+        "sha256": "06e5bdb8240b4a8757db1a3420289bb37725b7b5e404e74a4f1cfcc09bfe931f",
+        "storageKey": "display/v1/works/aozora-92.json",
+        "title": "蜘蛛の糸",
+        "author": "芥川龍之介"
+      },
+      "processing": [
+        {
+          "at": "2026-12-18T01:12:55.735Z",
+          "tool": "scripts/import-aozora.ts + scripts/aozora/parse.ts",
+          "displaySha256": "06e5bdb8240b4a8757db1a3420289bb37725b7b5e404e74a4f1cfcc09bfe931f",
+          "steps": [
+            "XHTMLの本文領域のみを構造化データ（段落・見出し・ルビ・傍点）へ変換",
+            "空行の連続を余白として保持し、作品冒頭と末尾の空行を除去",
+            "外字画像（JIS X 0213 第3・第4水準）17箇所を、注記の面区点番号に対応するUnicode文字へ置換",
+            "字句の変更・現代語化・要約・改行の追加は行っていない"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aozora-1071",
+      "aozoraWorkId": 1071,
+      "title": "寒山拾得",
+      "author": "森鴎外",
+      "authorDied": "1922-07-09",
+      "persons": [
+        {
+          "personId": "000129",
+          "name": "森鴎外",
+          "role": "著者",
+          "born": "1862-02-17",
+          "died": "1922-07-09",
+          "copyrightFlag": "なし"
+        }
+      ],
+      "translator": {
+        "present": false,
+        "names": []
+      },
+      "originalLanguage": "ja",
+      "copyright": {
+        "state": "expired",
+        "workFlag": "なし",
+        "detail": "青空文庫の作品著作権フラグ・人物著作権フラグがともに「なし」。著者の没年（1922年）からも日本での保護期間の満了を確認"
+      },
+      "commercialUse": {
+        "allowed": true,
+        "basis": "青空文庫収録ファイルの取り扱い規準「著作権の切れている作品」: ファイルは有償・無償であるかを問わず、自由に複製・再配布・共有できる",
+        "basisUrl": "https://www.aozora.gr.jp/guide/kijyunn.html"
+      },
+      "regions": [
+        "JP"
+      ],
+      "status": "cleared",
+      "statusNote": "",
+      "checkedAt": "2026-12-18T01:15:33.856Z",
+      "checkedBy": "scripts/import-aozora.ts（青空文庫の作品一覧CSVと図書カードによる自動確認）",
+      "checks": [
+        {
+          "id": "csv-row",
+          "label": "青空文庫の作品一覧に作品の行がある",
+          "ok": true,
+          "detail": "1行（人物ごと）"
+        },
+        {
+          "id": "work-flag",
+          "label": "作品著作権フラグが「なし」",
+          "ok": true,
+          "detail": "作品著作権フラグ: なし"
+        },
+        {
+          "id": "person-flag",
+          "label": "関係する全人物の人物著作権フラグが「なし」",
+          "ok": true,
+          "detail": "森鴎外（著者）: なし"
+        },
+        {
+          "id": "card-notice",
+          "label": "図書カードに著作権存続の表示がない",
+          "ok": true,
+          "detail": "表示なし"
+        },
+        {
+          "id": "card-link",
+          "label": "図書カードと作品一覧が同じXHTMLファイルを指す",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000129/files/1071_17107.html"
+        },
+        {
+          "id": "card-url",
+          "label": "作品一覧の図書カードURLが一致",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000129/card1071.html"
+        },
+        {
+          "id": "single-author",
+          "label": "著者が1人で、著者以外の関与者がいない（共同著作物でない）",
+          "ok": true,
+          "detail": "森鴎外（著者）"
+        },
+        {
+          "id": "no-translator",
+          "label": "翻訳者がいない（翻訳作品でない）",
+          "ok": true,
+          "detail": "翻訳者なし"
+        },
+        {
+          "id": "original-ja",
+          "label": "日本語の原著（原題の記載がなく、日本語の文字遣い種別）",
+          "ok": true,
+          "detail": "原題: なし、文字遣い種別: 新字新仮名"
+        },
+        {
+          "id": "jp-term",
+          "label": "日本での保護期間が満了（没年による補助確認）",
+          "ok": true,
+          "detail": "著者の没年 1922年"
+        },
+        {
+          "id": "bibliography",
+          "label": "底本と入力者の記載がある",
+          "ok": true,
+          "detail": "底本1件、入力: 佐野良二、校正: 伊藤時也"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "図書カード",
+          "url": "https://www.aozora.gr.jp/cards/000129/card1071.html"
+        },
+        {
+          "label": "作家別作品一覧CSV（拡張版）",
+          "url": "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip"
+        },
+        {
+          "label": "青空文庫収録ファイルの取り扱い規準",
+          "url": "https://www.aozora.gr.jp/guide/kijyunn.html"
+        }
+      ],
+      "teihon": [
+        {
+          "title": "日本の文学　3　森鴎外（二）",
+          "publisher": "中央公論社",
+          "firstEdition": "1967（昭和42）年2月4日",
+          "inputEdition": "1967（昭和42）年2月4日初版",
+          "proofEdition": "",
+          "parentTitle": "",
+          "parentPublisher": "",
+          "parentFirstEdition": ""
+        }
+      ],
+      "inputBy": "佐野良二",
+      "proofBy": "伊藤時也",
+      "files": {
+        "cardUrl": "https://www.aozora.gr.jp/cards/000129/card1071.html",
+        "xhtmlUrl": "https://www.aozora.gr.jp/cards/000129/files/1071_17107.html",
+        "aozoraPublished": "2000-09-12",
+        "aozoraUpdated": "2014-09-17",
+        "xhtmlUpdated": "2004-12-04",
+        "xhtmlRevisions": "0"
+      },
+      "textOrigin": "original",
+      "original": {
+        "url": "https://www.aozora.gr.jp/cards/000129/files/1071_17107.html",
+        "fetchedAt": "2026-12-17T05:17:59.380Z",
+        "sha256": "bb02bb015fc290e5a41624c84c5b459b7e0d6d5df31db211a6c82fe3024e61a0",
+        "bytes": 20129,
+        "encoding": "Shift_JIS",
+        "storageKey": "raw/aozora/1071/1071_17107.html",
+        "cardSha256": "67082e9d854236c57c2ff02259bcc0e9e488319703a9d4fdbdebae1287b92d98",
+        "cardStorageKey": "raw/aozora/1071/card1071.html"
+      },
+      "display": {
+        "sha256": "4254d69e93c767fc229bdb9bfa6c3765a93c6d5882674c1a36cae5802b792658",
+        "storageKey": "display/v1/works/aozora-1071.json",
+        "title": "寒山拾得",
+        "author": "森鴎外"
+      },
+      "processing": [
+        {
+          "at": "2026-12-18T01:12:55.735Z",
+          "tool": "scripts/import-aozora.ts + scripts/aozora/parse.ts",
+          "displaySha256": "4254d69e93c767fc229bdb9bfa6c3765a93c6d5882674c1a36cae5802b792658",
+          "steps": [
+            "XHTMLの本文領域のみを構造化データ（段落・見出し・ルビ・傍点）へ変換",
+            "空行の連続を余白として保持し、作品冒頭と末尾の空行を除去",
+            "外字画像（JIS X 0213 第3・第4水準）1箇所を、注記の面区点番号に対応するUnicode文字へ置換",
+            "字句の変更・現代語化・要約・改行の追加は行っていない"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aozora-149",
+      "aozoraWorkId": 149,
+      "title": "白",
+      "author": "芥川竜之介",
+      "authorDied": "1927-07-24",
+      "persons": [
+        {
+          "personId": "000879",
+          "name": "芥川竜之介",
+          "role": "著者",
+          "born": "1892-03-01",
+          "died": "1927-07-24",
+          "copyrightFlag": "なし"
+        }
+      ],
+      "translator": {
+        "present": false,
+        "names": []
+      },
+      "originalLanguage": "ja",
+      "copyright": {
+        "state": "expired",
+        "workFlag": "なし",
+        "detail": "青空文庫の作品著作権フラグ・人物著作権フラグがともに「なし」。著者の没年（1927年）からも日本での保護期間の満了を確認"
+      },
+      "commercialUse": {
+        "allowed": true,
+        "basis": "青空文庫収録ファイルの取り扱い規準「著作権の切れている作品」: ファイルは有償・無償であるかを問わず、自由に複製・再配布・共有できる",
+        "basisUrl": "https://www.aozora.gr.jp/guide/kijyunn.html"
+      },
+      "regions": [
+        "JP"
+      ],
+      "status": "cleared",
+      "statusNote": "",
+      "checkedAt": "2026-12-18T01:15:33.856Z",
+      "checkedBy": "scripts/import-aozora.ts（青空文庫の作品一覧CSVと図書カードによる自動確認）",
+      "checks": [
+        {
+          "id": "csv-row",
+          "label": "青空文庫の作品一覧に作品の行がある",
+          "ok": true,
+          "detail": "1行（人物ごと）"
+        },
+        {
+          "id": "work-flag",
+          "label": "作品著作権フラグが「なし」",
+          "ok": true,
+          "detail": "作品著作権フラグ: なし"
+        },
+        {
+          "id": "person-flag",
+          "label": "関係する全人物の人物著作権フラグが「なし」",
+          "ok": true,
+          "detail": "芥川竜之介（著者）: なし"
+        },
+        {
+          "id": "card-notice",
+          "label": "図書カードに著作権存続の表示がない",
+          "ok": true,
+          "detail": "表示なし"
+        },
+        {
+          "id": "card-link",
+          "label": "図書カードと作品一覧が同じXHTMLファイルを指す",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000879/files/149_15204.html"
+        },
+        {
+          "id": "card-url",
+          "label": "作品一覧の図書カードURLが一致",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000879/card149.html"
+        },
+        {
+          "id": "single-author",
+          "label": "著者が1人で、著者以外の関与者がいない（共同著作物でない）",
+          "ok": true,
+          "detail": "芥川竜之介（著者）"
+        },
+        {
+          "id": "no-translator",
+          "label": "翻訳者がいない（翻訳作品でない）",
+          "ok": true,
+          "detail": "翻訳者なし"
+        },
+        {
+          "id": "original-ja",
+          "label": "日本語の原著（原題の記載がなく、日本語の文字遣い種別）",
+          "ok": true,
+          "detail": "原題: なし、文字遣い種別: 新字新仮名"
+        },
+        {
+          "id": "jp-term",
+          "label": "日本での保護期間が満了（没年による補助確認）",
+          "ok": true,
+          "detail": "著者の没年 1927年"
+        },
+        {
+          "id": "bibliography",
+          "label": "底本と入力者の記載がある",
+          "ok": true,
+          "detail": "底本1件、入力: j.utiyama、校正: もりみつじゅんじ"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "図書カード",
+          "url": "https://www.aozora.gr.jp/cards/000879/card149.html"
+        },
+        {
+          "label": "作家別作品一覧CSV（拡張版）",
+          "url": "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip"
+        },
+        {
+          "label": "青空文庫収録ファイルの取り扱い規準",
+          "url": "https://www.aozora.gr.jp/guide/kijyunn.html"
+        }
+      ],
+      "teihon": [
+        {
+          "title": "芥川龍之介全集5",
+          "publisher": "ちくま文庫、筑摩書房",
+          "firstEdition": "1987（昭和62）年2月24日",
+          "inputEdition": "1995（平成7）年4月10日第6刷",
+          "proofEdition": "",
+          "parentTitle": "筑摩全集類聚版芥川龍之介全集",
+          "parentPublisher": "筑摩書房",
+          "parentFirstEdition": "1971（昭和46）年3月～1971（昭和46）年11月"
+        }
+      ],
+      "inputBy": "j.utiyama",
+      "proofBy": "もりみつじゅんじ",
+      "files": {
+        "cardUrl": "https://www.aozora.gr.jp/cards/000879/card149.html",
+        "xhtmlUrl": "https://www.aozora.gr.jp/cards/000879/files/149_15204.html",
+        "aozoraPublished": "1999-03-01",
+        "aozoraUpdated": "2014-09-17",
+        "xhtmlUpdated": "2012-03-22",
+        "xhtmlRevisions": "1"
+      },
+      "textOrigin": "original",
+      "original": {
+        "url": "https://www.aozora.gr.jp/cards/000879/files/149_15204.html",
+        "fetchedAt": "2026-12-17T05:17:23.361Z",
+        "sha256": "d94787f6cd25ee3cd76ea609638cd2ff885597f66e9827d1d12789ef803b128c",
+        "bytes": 33401,
+        "encoding": "Shift_JIS",
+        "storageKey": "raw/aozora/149/149_15204.html",
+        "cardSha256": "8cce582b37f71fe8fc53fbbff2eaa582ed498449e00c0ac1d4c6c93f71fe7464",
+        "cardStorageKey": "raw/aozora/149/card149.html"
+      },
+      "display": {
+        "sha256": "520eb855b0229d1e767402585a505992f53f5b1703516ba6a6c8882f27b4d26f",
+        "storageKey": "display/v1/works/aozora-149.json",
+        "title": "白",
+        "author": "芥川龍之介"
+      },
+      "processing": [
+        {
+          "at": "2026-12-18T01:12:55.735Z",
+          "tool": "scripts/import-aozora.ts + scripts/aozora/parse.ts",
+          "displaySha256": "520eb855b0229d1e767402585a505992f53f5b1703516ba6a6c8882f27b4d26f",
+          "steps": [
+            "XHTMLの本文領域のみを構造化データ（段落・見出し・ルビ・傍点）へ変換",
+            "空行の連続を余白として保持し、作品冒頭と末尾の空行を除去",
+            "外字画像（JIS X 0213 第3・第4水準）1箇所を、注記の面区点番号に対応するUnicode文字へ置換",
+            "字句の変更・現代語化・要約・改行の追加は行っていない"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aozora-466",
+      "aozoraWorkId": 466,
+      "title": "オツベルと象",
+      "author": "宮沢賢治",
+      "authorDied": "1933-09-21",
+      "persons": [
+        {
+          "personId": "000081",
+          "name": "宮沢賢治",
+          "role": "著者",
+          "born": "1896-08-27",
+          "died": "1933-09-21",
+          "copyrightFlag": "なし"
+        }
+      ],
+      "translator": {
+        "present": false,
+        "names": []
+      },
+      "originalLanguage": "ja",
+      "copyright": {
+        "state": "expired",
+        "workFlag": "なし",
+        "detail": "青空文庫の作品著作権フラグ・人物著作権フラグがともに「なし」。著者の没年（1933年）からも日本での保護期間の満了を確認"
+      },
+      "commercialUse": {
+        "allowed": true,
+        "basis": "青空文庫収録ファイルの取り扱い規準「著作権の切れている作品」: ファイルは有償・無償であるかを問わず、自由に複製・再配布・共有できる",
+        "basisUrl": "https://www.aozora.gr.jp/guide/kijyunn.html"
+      },
+      "regions": [
+        "JP"
+      ],
+      "status": "cleared",
+      "statusNote": "",
+      "checkedAt": "2026-12-18T01:15:33.856Z",
+      "checkedBy": "scripts/import-aozora.ts（青空文庫の作品一覧CSVと図書カードによる自動確認）",
+      "checks": [
+        {
+          "id": "csv-row",
+          "label": "青空文庫の作品一覧に作品の行がある",
+          "ok": true,
+          "detail": "1行（人物ごと）"
+        },
+        {
+          "id": "work-flag",
+          "label": "作品著作権フラグが「なし」",
+          "ok": true,
+          "detail": "作品著作権フラグ: なし"
+        },
+        {
+          "id": "person-flag",
+          "label": "関係する全人物の人物著作権フラグが「なし」",
+          "ok": true,
+          "detail": "宮沢賢治（著者）: なし"
+        },
+        {
+          "id": "card-notice",
+          "label": "図書カードに著作権存続の表示がない",
+          "ok": true,
+          "detail": "表示なし"
+        },
+        {
+          "id": "card-link",
+          "label": "図書カードと作品一覧が同じXHTMLファイルを指す",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000081/files/466_42316.html"
+        },
+        {
+          "id": "card-url",
+          "label": "作品一覧の図書カードURLが一致",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000081/card466.html"
+        },
+        {
+          "id": "single-author",
+          "label": "著者が1人で、著者以外の関与者がいない（共同著作物でない）",
+          "ok": true,
+          "detail": "宮沢賢治（著者）"
+        },
+        {
+          "id": "no-translator",
+          "label": "翻訳者がいない（翻訳作品でない）",
+          "ok": true,
+          "detail": "翻訳者なし"
+        },
+        {
+          "id": "original-ja",
+          "label": "日本語の原著（原題の記載がなく、日本語の文字遣い種別）",
+          "ok": true,
+          "detail": "原題: なし、文字遣い種別: 新字新仮名"
+        },
+        {
+          "id": "jp-term",
+          "label": "日本での保護期間が満了（没年による補助確認）",
+          "ok": true,
+          "detail": "著者の没年 1933年"
+        },
+        {
+          "id": "bibliography",
+          "label": "底本と入力者の記載がある",
+          "ok": true,
+          "detail": "底本1件、入力: r.sawai、校正: 篠宮康彰"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "図書カード",
+          "url": "https://www.aozora.gr.jp/cards/000081/card466.html"
+        },
+        {
+          "label": "作家別作品一覧CSV（拡張版）",
+          "url": "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip"
+        },
+        {
+          "label": "青空文庫収録ファイルの取り扱い規準",
+          "url": "https://www.aozora.gr.jp/guide/kijyunn.html"
+        }
+      ],
+      "teihon": [
+        {
+          "title": "新編　銀河鉄道の夜",
+          "publisher": "新潮文庫、新潮社",
+          "firstEdition": "1989（平成元）年6月15日",
+          "inputEdition": "",
+          "proofEdition": "1994（平成6）年6月5日第13刷",
+          "parentTitle": "新修宮沢賢治全集　第十三巻",
+          "parentPublisher": "筑摩書房",
+          "parentFirstEdition": "1980（昭和55）年3月"
+        }
+      ],
+      "inputBy": "r.sawai",
+      "proofBy": "篠宮康彰",
+      "files": {
+        "cardUrl": "https://www.aozora.gr.jp/cards/000081/card466.html",
+        "xhtmlUrl": "https://www.aozora.gr.jp/cards/000081/files/466_42316.html",
+        "aozoraPublished": "1999-02-06",
+        "aozoraUpdated": "2014-09-17",
+        "xhtmlUpdated": "2011-02-14",
+        "xhtmlRevisions": "0"
+      },
+      "textOrigin": "original",
+      "original": {
+        "url": "https://www.aozora.gr.jp/cards/000081/files/466_42316.html",
+        "fetchedAt": "2026-12-17T05:17:32.363Z",
+        "sha256": "efd6aff174b43bd1d8bb7b286cf0a123a38e09f74fec55a5b7cc6482866713f1",
+        "bytes": 20945,
+        "encoding": "Shift_JIS",
+        "storageKey": "raw/aozora/466/466_42316.html",
+        "cardSha256": "ff660ed4efd25f06945255be38aba14523e623cc210d8bc4487ec727004668e4",
+        "cardStorageKey": "raw/aozora/466/card466.html"
+      },
+      "display": {
+        "sha256": "7974695db61a2ff9b200e0832a9c146d0cd98333f3ff362e409565dd8cb6c8ca",
+        "storageKey": "display/v1/works/aozora-466.json",
+        "title": "オツベルと象",
+        "author": "宮沢賢治"
+      },
+      "processing": [
+        {
+          "at": "2026-12-18T01:12:55.735Z",
+          "tool": "scripts/import-aozora.ts + scripts/aozora/parse.ts",
+          "displaySha256": "7974695db61a2ff9b200e0832a9c146d0cd98333f3ff362e409565dd8cb6c8ca",
+          "steps": [
+            "XHTMLの本文領域のみを構造化データ（段落・見出し・ルビ・傍点）へ変換",
+            "空行の連続を余白として保持し、作品冒頭と末尾の空行を除去",
+            "字句の変更・現代語化・要約・改行の追加は行っていない"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aozora-95",
+      "aozoraWorkId": 95,
+      "title": "魔術",
+      "author": "芥川竜之介",
+      "authorDied": "1927-07-24",
+      "persons": [
+        {
+          "personId": "000879",
+          "name": "芥川竜之介",
+          "role": "著者",
+          "born": "1892-03-01",
+          "died": "1927-07-24",
+          "copyrightFlag": "なし"
+        }
+      ],
+      "translator": {
+        "present": false,
+        "names": []
+      },
+      "originalLanguage": "ja",
+      "copyright": {
+        "state": "expired",
+        "workFlag": "なし",
+        "detail": "青空文庫の作品著作権フラグ・人物著作権フラグがともに「なし」。著者の没年（1927年）からも日本での保護期間の満了を確認"
+      },
+      "commercialUse": {
+        "allowed": true,
+        "basis": "青空文庫収録ファイルの取り扱い規準「著作権の切れている作品」: ファイルは有償・無償であるかを問わず、自由に複製・再配布・共有できる",
+        "basisUrl": "https://www.aozora.gr.jp/guide/kijyunn.html"
+      },
+      "regions": [
+        "JP"
+      ],
+      "status": "cleared",
+      "statusNote": "",
+      "checkedAt": "2026-12-18T01:15:33.856Z",
+      "checkedBy": "scripts/import-aozora.ts（青空文庫の作品一覧CSVと図書カードによる自動確認）",
+      "checks": [
+        {
+          "id": "csv-row",
+          "label": "青空文庫の作品一覧に作品の行がある",
+          "ok": true,
+          "detail": "1行（人物ごと）"
+        },
+        {
+          "id": "work-flag",
+          "label": "作品著作権フラグが「なし」",
+          "ok": true,
+          "detail": "作品著作権フラグ: なし"
+        },
+        {
+          "id": "person-flag",
+          "label": "関係する全人物の人物著作権フラグが「なし」",
+          "ok": true,
+          "detail": "芥川竜之介（著者）: なし"
+        },
+        {
+          "id": "card-notice",
+          "label": "図書カードに著作権存続の表示がない",
+          "ok": true,
+          "detail": "表示なし"
+        },
+        {
+          "id": "card-link",
+          "label": "図書カードと作品一覧が同じXHTMLファイルを指す",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000879/files/95_15247.html"
+        },
+        {
+          "id": "card-url",
+          "label": "作品一覧の図書カードURLが一致",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000879/card95.html"
+        },
+        {
+          "id": "single-author",
+          "label": "著者が1人で、著者以外の関与者がいない（共同著作物でない）",
+          "ok": true,
+          "detail": "芥川竜之介（著者）"
+        },
+        {
+          "id": "no-translator",
+          "label": "翻訳者がいない（翻訳作品でない）",
+          "ok": true,
+          "detail": "翻訳者なし"
+        },
+        {
+          "id": "original-ja",
+          "label": "日本語の原著（原題の記載がなく、日本語の文字遣い種別）",
+          "ok": true,
+          "detail": "原題: なし、文字遣い種別: 新字新仮名"
+        },
+        {
+          "id": "jp-term",
+          "label": "日本での保護期間が満了（没年による補助確認）",
+          "ok": true,
+          "detail": "著者の没年 1927年"
+        },
+        {
+          "id": "bibliography",
+          "label": "底本と入力者の記載がある",
+          "ok": true,
+          "detail": "底本1件、入力: j.utiyama、校正: かとうかおり"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "図書カード",
+          "url": "https://www.aozora.gr.jp/cards/000879/card95.html"
+        },
+        {
+          "label": "作家別作品一覧CSV（拡張版）",
+          "url": "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip"
+        },
+        {
+          "label": "青空文庫収録ファイルの取り扱い規準",
+          "url": "https://www.aozora.gr.jp/guide/kijyunn.html"
+        }
+      ],
+      "teihon": [
+        {
+          "title": "芥川龍之介全集3",
+          "publisher": "ちくま文庫、筑摩書房",
+          "firstEdition": "1986（昭和61）年12月1日",
+          "inputEdition": "1996（平成8）年4月1日第8刷",
+          "proofEdition": "1997（平成9）年4月15日第9刷",
+          "parentTitle": "筑摩全集類聚版芥川龍之介全集",
+          "parentPublisher": "筑摩書房",
+          "parentFirstEdition": "1971（昭和46）年3月～1971（昭和46）年11月"
+        }
+      ],
+      "inputBy": "j.utiyama",
+      "proofBy": "かとうかおり",
+      "files": {
+        "cardUrl": "https://www.aozora.gr.jp/cards/000879/card95.html",
+        "xhtmlUrl": "https://www.aozora.gr.jp/cards/000879/files/95_15247.html",
+        "aozoraPublished": "1998-12-08",
+        "aozoraUpdated": "2014-09-17",
+        "xhtmlUpdated": "2004-03-15",
+        "xhtmlRevisions": "0"
+      },
+      "textOrigin": "original",
+      "original": {
+        "url": "https://www.aozora.gr.jp/cards/000879/files/95_15247.html",
+        "fetchedAt": "2026-12-17T05:17:41.366Z",
+        "sha256": "b7e51588ef937c8fa555e4dcee32ee11875bafadcde082f2c28ab3313671cb2b",
+        "bytes": 26865,
+        "encoding": "Shift_JIS",
+        "storageKey": "raw/aozora/95/95_15247.html",
+        "cardSha256": "8284bf4816b17497e42351999d227242005a6be8e36d0a7b513d185e29a4b7cc",
+        "cardStorageKey": "raw/aozora/95/card95.html"
+      },
+      "display": {
+        "sha256": "225c374907e2e8b269d68a3a93e927488ee7f1b62608e6238f7a805f36dd8d5c",
+        "storageKey": "display/v1/works/aozora-95.json",
+        "title": "魔術",
+        "author": "芥川龍之介"
+      },
+      "processing": [
+        {
+          "at": "2026-12-18T01:12:55.735Z",
+          "tool": "scripts/import-aozora.ts + scripts/aozora/parse.ts",
+          "displaySha256": "225c374907e2e8b269d68a3a93e927488ee7f1b62608e6238f7a805f36dd8d5c",
+          "steps": [
+            "XHTMLの本文領域のみを構造化データ（段落・見出し・ルビ・傍点）へ変換",
+            "空行の連続を余白として保持し、作品冒頭と末尾の空行を除去",
+            "外字画像（JIS X 0213 第3・第4水準）2箇所を、注記の面区点番号に対応するUnicode文字へ置換",
+            "字句の変更・現代語化・要約・改行の追加は行っていない"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aozora-635",
+      "aozoraWorkId": 635,
+      "title": "おじいさんのランプ",
+      "author": "新美南吉",
+      "authorDied": "1943-03-22",
+      "persons": [
+        {
+          "personId": "000121",
+          "name": "新美南吉",
+          "role": "著者",
+          "born": "1913-07-30",
+          "died": "1943-03-22",
+          "copyrightFlag": "なし"
+        }
+      ],
+      "translator": {
+        "present": false,
+        "names": []
+      },
+      "originalLanguage": "ja",
+      "copyright": {
+        "state": "expired",
+        "workFlag": "なし",
+        "detail": "青空文庫の作品著作権フラグ・人物著作権フラグがともに「なし」。著者の没年（1943年）からも日本での保護期間の満了を確認"
+      },
+      "commercialUse": {
+        "allowed": true,
+        "basis": "青空文庫収録ファイルの取り扱い規準「著作権の切れている作品」: ファイルは有償・無償であるかを問わず、自由に複製・再配布・共有できる",
+        "basisUrl": "https://www.aozora.gr.jp/guide/kijyunn.html"
+      },
+      "regions": [
+        "JP"
+      ],
+      "status": "cleared",
+      "statusNote": "",
+      "checkedAt": "2026-12-18T01:15:33.856Z",
+      "checkedBy": "scripts/import-aozora.ts（青空文庫の作品一覧CSVと図書カードによる自動確認）",
+      "checks": [
+        {
+          "id": "csv-row",
+          "label": "青空文庫の作品一覧に作品の行がある",
+          "ok": true,
+          "detail": "1行（人物ごと）"
+        },
+        {
+          "id": "work-flag",
+          "label": "作品著作権フラグが「なし」",
+          "ok": true,
+          "detail": "作品著作権フラグ: なし"
+        },
+        {
+          "id": "person-flag",
+          "label": "関係する全人物の人物著作権フラグが「なし」",
+          "ok": true,
+          "detail": "新美南吉（著者）: なし"
+        },
+        {
+          "id": "card-notice",
+          "label": "図書カードに著作権存続の表示がない",
+          "ok": true,
+          "detail": "表示なし"
+        },
+        {
+          "id": "card-link",
+          "label": "図書カードと作品一覧が同じXHTMLファイルを指す",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000121/files/635_14853.html"
+        },
+        {
+          "id": "card-url",
+          "label": "作品一覧の図書カードURLが一致",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000121/card635.html"
+        },
+        {
+          "id": "single-author",
+          "label": "著者が1人で、著者以外の関与者がいない（共同著作物でない）",
+          "ok": true,
+          "detail": "新美南吉（著者）"
+        },
+        {
+          "id": "no-translator",
+          "label": "翻訳者がいない（翻訳作品でない）",
+          "ok": true,
+          "detail": "翻訳者なし"
+        },
+        {
+          "id": "original-ja",
+          "label": "日本語の原著（原題の記載がなく、日本語の文字遣い種別）",
+          "ok": true,
+          "detail": "原題: なし、文字遣い種別: 新字新仮名"
+        },
+        {
+          "id": "jp-term",
+          "label": "日本での保護期間が満了（没年による補助確認）",
+          "ok": true,
+          "detail": "著者の没年 1943年"
+        },
+        {
+          "id": "bibliography",
+          "label": "底本と入力者の記載がある",
+          "ok": true,
+          "detail": "底本1件、入力: 浜野智、校正: 浜野智"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "図書カード",
+          "url": "https://www.aozora.gr.jp/cards/000121/card635.html"
+        },
+        {
+          "label": "作家別作品一覧CSV（拡張版）",
+          "url": "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip"
+        },
+        {
+          "label": "青空文庫収録ファイルの取り扱い規準",
+          "url": "https://www.aozora.gr.jp/guide/kijyunn.html"
+        }
+      ],
+      "teihon": [
+        {
+          "title": "新美南吉童話集",
+          "publisher": "岩波文庫、岩波書店",
+          "firstEdition": "1996（平成8）年7月16日",
+          "inputEdition": "",
+          "proofEdition": "",
+          "parentTitle": "",
+          "parentPublisher": "",
+          "parentFirstEdition": ""
+        }
+      ],
+      "inputBy": "浜野智",
+      "proofBy": "浜野智",
+      "files": {
+        "cardUrl": "https://www.aozora.gr.jp/cards/000121/card635.html",
+        "xhtmlUrl": "https://www.aozora.gr.jp/cards/000121/files/635_14853.html",
+        "aozoraPublished": "1999-04-20",
+        "aozoraUpdated": "2014-09-17",
+        "xhtmlUpdated": "2011-04-27",
+        "xhtmlRevisions": "1"
+      },
+      "textOrigin": "original",
+      "original": {
+        "url": "https://www.aozora.gr.jp/cards/000121/files/635_14853.html",
+        "fetchedAt": "2026-12-17T05:17:53.372Z",
+        "sha256": "ac6c4f199aa8fcdb959b4503eaa51d54d55b498caf888eda1201debbbf8ee815",
+        "bytes": 35950,
+        "encoding": "Shift_JIS",
+        "storageKey": "raw/aozora/635/635_14853.html",
+        "cardSha256": "0fce5c70b06bbcd19b6fb355446b1f716602aaa0fd48212ae67c07c204d0a809",
+        "cardStorageKey": "raw/aozora/635/card635.html"
+      },
+      "display": {
+        "sha256": "37024095b82c119296100a12a8b7b5b30b892465b50c9e29a31dbaf8d57aa93d",
+        "storageKey": "display/v1/works/aozora-635.json",
+        "title": "おじいさんのランプ",
+        "author": "新美南吉"
+      },
+      "processing": [
+        {
+          "at": "2026-12-18T01:12:55.735Z",
+          "tool": "scripts/import-aozora.ts + scripts/aozora/parse.ts",
+          "displaySha256": "37024095b82c119296100a12a8b7b5b30b892465b50c9e29a31dbaf8d57aa93d",
+          "steps": [
+            "XHTMLの本文領域のみを構造化データ（段落・見出し・ルビ・傍点）へ変換",
+            "空行の連続を余白として保持し、作品冒頭と末尾の空行を除去",
+            "字句の変更・現代語化・要約・改行の追加は行っていない"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aozora-429",
+      "aozoraWorkId": 429,
+      "title": "城のある町にて",
+      "author": "梶井基次郎",
+      "authorDied": "1932-03-24",
+      "persons": [
+        {
+          "personId": "000074",
+          "name": "梶井基次郎",
+          "role": "著者",
+          "born": "1901-02-17",
+          "died": "1932-03-24",
+          "copyrightFlag": "なし"
+        }
+      ],
+      "translator": {
+        "present": false,
+        "names": []
+      },
+      "originalLanguage": "ja",
+      "copyright": {
+        "state": "expired",
+        "workFlag": "なし",
+        "detail": "青空文庫の作品著作権フラグ・人物著作権フラグがともに「なし」。著者の没年（1932年）からも日本での保護期間の満了を確認"
+      },
+      "commercialUse": {
+        "allowed": true,
+        "basis": "青空文庫収録ファイルの取り扱い規準「著作権の切れている作品」: ファイルは有償・無償であるかを問わず、自由に複製・再配布・共有できる",
+        "basisUrl": "https://www.aozora.gr.jp/guide/kijyunn.html"
+      },
+      "regions": [
+        "JP"
+      ],
+      "status": "cleared",
+      "statusNote": "",
+      "checkedAt": "2026-12-18T01:15:33.856Z",
+      "checkedBy": "scripts/import-aozora.ts（青空文庫の作品一覧CSVと図書カードによる自動確認）",
+      "checks": [
+        {
+          "id": "csv-row",
+          "label": "青空文庫の作品一覧に作品の行がある",
+          "ok": true,
+          "detail": "1行（人物ごと）"
+        },
+        {
+          "id": "work-flag",
+          "label": "作品著作権フラグが「なし」",
+          "ok": true,
+          "detail": "作品著作権フラグ: なし"
+        },
+        {
+          "id": "person-flag",
+          "label": "関係する全人物の人物著作権フラグが「なし」",
+          "ok": true,
+          "detail": "梶井基次郎（著者）: なし"
+        },
+        {
+          "id": "card-notice",
+          "label": "図書カードに著作権存続の表示がない",
+          "ok": true,
+          "detail": "表示なし"
+        },
+        {
+          "id": "card-link",
+          "label": "図書カードと作品一覧が同じXHTMLファイルを指す",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000074/files/429_19794.html"
+        },
+        {
+          "id": "card-url",
+          "label": "作品一覧の図書カードURLが一致",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/000074/card429.html"
+        },
+        {
+          "id": "single-author",
+          "label": "著者が1人で、著者以外の関与者がいない（共同著作物でない）",
+          "ok": true,
+          "detail": "梶井基次郎（著者）"
+        },
+        {
+          "id": "no-translator",
+          "label": "翻訳者がいない（翻訳作品でない）",
+          "ok": true,
+          "detail": "翻訳者なし"
+        },
+        {
+          "id": "original-ja",
+          "label": "日本語の原著（原題の記載がなく、日本語の文字遣い種別）",
+          "ok": true,
+          "detail": "原題: なし、文字遣い種別: 新字新仮名"
+        },
+        {
+          "id": "jp-term",
+          "label": "日本での保護期間が満了（没年による補助確認）",
+          "ok": true,
+          "detail": "著者の没年 1932年"
+        },
+        {
+          "id": "bibliography",
+          "label": "底本と入力者の記載がある",
+          "ok": true,
+          "detail": "底本1件、入力: j.utiyama、校正: 野口英司"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "図書カード",
+          "url": "https://www.aozora.gr.jp/cards/000074/card429.html"
+        },
+        {
+          "label": "作家別作品一覧CSV（拡張版）",
+          "url": "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip"
+        },
+        {
+          "label": "青空文庫収録ファイルの取り扱い規準",
+          "url": "https://www.aozora.gr.jp/guide/kijyunn.html"
+        }
+      ],
+      "teihon": [
+        {
+          "title": "檸檬・ある心の風景　他二十編",
+          "publisher": "旺文社文庫、旺文社",
+          "firstEdition": "1972（昭和47）年12月10日",
+          "inputEdition": "1974（昭和49）年第4刷",
+          "proofEdition": "1974（昭和49）年第4刷",
+          "parentTitle": "",
+          "parentPublisher": "",
+          "parentFirstEdition": ""
+        }
+      ],
+      "inputBy": "j.utiyama",
+      "proofBy": "野口英司",
+      "files": {
+        "cardUrl": "https://www.aozora.gr.jp/cards/000074/card429.html",
+        "xhtmlUrl": "https://www.aozora.gr.jp/cards/000074/files/429_19794.html",
+        "aozoraPublished": "1998-09-08",
+        "aozoraUpdated": "2016-07-05",
+        "xhtmlUpdated": "2016-07-05",
+        "xhtmlRevisions": "3"
+      },
+      "textOrigin": "original",
+      "original": {
+        "url": "https://www.aozora.gr.jp/cards/000074/files/429_19794.html",
+        "fetchedAt": "2026-12-17T05:18:02.397Z",
+        "sha256": "6e1634a70c2c6e75d76068a02ac2acd411094b526a03e0ec3c04dff334f2d4ba",
+        "bytes": 58823,
+        "encoding": "Shift_JIS",
+        "storageKey": "raw/aozora/429/429_19794.html",
+        "cardSha256": "c90b41c05495dd0a60ef40ddaac3dd4d5425f1129e1a36256e9cdeb79573945a",
+        "cardStorageKey": "raw/aozora/429/card429.html"
+      },
+      "display": {
+        "sha256": "ad909aebe0a6b28cc42a82943638fb2588449d4ae1e516d6e3e0f0a16b8ed9b8",
+        "storageKey": "display/v1/works/aozora-429.json",
+        "title": "城のある町にて",
+        "author": "梶井基次郎"
+      },
+      "processing": [
+        {
+          "at": "2026-12-18T01:12:55.735Z",
+          "tool": "scripts/import-aozora.ts + scripts/aozora/parse.ts",
+          "displaySha256": "ad909aebe0a6b28cc42a82943638fb2588449d4ae1e516d6e3e0f0a16b8ed9b8",
+          "steps": [
+            "XHTMLの本文領域のみを構造化データ（段落・見出し・ルビ・傍点）へ変換",
+            "空行の連続を余白として保持し、作品冒頭と末尾の空行を除去",
+            "字句の変更・現代語化・要約・改行の追加は行っていない"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aozora-56647",
+      "aozoraWorkId": 56647,
+      "title": "二銭銅貨",
+      "author": "江戸川乱歩",
+      "authorDied": "1965-07-28",
+      "persons": [
+        {
+          "personId": "001779",
+          "name": "江戸川乱歩",
+          "role": "著者",
+          "born": "1894-10-21",
+          "died": "1965-07-28",
+          "copyrightFlag": "なし"
+        }
+      ],
+      "translator": {
+        "present": false,
+        "names": []
+      },
+      "originalLanguage": "ja",
+      "copyright": {
+        "state": "expired",
+        "workFlag": "なし",
+        "detail": "青空文庫の作品著作権フラグ・人物著作権フラグがともに「なし」。著者の没年（1965年）からも日本での保護期間の満了を確認"
+      },
+      "commercialUse": {
+        "allowed": true,
+        "basis": "青空文庫収録ファイルの取り扱い規準「著作権の切れている作品」: ファイルは有償・無償であるかを問わず、自由に複製・再配布・共有できる",
+        "basisUrl": "https://www.aozora.gr.jp/guide/kijyunn.html"
+      },
+      "regions": [
+        "JP"
+      ],
+      "status": "pending",
+      "statusNote": "表示用データへの変換に未対応の要素がある",
+      "checkedAt": "2026-12-18T01:15:33.856Z",
+      "checkedBy": "scripts/import-aozora.ts（青空文庫の作品一覧CSVと図書カードによる自動確認）",
+      "checks": [
+        {
+          "id": "csv-row",
+          "label": "青空文庫の作品一覧に作品の行がある",
+          "ok": true,
+          "detail": "1行（人物ごと）"
+        },
+        {
+          "id": "work-flag",
+          "label": "作品著作権フラグが「なし」",
+          "ok": true,
+          "detail": "作品著作権フラグ: なし"
+        },
+        {
+          "id": "person-flag",
+          "label": "関係する全人物の人物著作権フラグが「なし」",
+          "ok": true,
+          "detail": "江戸川乱歩（著者）: なし"
+        },
+        {
+          "id": "card-notice",
+          "label": "図書カードに著作権存続の表示がない",
+          "ok": true,
+          "detail": "表示なし"
+        },
+        {
+          "id": "card-link",
+          "label": "図書カードと作品一覧が同じXHTMLファイルを指す",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/001779/files/56647_58167.html"
+        },
+        {
+          "id": "card-url",
+          "label": "作品一覧の図書カードURLが一致",
+          "ok": true,
+          "detail": "作品一覧: https://www.aozora.gr.jp/cards/001779/card56647.html"
+        },
+        {
+          "id": "single-author",
+          "label": "著者が1人で、著者以外の関与者がいない（共同著作物でない）",
+          "ok": true,
+          "detail": "江戸川乱歩（著者）"
+        },
+        {
+          "id": "no-translator",
+          "label": "翻訳者がいない（翻訳作品でない）",
+          "ok": true,
+          "detail": "翻訳者なし"
+        },
+        {
+          "id": "original-ja",
+          "label": "日本語の原著（原題の記載がなく、日本語の文字遣い種別）",
+          "ok": true,
+          "detail": "原題: なし、文字遣い種別: 新字新仮名"
+        },
+        {
+          "id": "jp-term",
+          "label": "日本での保護期間が満了（没年による補助確認）",
+          "ok": true,
+          "detail": "著者の没年 1965年"
+        },
+        {
+          "id": "bibliography",
+          "label": "底本と入力者の記載がある",
+          "ok": true,
+          "detail": "底本1件、入力: 砂場清隆、校正: 湖山ルル"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "図書カード",
+          "url": "https://www.aozora.gr.jp/cards/001779/card56647.html"
+        },
+        {
+          "label": "作家別作品一覧CSV（拡張版）",
+          "url": "https://www.aozora.gr.jp/index_pages/list_person_all_extended_utf8.zip"
+        },
+        {
+          "label": "青空文庫収録ファイルの取り扱い規準",
+          "url": "https://www.aozora.gr.jp/guide/kijyunn.html"
+        }
+      ],
+      "teihon": [
+        {
+          "title": "江戸川乱歩全集　第1巻　屋根裏の散歩者",
+          "publisher": "光文社文庫、光文社",
+          "firstEdition": "2004（平成16）年7月20日",
+          "inputEdition": "2004（平成16）年7月20日初版1刷",
+          "proofEdition": "2004（平成16）年7月20日初版1刷",
+          "parentTitle": "江戸川乱歩全集　第一巻",
+          "parentPublisher": "平凡社",
+          "parentFirstEdition": "1931（昭和6）年6月"
+        }
+      ],
+      "inputBy": "砂場清隆",
+      "proofBy": "湖山ルル",
+      "files": {
+        "cardUrl": "https://www.aozora.gr.jp/cards/001779/card56647.html",
+        "xhtmlUrl": "https://www.aozora.gr.jp/cards/001779/files/56647_58167.html",
+        "aozoraPublished": "2016-01-01",
+        "aozoraUpdated": "2016-01-01",
+        "xhtmlUpdated": "2016-01-01",
+        "xhtmlRevisions": "0"
+      },
+      "textOrigin": "original",
+      "original": {
+        "url": "https://www.aozora.gr.jp/cards/001779/files/56647_58167.html",
+        "fetchedAt": "2026-12-17T05:17:38.383Z",
+        "sha256": "6dbe4dfd4332a5d23127e4b1082c4e36d2876f7166cbb3baa36555feaaedcff3",
+        "bytes": 51323,
+        "encoding": "Shift_JIS",
+        "storageKey": "raw/aozora/56647/56647_58167.html",
+        "cardSha256": "d1bd13ec7198e3a489d60a3f076a5036c32b38de6849a0f998aed641e261b8bf",
+        "cardStorageKey": "raw/aozora/56647/card56647.html"
+      },
+      "display": null,
+      "processing": []
+    }
+  ]
+}
